@@ -1,39 +1,39 @@
 {
   "items": [
     {
-      "id": "tech-front-end",
+      "id": "tech-frontend",
       "type": "technologies",
       "title": {
         "en": "Front-End",
         "fr": "Front-End"
       },
+      "date": "",
       "link": "",
       "sub": {
         "en": "",
         "fr": ""
       },
-      "date": "",
       "text": {
-        "en": "HTML, CSS, JavaScript, React, Vue.js, Bootstrap, Tailwind CSS",
-        "fr": "HTML, CSS, JavaScript, React, Vue.js, Bootstrap, Tailwind CSS"
+        "en": "HTML5 / CSS3 - JavaScript (ES6+) - Blade - Tailwind CSS - Alpine.js - Responsive Design",
+        "fr": "HTML5 / CSS3 - JavaScript (ES6+) - Blade - Tailwind CSS - Alpine.js - Design Responsive"
       }
     },
     {
-      "id": "tech-back-end",
+      "id": "tech-backend",
       "type": "technologies",
       "title": {
         "en": "Back-End",
         "fr": "Back-End"
       },
+      "date": "",
       "link": "",
       "sub": {
         "en": "",
         "fr": ""
       },
-      "date": "",
       "text": {
-        "en": "PHP, Laravel, REST APIs, Laravel Sanctum, Filament, Livewire",
-        "fr": "PHP, Laravel, API REST, Laravel Sanctum, Filament, Livewire"
+        "en": "PHP 8+ - Laravel (11/13) - RESTful API - Laravel Sanctum - MVC Architecture - OOP",
+        "fr": "PHP 8+ - Laravel (11/13) - API REST - Laravel Sanctum - Architecture MVC - POO"
       }
     },
     {
@@ -43,357 +43,393 @@
         "en": "Databases",
         "fr": "Bases de données"
       },
+      "date": "",
       "link": "",
       "sub": {
         "en": "",
         "fr": ""
       },
-      "date": "",
       "text": {
-        "en": "MySQL, PostgreSQL, MongoDB, SQLite, UML, Merise",
-        "fr": "MySQL, PostgreSQL, MongoDB, SQLite, UML, Merise"
+        "en": "MySQL - PostgreSQL - SQLite - Relational Database Normalization & Indexing",
+        "fr": "MySQL - PostgreSQL - SQLite - Modélisation relationnelle & Indexation"
       }
     },
     {
-      "id": "tech-python-data-science",
+      "id": "tech-python-ds",
       "type": "technologies",
       "title": {
         "en": "Python & Data Science",
-        "fr": "Python et science des données"
+        "fr": "Python & Data Science"
       },
+      "date": "",
       "link": "",
       "sub": {
         "en": "",
         "fr": ""
       },
-      "date": "",
       "text": {
-        "en": "Python (OOP), Pandas, NumPy, Matplotlib, Seaborn, OpenCV, Scikit-Learn",
-        "fr": "Python (POO), Pandas, NumPy, Matplotlib, Seaborn, OpenCV, Scikit-Learn"
+        "en": "Python - Pandas - NumPy - Matplotlib - Seaborn - Jupyter Notebook",
+        "fr": "Python - Pandas - NumPy - Matplotlib - Seaborn - Jupyter Notebook"
       }
     },
     {
-      "id": "tech-data-preparation",
+      "id": "tech-ml",
       "type": "technologies",
       "title": {
-        "en": "Data Preparation",
-        "fr": "Préparation des données"
+        "en": "Machine Learning & Deep Learning",
+        "fr": "Machine Learning & Deep Learning"
       },
+      "date": "",
       "link": "",
       "sub": {
         "en": "",
         "fr": ""
       },
-      "date": "",
       "text": {
-        "en": "Data Cleaning, Missing Values, Encoding, Scaling, Feature Engineering, SMOTE (class imbalance)",
-        "fr": "Nettoyage des données, Gestion des valeurs manquantes, Encodage, Mise à l'échelle, Ingénierie des variables, SMOTE (déséquilibre des classes)"
+        "en": "Scikit-learn - PyTorch - TensorFlow/Keras - InceptionV3 - YOLOv8 - CNN - Regression - Classification - SMOTE - GridSearchCV",
+        "fr": "Scikit-learn - PyTorch - TensorFlow/Keras - InceptionV3 - YOLOv8 - CNN - Régression - Classification - SMOTE - GridSearchCV"
       }
     },
     {
-      "id": "tech-machine-learning",
-      "type": "technologies",
-      "title": {
-        "en": "Machine Learning",
-        "fr": "Apprentissage automatique"
-      },
-      "link": "",
-      "sub": {
-        "en": "",
-        "fr": ""
-      },
-      "date": "",
-      "text": {
-        "en": "Linear Regression, Logistic Regression, KNN, SVM, Decision Trees, Random Forest, XGBoost, K-Means, DBSCAN, PCA",
-        "fr": "Régression linéaire, Régression logistique, KNN, SVM, Arbres de décision, Forêt aléatoire (Random Forest), XGBoost, K-Means, DBSCAN, ACP (PCA)"
-      }
-    },
-    {
-      "id": "tech-deep-learning",
-      "type": "technologies",
-      "title": {
-        "en": "Deep Learning",
-        "fr": "Apprentissage profond"
-      },
-      "link": "",
-      "sub": {
-        "en": "",
-        "fr": ""
-      },
-      "date": "",
-      "text": {
-        "en": "TensorFlow, PyTorch, Neural Networks (MLP), CNN",
-        "fr": "TensorFlow, PyTorch, Réseaux de neurones (MLP), CNN"
-      }
-    },
-    {
-      "id": "tech-computer-vision",
-      "type": "technologies",
-      "title": {
-        "en": "Computer Vision",
-        "fr": "Vision par ordinateur"
-      },
-      "link": "",
-      "sub": {
-        "en": "",
-        "fr": ""
-      },
-      "date": "",
-      "text": {
-        "en": "OpenCV, Image Classification, CNN, Transfer Learning",
-        "fr": "OpenCV, Classification d'images, CNN, Apprentissage par transfert"
-      }
-    },
-    {
-      "id": "tech-data-engineering",
+      "id": "tech-data-eng",
       "type": "technologies",
       "title": {
         "en": "Data Engineering",
-        "fr": "Ingénierie des données"
+        "fr": "Data Engineering"
       },
+      "date": "",
       "link": "",
       "sub": {
         "en": "",
         "fr": ""
       },
-      "date": "",
       "text": {
-        "en": "ETL Pipelines, Apache Airflow, Docker Compose",
-        "fr": "Pipelines ETL, Apache Airflow, Docker Compose"
+        "en": "ETL Pipelines (Bronze / Silver / Gold) - Medallion Pattern - Apache Airflow - SQLAlchemy - Open-Meteo API",
+        "fr": "Pipelines ETL (Bronze / Silver / Gold) - Architecture Medallion - Apache Airflow - SQLAlchemy - API Open-Meteo"
       }
     },
     {
-      "id": "tech-mlops-deployment",
+      "id": "tech-mlops",
       "type": "technologies",
       "title": {
         "en": "MLOps & Deployment",
-        "fr": "MLOps et déploiement"
+        "fr": "MLOps & Déploiement"
       },
+      "date": "",
       "link": "",
       "sub": {
         "en": "",
         "fr": ""
       },
+      "text": {
+        "en": "MLflow - FastAPI - Streamlit - Docker - Docker Compose - Joblib - Containerization",
+        "fr": "MLflow - FastAPI - Streamlit - Docker - Docker Compose - Joblib - Conteneurisation"
+      }
+    },
+    {
+      "id": "tech-modeling",
+      "type": "technologies",
+      "title": {
+        "en": "Modeling & System Design",
+        "fr": "Modélisation & Architecture"
+      },
       "date": "",
+      "link": "",
+      "sub": {
+        "en": "",
+        "fr": ""
+      },
       "text": {
-        "en": "MLflow, Streamlit, Docker, Joblib",
-        "fr": "MLflow, Streamlit, Docker, Joblib"
+        "en": "UML (Class, Sequence, Use Case Diagrams) - Merise (MCD, MLD, MPD)",
+        "fr": "UML (Diagrammes de classes, séquences, cas d'utilisation) - Merise (MCD, MLD, MPD)"
       }
     },
     {
-      "id": "proj-allomaalem",
-      "type": "project",
+      "id": "tech-tools",
+      "type": "technologies",
       "title": {
-        "en": "Allo Maalem",
-        "fr": "Allo Maalem"
+        "en": "Tools & Methods",
+        "fr": "Outils & Méthodes"
       },
-      "date": "2026",
-      "link": "https://github.com/yassinmaftah/AlloMaalem",
+      "date": "",
+      "link": "",
       "sub": {
-        "en": "Laravel 12, PHP 8.2, MySQL 8.0, Tailwind CSS, Stripe API, Docker",
-        "fr": "Laravel 12, PHP 8.2, MySQL 8.0, Tailwind CSS, API Stripe, Docker"
+        "en": "",
+        "fr": ""
       },
       "text": {
-        "en": "- Built role-based portals for clients and artisans with custom middleware and monthly quota enforcement.\n- Implemented concurrency-safe proposal hiring workflow using database transactions to prevent price tampering.\n- Integrated Stripe API for tiered subscriptions and automated artisan invoicing.",
-        "fr": "- Développement de portails par rôle pour les clients et les artisans avec middleware personnalisé et gestion des quotas mensuels.\n- Mise en place d'un processus d'attribution des propositions sécurisé contre les accès concurrents grâce aux transactions en base de données.\n- Intégration de l'API Stripe pour les abonnements à plusieurs niveaux et la facturation automatique des artisans."
+        "en": "Git / GitHub - Docker - Postman - VS Code - Linux / Bash - Agile (Scrum) - Trello / Jira",
+        "fr": "Git / GitHub - Docker - Postman - VS Code - Linux / Bash - Méthodes Agiles (Scrum) - Trello / Jira"
       }
     },
     {
-      "id": "proj-brainscan",
-      "type": "project",
+      "id": "tech-uiux",
+      "type": "technologies",
       "title": {
-        "en": "BrainScan AI",
-        "fr": "BrainScan AI"
+        "en": "UI/UX",
+        "fr": "UI/UX"
       },
-      "date": "2026",
-      "link": "https://github.com/yassinmaftah/brainscan-ai",
+      "date": "",
+      "link": "",
       "sub": {
-        "en": "Python 3.11, TensorFlow 2.17, Streamlit, Docker, OpenCV, Scikit-Learn",
-        "fr": "Python 3.11, TensorFlow 2.17, Streamlit, Docker, OpenCV, Scikit-learn"
+        "en": "",
+        "fr": ""
       },
       "text": {
-        "en": "- Developed a custom 3-block CNN classifying 4 brain MRI categories with 96.51% test accuracy on 7,023 scans.\n- Implemented clinical safety triage enforcing a 70% confidence threshold to flag ambiguous cases for review.\n- Containerized Streamlit interface and Jupyter research lab with multi-stage Docker Compose architecture.",
-        "fr": "- Développement d'un CNN personnalisé à trois blocs pour classer quatre catégories d'IRM cérébrales, avec une précision de 96,51 % sur un jeu de test de 7 023 images.\n- Mise en place d'un mécanisme de triage utilisant un seuil de confiance de 70 % pour signaler les cas ambigus nécessitant une vérification.\n- Conteneurisation de l'interface Streamlit et du laboratoire Jupyter avec une architecture Docker Compose multi-services."
+        "en": "Figma (Wireframing, Component Prototyping & Design Systems)",
+        "fr": "Figma (Maquettage, Prototypage de composants & Design Systems)"
       }
     },
     {
-      "id": "proj-deliveryeta",
-      "type": "project",
+      "id": "exp-youcode",
+      "type": "experience",
       "title": {
-        "en": "DeliveryETA",
-        "fr": "DeliveryETA"
+        "en": "Full-Stack & AI Developer – Academic & Client Projects",
+        "fr": "Développeuse Full Stack & IA – Projets Académiques & Réalisations"
       },
-      "date": "2026",
-      "link": "https://github.com/yassinmaftah/DeliveryETA",
+      "date": "2024 - Present",
+      "link": "https://github.com/sabri-rihab",
       "sub": {
-        "en": "Python 3.12, Scikit-Learn, Streamlit, Pandas, NumPy, Docker",
-        "fr": "Python 3.12, Scikit-learn, Streamlit, Pandas, NumPy, Docker"
+        "en": "YouCode (UM6P & Simplon), Morocco",
+        "fr": "YouCode (UM6P & Simplon), Maroc"
       },
       "text": {
-        "en": "- Engineered geospatial distance features via Haversine formula and kitchen prep duration with rollover correction.\n- Trained and tuned Random Forest regressor achieving R² of 0.764 and MAE of 3.53 minutes using 5-fold CV.\n- Deployed interactive Streamlit app with unified ColumnTransformer preprocessing to prevent data leakage.",
-        "fr": "- Création de variables géospatiales à partir de la formule de Haversine et calcul du temps de préparation avec gestion du passage à minuit.\n- Entraînement et optimisation d'un modèle Random Forest atteignant un R² de 0,764 et une erreur absolue moyenne de 3,53 minutes, avec validation croisée à cinq plis.\n- Déploiement d'une application Streamlit utilisant un ColumnTransformer commun pour éviter les fuites de données."
+        "en": "- Designed and developed full-stack web applications and machine learning systems adhering to clean code and architectural best practices\n- Implemented end-to-end MLOps workflows with Apache Airflow, MLflow, Docker, FastAPI, and Streamlit\n- Collaborated in agile teams using Git, GitHub workflows, pull request reviews, and sprint retrospectives",
+        "fr": "- Conception et développement d'applications web full-stack et de systèmes de machine learning respectant les bonnes pratiques d'architecture\n- Déploiement de workflows MLOps complets avec Apache Airflow, MLflow, Docker, FastAPI et Streamlit\n- Travail en équipe selon les méthodes agiles avec Git, revues de pull requests et sprints Scrum"
       }
     },
     {
-      "id": "proj-diabetes-mlops",
-      "type": "project",
+      "id": "edu-youcode",
+      "type": "education",
       "title": {
-        "en": "Diabetes Risk MLOps",
-        "fr": "Diabetes Risk MLOps"
+        "en": "Web & Artificial Intelligence Development | YouCode (UM6P & Simplon)",
+        "fr": "Développement Web & Intelligence Artificielle | YouCode (UM6P & Simplon)"
       },
-      "date": "2026",
-      "link": "https://github.com/yassinmaftah/diabetes-risk-mlops",
+      "date": "2024 - 2026",
+      "link": "https://youcode.ma/",
       "sub": {
-        "en": "Python, Scikit-Learn, FastAPI, Streamlit, MLflow, Apache Airflow, Docker",
-        "fr": "Python, Scikit-learn, FastAPI, Streamlit, MLflow, Apache Airflow, Docker"
+        "en": "Youssoufia, Morocco",
+        "fr": "Youssoufia, Maroc"
       },
       "text": {
-        "en": "- Built machine learning pipeline using KNN imputation, K-Means clustering, and Logistic Regression.\n- Orchestrated automated model retraining with Apache Airflow and tracked experiments using MLflow Registry.\n- Containerized FastAPI inference microservice with Pydantic validation and interactive Streamlit UI.",
-        "fr": "- Construction d'un pipeline de machine learning combinant imputation KNN, clustering K-Means et régression logistique.\n- Orchestration du réentraînement automatique avec Apache Airflow et suivi des expériences via le registre de modèles MLflow.\n- Conteneurisation d'un microservice d'inférence FastAPI avec validation Pydantic et interface interactive Streamlit."
+        "en": "- Intensive 2-year project-based curriculum covering Full-Stack Web Development, Data Engineering, and Applied AI/ML\n- Active peer-learning, agile sprints, system design, and production deployment of web applications and machine learning pipelines",
+        "fr": "- Formation intensive en 2 ans axée sur la pratique : Développement Full Stack, Data Engineering et IA/Machine Learning\n- Apprentissage par projets, méthodologies agiles (Scrum), conception logicielle et mise en production de pipelines d'IA"
       }
     },
     {
-      "id": "proj-easycoloc",
+      "id": "proj-chatla",
       "type": "project",
       "title": {
-        "en": "EasyColoc",
-        "fr": "EasyColoc"
+        "en": "Chatla – Moroccan Botanical & Nursery Marketplace",
+        "fr": "Chatla – Marketplace pour Pépinières Marocaines"
       },
       "date": "2026",
-      "link": "https://github.com/yassinmaftah/EasyColoc",
+      "link": "https://github.com/sabri-rihab/Chatla",
       "sub": {
-        "en": "Laravel 12, PHP 8.2, Blade, Tailwind CSS, MariaDB, Docker",
-        "fr": "Laravel 12, PHP 8.2, Blade, Tailwind CSS, MariaDB, Docker"
+        "en": "PHP 8.4, Laravel 13, Tailwind CSS, Alpine.js, PostgreSQL/MySQL, Docker",
+        "fr": "PHP 8.4, Laravel 13, Tailwind CSS, Alpine.js, PostgreSQL/MySQL, Docker"
       },
       "text": {
-        "en": "- Implemented automated equal bill splitting and real-time bilateral debt tracking with 1-click settlement.\n- Created a gamified roommate reputation score with transactional debt reallocation upon member departure.\n- Built multi-tier RBAC system (Admin, Owner, Member) with secure cryptographic token email invitations.",
-        "fr": "- Automatisation du partage équitable des dépenses et du suivi des dettes bilatérales en temps réel, avec règlement en un clic.\n- Création d'un score de réputation entre colocataires et réattribution transactionnelle des dettes lors du départ d'un membre.\n- Mise en place d'un contrôle d'accès par rôles (administrateur, propriétaire, membre) et d'invitations par e-mail sécurisées par jeton."
+        "en": "- Architected a multi-vendor marketplace connecting Moroccan plant nurseries with gardeners and landscapers\n- Built advanced botanical discovery with multi-criteria filtering (growth stages, sunlight, watering needs, toxicity)\n- Developed nursery owner dashboard with real-time KPI metrics, stock alerts, inventory controls, and geolocation",
+        "fr": "- Conception d'une marketplace multi-vendeurs reliant les pépinières marocaines aux particuliers et paysagistes\n- Développement d'un moteur de recherche botanique multicritère (stade de croissance, ensoleillement, arrosage, toxicité)\n- Création d'un espace de gestion pour pépiniéristes avec indicateurs clés (KPIs), alertes de stock et géolocalisation"
       }
     },
     {
-      "id": "proj-neuroscan",
+      "id": "proj-diagnostic-multimodal",
       "type": "project",
       "title": {
-        "en": "NeuroScan-AI",
-        "fr": "NeuroScan-AI"
+        "en": "Multimodal Brain Tumor Diagnostic System (Classification & Detection)",
+        "fr": "Système Multimodal de Diagnostic des Tumeurs Cérébrales"
       },
       "date": "2026",
-      "link": "https://github.com/yassinmaftah/NeuroScan-AI",
+      "link": "https://github.com/sabri-rihab/Diagnostic_multimodal",
       "sub": {
-        "en": "Python, TensorFlow, InceptionV3, YOLOv8s, FastAPI, Streamlit, MLflow, Airflow, Docker",
-        "fr": "Python, TensorFlow, InceptionV3, YOLOv8s, FastAPI, Streamlit, MLflow, Airflow, Docker"
+        "en": "Python, InceptionV3, YOLOv8n, Apache Airflow, MLflow, FastAPI, Streamlit, Docker",
+        "fr": "Python, InceptionV3, YOLOv8n, Apache Airflow, MLflow, FastAPI, Streamlit, Docker"
       },
       "text": {
-        "en": "- Fine-tuned InceptionV3 on MRI scans reaching 96.3% test accuracy and trained YOLOv8s for tumor localization.\n- Automated end-to-end data preparation, training, and evaluation pipelines via 8-task Apache Airflow DAG.\n- Exposed dual REST APIs with FastAPI, tracked models in MLflow, and deployed user interface in Streamlit.",
-        "fr": "- Ajustement d'InceptionV3 pour la classification d'IRM cérébrales avec 96,3 % de précision sur le jeu de test et entraînement de YOLOv8s pour la localisation des tumeurs.\n- Automatisation de la préparation des données, de l'entraînement et de l'évaluation avec un DAG Apache Airflow de huit tâches.\n- Exposition de deux API REST via FastAPI, suivi des modèles dans MLflow et déploiement d'une interface Streamlit."
+        "en": "- Implemented dual-stage Deep Learning pipeline: tumor classification via InceptionV3 and bounding box detection with YOLOv8n\n- Orchestrated end-to-end retraining and validation workflows using Apache Airflow with MLflow experiment tracking\n- Deployed high-performance FastAPI inference endpoints and an interactive Streamlit clinical decision-support interface",
+        "fr": "- Développement d'un pipeline Deep Learning à deux niveaux : classification par InceptionV3 et détection/localisation par YOLOv8n\n- Orchestration automatisée du réentraînement et de la validation via Apache Airflow avec suivi des métriques sous MLflow\n- Déploiement d'API d'inférence avec FastAPI et d'une interface clinique d'aide à la décision sous Streamlit"
+      }
+    },
+    {
+      "id": "proj-mentalhealth",
+      "type": "project",
+      "title": {
+        "en": "Student Mental Health Risk Predictor & MLOps Pipeline",
+        "fr": "Prédicteur de Risque de Santé Mentale Étudiante & MLOps"
+      },
+      "date": "2026",
+      "link": "https://github.com/sabri-rihab/MentalHealth_SC_1",
+      "sub": {
+        "en": "Python, Scikit-learn, Apache Airflow, Streamlit, Docker Compose, Parquet, Joblib",
+        "fr": "Python, Scikit-learn, Apache Airflow, Streamlit, Docker Compose, Parquet, Joblib"
+      },
+      "text": {
+        "en": "- Engineered automated data cleaning, feature engineering, and hyperparameter tuning pipeline for psychological risk assessment\n- Scheduled automated retraining, model evaluation, and artifact versioning using Apache Airflow DAGs\n- Built and containerized an interactive Streamlit web dashboard for real-time risk scoring and risk factor visualization",
+        "fr": "- Conception d'un pipeline complet de nettoyage, d'ingénierie des caractéristiques et d'optimisation des hyperparamètres\n- Automatisation du réentraînement, de l'évaluation du modèle et du versioning d'artefacts via des DAGs Apache Airflow\n- Développement et conteneurisation d'une application web Streamlit pour l'évaluation en temps réel des facteurs de risque"
       }
     },
     {
       "id": "proj-meteorisk",
       "type": "project",
       "title": {
-        "en": "s-MeteoRisk",
-        "fr": "s-MeteoRisk"
+        "en": "Météorisk – Weather Risk ETL Pipeline & Logistics Dashboard",
+        "fr": "Météorisk – Pipeline ETL de Risque Météorologique & Dashboard Logistique"
       },
       "date": "2026",
-      "link": "https://github.com/yassinmaftah/s-MeteoRisk",
+      "link": "https://github.com/sabri-rihab/M-t-orisk",
       "sub": {
-        "en": "Python 3.11, Apache Airflow, PostgreSQL 16, SQLAlchemy, Streamlit, Docker",
-        "fr": "Python 3.11, Apache Airflow, PostgreSQL 16, SQLAlchemy, Streamlit, Docker"
+        "en": "Python, Open-Meteo API, PostgreSQL, Apache Airflow, Streamlit, Docker, Pandas",
+        "fr": "Python, API Open-Meteo, PostgreSQL, Apache Airflow, Streamlit, Docker, Pandas"
       },
       "text": {
-        "en": "- Extracted Open-Meteo REST API forecasts and modeled data across Bronze, Silver, and Gold PostgreSQL schema.\n- Designed composite risk index evaluating wind gust thresholds, rain probability, and temperature extremes.\n- Orchestrated daily cron ETL workflows using Apache Airflow and visualized municipality risks in Streamlit.",
-        "fr": "- Extraction de prévisions via l'API REST Open-Meteo et structuration des données PostgreSQL en couches Bronze, Silver et Gold.\n- Conception d'un indice de risque combinant les seuils de rafales de vent, les probabilités de pluie et les températures extrêmes.\n- Orchestration de pipelines ETL quotidiens avec Apache Airflow et visualisation des risques pour 120 villes marocaines dans Streamlit."
+        "en": "- Implemented Medallion architecture (Bronze, Silver, Gold) ETL pipeline extracting weather forecasts across Moroccan cities\n- Engineered composite Weather Risk Score (0–100) and hazard classifications for logistics delivery planning\n- Built automated Airflow pipeline with PostgreSQL persistence and an interactive Streamlit decision-support dashboard",
+        "fr": "- Implémentation d'une architecture ETL Medallion (Bronze, Silver, Gold) extrayant les prévisions météo des villes marocaines\n- Modélisation d'un score de risque météorologique composite (0–100) et classification des aléas pour le transport logistique\n- Orchestration automatisée par Airflow avec persistance PostgreSQL et tableau de bord interactif sous Streamlit"
       }
     },
     {
-      "id": "proj-satas-bus",
+      "id": "proj-brainscan",
       "type": "project",
       "title": {
-        "en": "SATAS Bus",
-        "fr": "SATAS Bus"
+        "en": "BrainScan – MRI Brain Tumor Image Classifier",
+        "fr": "BrainScan – Classificateur d'Images IRM de Tumeurs Cérébrales"
       },
       "date": "2026",
-      "link": "https://github.com/yassinmaftah/bookbus-laravel",
+      "link": "https://github.com/sabri-rihab/BrainScan",
       "sub": {
-        "en": "Laravel 12, PHP 8.2, MariaDB, Tailwind CSS, Alpine.js, Dompdf, Docker",
-        "fr": "Laravel 12, PHP 8.2, MariaDB, Tailwind CSS, Alpine.js, Dompdf, Docker"
+        "en": "Python, TensorFlow/Keras, OpenCV, CNN, Transfer Learning, NumPy, Matplotlib",
+        "fr": "Python, TensorFlow/Keras, OpenCV, CNN, Transfer Learning, NumPy, Matplotlib"
       },
       "text": {
-        "en": "- Developed multi-hop transit search across 20 Moroccan cities with dynamic segment fare calculation.\n- Enforced 50-passenger capacity limits and race-condition-safe seat allocation to prevent overbooking.\n- Implemented automated server-side PDF e-ticket generation and self-service booking cancellation workflow.",
-        "fr": "- Développement d'une recherche de trajets avec correspondances entre 20 villes marocaines et calcul dynamique des tarifs par segment.\n- Application d'une limite de 50 passagers et sécurisation de l'attribution des sièges contre les réservations concurrentes.\n- Génération automatisée de billets électroniques PDF côté serveur et gestion des annulations en libre-service."
+        "en": "- Developed Convolutional Neural Network (CNN) models for automated multi-class brain MRI scan classification\n- Applied image preprocessing, data augmentation, and contrast enhancement using OpenCV to optimize generalization\n- Evaluated model performance achieving high precision and recall verified via confusion matrix analysis",
+        "fr": "- Développement de modèles de réseaux de neurones convolutifs (CNN) pour la classification d'IRM cérébrales\n- Prétraitement d'images médicales, augmentation de données et rehaussement de contraste avec OpenCV\n- Évaluation rigoureuse des performances avec matrice de confusion garantissant une haute précision diagnostique"
       }
     },
     {
-      "id": "proj-virtualworkspace",
+      "id": "proj-deliveryeta",
       "type": "project",
       "title": {
-        "en": "Workspace Manager",
-        "fr": "Workspace Manager"
+        "en": "DeliveryETA – Food & Package Delivery Time Prediction",
+        "fr": "DeliveryETA – Prédiction du Temps de Livraison"
+      },
+      "date": "2026",
+      "link": "https://github.com/sabri-rihab/DeliveryETA",
+      "sub": {
+        "en": "Python, Scikit-learn, Random Forest Regressor, Pandas, Feature Engineering, GridSearchCV",
+        "fr": "Python, Scikit-learn, Random Forest Regressor, Pandas, Feature Engineering, GridSearchCV"
+      },
+      "text": {
+        "en": "- Developed supervised regression models (Random Forest, Gradient Boosting) to forecast real-time delivery arrival times\n- Conducted advanced feature engineering on traffic density, weather conditions, urban transit zones, and pickup delays\n- Optimized model hyperparameters using GridSearchCV to minimize MAE and RMSE prediction errors",
+        "fr": "- Modélisation par régression supervisée (Random Forest, Gradient Boosting) pour prédire l'heure d'arrivée des livraisons\n- Ingénierie des caractéristiques sur la densité du trafic, les conditions météo, les zones urbaines et les délais de préparation\n- Optimisation des hyperparamètres par GridSearchCV afin de minimiser les erreurs de prédiction MAE et RMSE"
+      }
+    },
+    {
+      "id": "proj-diabetes-risk",
+      "type": "project",
+      "title": {
+        "en": "DiabèteRisque – Clinical Diabetes Risk Prediction & MLOps",
+        "fr": "DiabèteRisque – Prédiction du Risque de Diabète & MLOps"
+      },
+      "date": "2026",
+      "link": "https://github.com/sabri-rihab/Diab-teRisque",
+      "sub": {
+        "en": "Python, Scikit-learn, FastAPI, Streamlit, MLflow, Docker Compose, Apache Airflow",
+        "fr": "Python, Scikit-learn, FastAPI, Streamlit, MLflow, Docker Compose, Apache Airflow"
+      },
+      "text": {
+        "en": "- Built machine learning classification models for early diabetes detection based on clinical patient health metrics\n- Managed class imbalance with SMOTE, performed feature scaling, and tracked experiment iterations via MLflow\n- Deployed end-to-end containerized solution with FastAPI REST endpoints and Streamlit patient evaluation interface",
+        "fr": "- Modélisation prédictive supervisée pour le dépistage précoce du risque de diabète à partir de métriques cliniques\n- Gestion du déséquilibre des classes par SMOTE, normalisation des données et suivi des entraînements sous MLflow\n- Déploiement d'une solution conteneurisée avec API REST FastAPI et interface interactive d'évaluation sous Streamlit"
+      }
+    },
+    {
+      "id": "proj-easycoloc",
+      "type": "project",
+      "title": {
+        "en": "EasyColoc – Shared Living Expense & Debt Settlement Platform",
+        "fr": "EasyColoc – Gestion de Dépenses et Dettes en Colocation"
+      },
+      "date": "2026",
+      "link": "https://github.com/sabri-rihab/EasyColoc",
+      "sub": {
+        "en": "Laravel, Blade, Tailwind CSS, MySQL, JavaScript, UML Design",
+        "fr": "Laravel, Blade, Tailwind CSS, MySQL, JavaScript, Modélisation UML"
+      },
+      "text": {
+        "en": "- Built a collaborative flat-sharing web application to manage communal expenses and automatically calculate shared balances\n- Designed graph-based debt simplification algorithm to optimize reimbursements and eliminate circular debts\n- Structured relational database schemas with UML class and sequence diagrams, featuring secure invitation token workflows",
+        "fr": "- Développement d'une application web de gestion de dépenses communes avec calcul automatique des soldes entre colocataires\n- Conception d'un algorithme d'optimisation des dettes pour simplifier les remboursements et éliminer les transactions circulaires\n- Modélisation de la base de données relationnelle (diagrammes UML) et mise en place d'invitations sécurisées par jeton"
+      }
+    },
+    {
+      "id": "proj-ggmanager",
+      "type": "project",
+      "title": {
+        "en": "GGManager – Competitive E-Sport Tournament Management Platform",
+        "fr": "GGManager – Plateforme de Gestion de Tournois E-Sport"
+      },
+      "date": "2026",
+      "link": "https://github.com/sabri-rihab/GGManager-",
+      "sub": {
+        "en": "PHP 8, Laravel, Laravel Sanctum, MySQL, Tailwind CSS, REST API",
+        "fr": "PHP 8, Laravel, Laravel Sanctum, MySQL, Tailwind CSS, API REST"
+      },
+      "text": {
+        "en": "- Developed tournament management platform supporting team registrations, single/double elimination brackets, and match scheduling\n- Implemented role-based authorization (Organizers, Competitors, Spectators) secured with Laravel Sanctum API tokens\n- Built real-time score reporting and dynamic leaderboard standings computation with automated tie-breaking",
+        "fr": "- Conception d'une plateforme de tournois e-sport gérant inscriptions d'équipes, arbres de tournois et plannings de matchs\n- Implémentation d'un système de permissions par rôles (Organisateurs, Joueurs, Spectateurs) sécurisé par Laravel Sanctum\n- Gestion des scores en direct, calcul dynamique des classements et départage automatique des égalités"
+      }
+    },
+    {
+      "id": "proj-worksphere",
+      "type": "project",
+      "title": {
+        "en": "WorkSphere – Interactive Office Floor Plan & Space Allocation",
+        "fr": "WorkSphere – Gestion Interactive de Plan d'Étage & Espaces de Travail"
       },
       "date": "2025",
-      "link": "https://github.com/yassinmaftah/VirtualWorkspace",
+      "link": "https://github.com/sabri-rihab/Workspher",
       "sub": {
-        "en": "JavaScript Vanilla, HTML5, CSS3, LocalStorage",
-        "fr": "JavaScript natif, HTML5, CSS3, LocalStorage"
+        "en": "JavaScript Vanilla, DOM Manipulation, HTML5, CSS3, LocalStorage",
+        "fr": "JavaScript natif, Manipulation du DOM, HTML5, CSS3, LocalStorage"
       },
       "text": {
-        "en": "- Built client-side CRUD worker management with real-time input validation and LocalStorage persistence.\n- Implemented room capacity constraints and role-based access filters to dynamically optimize room assignments.\n- Designed an interactive visual floor plan displaying real-time occupancy and remaining room capacity.",
-        "fr": "- Développement côté client de la gestion CRUD des employés, avec validation des saisies en temps réel et persistance LocalStorage.\n- Mise en place de contraintes de capacité des salles et de filtres d'accès par rôle pour optimiser l'affectation des employés.\n- Conception d'un plan interactif affichant l'occupation et les places disponibles en temps réel."
+        "en": "- Designed an interactive visual floor plan enabling drag-and-drop desk assignment and real-time room capacity tracking\n- Built client-side CRUD worker management with robust input validation, regex sanitization, and LocalStorage persistence\n- Implemented business constraint validation preventing zone overcrowding and verifying role-based workspace access rules",
+        "fr": "- Conception d'un plan interactif avec affectation des postes de travail par glisser-déposer et suivi de capacité en temps réel\n- Développement CRUD complet des employés côté client avec validation des saisies et persistance LocalStorage\n- Mise en œuvre des règles métier empêchant le dépassement des jauges et contrôlant l'adéquation des profils aux zones"
       }
     },
     {
-      "id": "proj-wavepms",
+      "id": "proj-bookbus",
       "type": "project",
       "title": {
-        "en": "WavePMS",
-        "fr": "WavePMS"
+        "en": "BookBus – SATAT Intercity Coach Travel Booking Platform",
+        "fr": "BookBus – Plateforme de Réservation de Voyages en Autocar SATAT"
       },
       "date": "2026",
-      "link": "https://github.com/yassinmaftah/wavepms-saas",
+      "link": "https://github.com/sabri-rihab/bookbus-laravel",
       "sub": {
-        "en": "Laravel 12, PostgreSQL, stancl/tenancy, Filament 5, Livewire 3, Tailwind CSS, Docker",
-        "fr": "Laravel 12, PostgreSQL, stancl/tenancy, Filament 5, Livewire 3, Tailwind CSS, Docker"
+        "en": "PHP, Laravel, Blade, MySQL, Tailwind CSS, MVC Architecture",
+        "fr": "PHP, Laravel, Blade, MySQL, Tailwind CSS, Architecture MVC"
       },
       "text": {
-        "en": "- Architected multi-tenancy with PostgreSQL schema isolation via stancl/tenancy for client data separation.\n- Developed 8 role-based dashboards with Filament and Livewire for front desk, instructors, and kitchen.\n- Integrated magic-link guest portal with digital waiver signing and flight delay tracking via external APIs.",
-        "fr": "- Conception d'une architecture SaaS multi-tenant avec isolation des schémas PostgreSQL via stancl/tenancy.\n- Développement de huit tableaux de bord par rôle avec Filament et Livewire pour l'accueil, les moniteurs et la cuisine.\n- Intégration d'un portail client par lien magique, de la signature de décharges numériques et du suivi des retards de vol via API externes."
+        "en": "- Developed an online booking portal for intercity coach travel across Moroccan routes with dynamic departure scheduling\n- Created interactive seat selection engine preventing double-booking through atomic database state transitions\n- Built back-office administration suite for transit operators to manage bus fleets, drivers, routes, and ticket validations",
+        "fr": "- Développement d'un portail de réservation en ligne pour les lignes d'autocars interurbaines au Maroc\n- Conception d'un module de sélection interactive des sièges prévenant les réservations en doublon via transactions SQL\n- Espace d'administration pour la gestion de la flotte de cars, des chauffeurs, des lignes régulières et de la billetterie"
       }
     },
     {
-      "id": "proj-quranplatform",
+      "id": "proj-loyaltypoints",
       "type": "project",
       "title": {
-        "en": "QuranPlatform",
-        "fr": "QuranPlatform"
+        "en": "LoyaltyPoints – Customer Rewards & Points Redemption Engine",
+        "fr": "LoyaltyPoints – Moteur de Fidélisation & Récompenses Clients"
       },
       "date": "2026",
-      "link": "https://github.com/yassinmaftah/backend-Q",
+      "link": "https://github.com/sabri-rihab/loyaltyPoints",
       "sub": {
-        "en": "Laravel 12, React 19, Vite 8, Tailwind CSS v4, SQLite/MySQL, Sanctum, Docker",
-        "fr": "Laravel 12, React 19, Vite 8, Tailwind CSS v4, SQLite/MySQL, Sanctum, Docker"
+        "en": "PHP, Object-Oriented Programming (OOP / MVC), MySQL, JavaScript, Tailwind CSS",
+        "fr": "PHP, Programmation Orientée Objet (POO / MVC), MySQL, JavaScript, Tailwind CSS"
       },
       "text": {
-        "en": "- Built decoupled Laravel 12 REST API with Sanctum auth and React 19 SPA styled with Tailwind CSS v4.\n- Created interactive Hifz memorization tracker with 240-Thumon progress mandala and streak heatmaps.\n- Implemented video tafsir library with YouTube oEmbed integration and back-office administrative moderation.",
-        "fr": "- Développement d'une API REST Laravel 12 découplée avec authentification Sanctum et d'une SPA React 19 stylisée avec Tailwind CSS v4.\n- Création d'un suivi interactif de mémorisation du Coran avec mandala de progression sur 240 Thumon et calendriers de régularité.\n- Intégration d'une bibliothèque vidéo de tafsir via YouTube oEmbed et d'une interface d'administration pour la modération."
-      }
-    },
-    {
-      "id": "proj-youcode",
-      "type": "project",
-      "title": {
-        "en": "YouCode",
-        "fr": "YouCode"
-      },
-      "date": "2026",
-      "link": "https://github.com/yassinmaftah/yc-backend",
-      "sub": {
-        "en": "Laravel 12, React 19, Vite 8, Tailwind CSS v4, Dompdf, Docker",
-        "fr": "Laravel 12, React 19, Vite 8, Tailwind CSS v4, Dompdf, Docker"
-      },
-      "text": {
-        "en": "- Developed drag-and-drop ATS recruitment Kanban pipeline with custom hiring stages and deadline tracking.\n- Implemented interactive quiz and poll feed with real-time voting animations and instant explanations.\n- Built career asset vault and public recruiter portfolio with server-side PDF resume generation via Dompdf.",
-        "fr": "- Développement d'un pipeline de recrutement ATS de type Kanban par glisser-déposer, avec étapes personnalisables et suivi des échéances.\n- Création d'un fil interactif de quiz et de sondages avec animations de vote en temps réel et explications immédiates.\n- Mise en place d'un espace de ressources professionnelles et d'un portfolio public pour les recruteurs, avec génération de CV PDF côté serveur via Dompdf."
+        "en": "- Architected an e-commerce loyalty rewards engine automatically calculating earned points on customer purchases\n- Built reward redemption catalog enabling customers to convert points into discounts during checkout\n- Implemented audit-ready points transaction ledger preventing balance discrepancies with strict OOP design principles",
+        "fr": "- Conception d'un moteur de points de fidélité créditant automatiquement les points selon le montant des achats clients\n- Création d'un catalogue de récompenses permettant la conversion de points en bons de réduction au panier\n- Gestion sécurisée de l'historique des transactions de points avec contrôle d'intégrité et principes stricts de POO"
       }
     }
   ]
