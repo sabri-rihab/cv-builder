@@ -132,7 +132,15 @@ label{display:block;font-size:12px;color:var(--mut);margin:8px 0 3px}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const url=u=>!u?'':(/^(https?:|mailto:|tel:)/.test(u)?u:'https://'+u);
-const TYPES=[['technologies','Technologies'],['project','Projects'],['experience','Experience'],['education','Education'],['other','Other']];
+const TYPES=[
+  ['education','Education'],
+  ['technologies','Technical Skills'],
+  ['experience','Professional Experience'],
+  ['project_fs','Full-Stack Projects'],
+  ['project_ai','AI & Machine Learning Projects'],
+  ['project','Other Projects'],
+  ['other','Other']
+];
 const KEY='cvbuilder.v1';
 let S;
 
@@ -177,42 +185,584 @@ function extractUser(u){
 }
 
 function seed(){
- return{
-  profile:{
-   name:'Rihab Sabri',
-   phone:'+212 600000000',
-   email:'rihabsabri21@gmail.com',
-   city:'Morocco',
-   github:'github.com/sabri-rihab',
-   linkedin:'linkedin.com/in/rihab-sabri',
-   headline:{en:'Full-Stack Developer & AI/ML Engineer',fr:'Développeuse Full Stack & Ingénieure IA/ML'},
-   langs:{
-    en:'Arabic: Native\nFrench: Fluent (B2/C1)\nEnglish: Professional (B2)',
-    fr:'Arabe : Langue maternelle\nFrançais : Niveau avancé (B2/C1)\nAnglais : Niveau professionnel (B2)'
-   },
-   photo:''
+ return {
+  "profile": {
+    "name": "Rihab Sabri",
+    "phone": "+212 767 85 03 10",
+    "email": "rihabsabri21@gmail.com",
+    "city": "Agadir, Morocco",
+    "github": "https://github.com/sabri-rihab",
+    "linkedin": "https://www.linkedin.com/in/sabri-rihab/",
+    "headline": {
+      "en": "Full-Stack Developer",
+      "fr": "Développeuse Full-Stack"
+    },
+    "langs": {
+      "en": "Arabic: Native\nFrench: Fluent\nEnglish: Fluent",
+      "fr": "Arabe : Langue maternelle\nFrançais : Courant\nAnglais : Courant"
+    },
+    "photo": ""
   },
-  items:[
-   {id:'t1',type:'technologies',title:{en:'Front-End',fr:'Front-End'},link:'',sub:{en:'',fr:''},date:'',text:{en:'HTML5 / CSS3 - JavaScript (ES6+) - Blade - Tailwind CSS - Alpine.js - Responsive Design',fr:'HTML5 / CSS3 - JavaScript (ES6+) - Blade - Tailwind CSS - Alpine.js - Design Responsive'}},
-   {id:'t2',type:'technologies',title:{en:'Back-End',fr:'Back-End'},link:'',sub:{en:'',fr:''},date:'',text:{en:'PHP 8+ - Laravel (11/13) - RESTful API - Laravel Sanctum - MVC Architecture - OOP',fr:'PHP 8+ - Laravel (11/13) - API REST - Laravel Sanctum - Architecture MVC - POO'}},
-   {id:'t3',type:'technologies',title:{en:'Databases',fr:'Bases de données'},link:'',sub:{en:'',fr:''},date:'',text:{en:'MySQL - PostgreSQL - SQLite - Relational Modeling & Indexing',fr:'MySQL - PostgreSQL - SQLite - Modélisation relationnelle & Indexation'}},
-   {id:'t4',type:'technologies',title:{en:'Machine Learning & Deep Learning',fr:'Machine Learning & Deep Learning'},link:'',sub:{en:'',fr:''},date:'',text:{en:'Scikit-learn - PyTorch - TensorFlow - InceptionV3 - YOLOv8 - CNN - Regression - Classification - SMOTE - GridSearchCV',fr:'Scikit-learn - PyTorch - TensorFlow - InceptionV3 - YOLOv8 - CNN - Régression - Classification - SMOTE - GridSearchCV'}},
-   {id:'t5',type:'technologies',title:{en:'MLOps & Deployment',fr:'MLOps & Déploiement'},link:'',sub:{en:'',fr:''},date:'',text:{en:'MLflow - FastAPI - Streamlit - Docker - Docker Compose - Joblib',fr:'MLflow - FastAPI - Streamlit - Docker - Docker Compose - Joblib'}},
-   {id:'e1',type:'experience',title:{en:'Full-Stack & AI Developer – Academic & Client Projects',fr:'Développeuse Full Stack & IA – Projets Académiques & Réalisations'},date:'2024 - Present',link:'https://github.com/sabri-rihab',sub:{en:'YouCode (UM6P & Simplon), Morocco',fr:'YouCode (UM6P & Simplon), Maroc'},text:{en:'- Designed and developed full-stack web applications and machine learning systems adhering to clean code and architectural best practices\n- Implemented end-to-end MLOps workflows with Apache Airflow, MLflow, Docker, FastAPI, and Streamlit\n- Collaborated in agile teams using Git, GitHub workflows, pull request reviews, and sprint retrospectives',fr:'- Conception et développement d\'applications web full-stack et de systèmes de machine learning respectant les bonnes pratiques d\'architecture\n- Déploiement de workflows MLOps complets avec Apache Airflow, MLflow, Docker, FastAPI et Streamlit\n- Travail en équipe selon les méthodes agiles avec Git, revues de pull requests et sprints Scrum'}},
-   {id:'ed1',type:'education',title:{en:'Web & Artificial Intelligence Development | YouCode (UM6P & Simplon)',fr:'Développement Web & Intelligence Artificielle | YouCode (UM6P & Simplon)'},date:'2024 - 2026',link:'https://youcode.ma/',sub:{en:'Youssoufia, Morocco',fr:'Youssoufia, Maroc'},text:{en:'- Intensive 2-year project-based curriculum covering Full-Stack Web Development, Data Engineering, and Applied AI/ML\n- Active peer-learning, agile sprints, system design, and production deployment of web applications and machine learning pipelines',fr:'- Formation intensive en 2 ans axée sur la pratique : Développement Full Stack, Data Engineering et IA/Machine Learning\n- Apprentissage par projets, méthodologies agiles (Scrum), conception logicielle et mise en production de pipelines d\'IA'}},
-   {id:'a1',type:'project',title:{en:'Chatla – Moroccan Botanical & Nursery Marketplace',fr:'Chatla – Marketplace pour Pépinières Marocaines'},date:'2026',link:'https://github.com/sabri-rihab/Chatla',sub:{en:'PHP 8.4, Laravel 13, Tailwind CSS, Alpine.js, PostgreSQL/MySQL, Docker',fr:'PHP 8.4, Laravel 13, Tailwind CSS, Alpine.js, PostgreSQL/MySQL, Docker'},text:{en:'- Architected a multi-vendor marketplace connecting Moroccan plant nurseries with gardeners and landscapers\n- Built advanced botanical discovery with multi-criteria filtering (growth stages, sunlight, watering needs, toxicity)\n- Developed nursery owner dashboard with real-time KPI metrics, stock alerts, inventory controls, and geolocation',fr:'- Conception d\'une marketplace multi-vendeurs reliant les pépinières marocaines aux particuliers et paysagistes\n- Développement d\'un moteur de recherche botanique multicritère (stade de croissance, ensoleillement, arrosage, toxicité)\n- Création d\'un espace de gestion pour pépiniéristes avec indicateurs clés (KPIs), alertes de stock et géolocalisation'}}
+  "items": [
+    {
+      "id": "edu-youcode",
+      "type": "education",
+      "title": {
+        "en": "Full-Stack / AI Development",
+        "fr": "Développement Full-Stack et Intelligence Artificielle"
+      },
+      "date": "2025 – Present",
+      "link": "https://youcode.ma/",
+      "sub": {
+        "en": "YouCode - UM6P, Safi",
+        "fr": "YouCode - UM6P, Safi"
+      },
+      "text": {
+        "en": "- Intensive hands-on project-based curriculum covering Full-Stack Web Development, Data Engineering, and Applied AI/ML.\n- Active peer-learning, agile sprints (Scrum/Kanban), system design, and production deployment of web applications and machine learning pipelines.",
+        "fr": "- Formation intensive par projets en Développement Web Full-Stack, Data Engineering et IA/Machine Learning appliqué.\n- Travail collaboratif en équipe agile (Scrum/Kanban), architecture logicielle et mise en production d'applications web et de pipelines d'IA."
+      }
+    },
+    {
+      "id": "edu-ista",
+      "type": "education",
+      "title": {
+        "en": "Specialized Technician Diploma in Digital Development (TSDD)",
+        "fr": "Diplôme de Technicien Spécialisé en Développement Digital"
+      },
+      "date": "2022 - 2024",
+      "link": "",
+      "sub": {
+        "en": "ISTA Taddart, Agadir",
+        "fr": "ISTA Taddart, Agadir"
+      },
+      "text": {
+        "en": "- Comprehensive training in algorithms, object-oriented programming (OOP), relational databases, web development, and digital solutions.",
+        "fr": "- Formation approfondie en algorithmique, programmation orientée objet (POO), bases de données relationnelles, développement web et modélisation logicielle."
+      }
+    },
+    {
+      "id": "edu-bac",
+      "type": "education",
+      "title": {
+        "en": "High School Diploma in Mathematical Sciences (Track A)",
+        "fr": "Baccalauréat en Sciences Mathématiques A"
+      },
+      "date": "2022",
+      "link": "",
+      "sub": {
+        "en": "Lycée Lakhsass, Lakhsass",
+        "fr": "Lycée Lakhsass, Lakhsass"
+      },
+      "text": {
+        "en": "- Rigorous foundation in advanced mathematics, physics, and analytical problem-solving.",
+        "fr": "- Spécialisation rigoureuse en mathématiques avancées, physique et raisonnement analytique."
+      }
+    },
+    {
+      "id": "tech-frontend",
+      "type": "technologies",
+      "title": {
+        "en": "Frontend Development",
+        "fr": "Développement Front-End"
+      },
+      "date": "",
+      "link": "",
+      "sub": {
+        "en": "",
+        "fr": ""
+      },
+      "text": {
+        "en": "JavaScript, jQuery, HTML5, CSS3 - React.js, TailwindCSS, Bootstrap, Vue.js, Alpine.js",
+        "fr": "JavaScript, jQuery, HTML5, CSS3 - React.js, TailwindCSS, Bootstrap, Vue.js, Alpine.js"
+      }
+    },
+    {
+      "id": "tech-backend",
+      "type": "technologies",
+      "title": {
+        "en": "Backend Development",
+        "fr": "Développement Back-End"
+      },
+      "date": "",
+      "link": "",
+      "sub": {
+        "en": "",
+        "fr": ""
+      },
+      "text": {
+        "en": "PHP, Laravel, Python, C, Node.js, Express.js, FastAPI, RESTful APIs, Laravel Sanctum",
+        "fr": "PHP, Laravel, Python, C, Node.js, Express.js, FastAPI, API REST, Laravel Sanctum"
+      }
+    },
+    {
+      "id": "tech-data-ml",
+      "type": "technologies",
+      "title": {
+        "en": "Data & ML Tools",
+        "fr": "Outils Data & ML"
+      },
+      "date": "",
+      "link": "",
+      "sub": {
+        "en": "",
+        "fr": ""
+      },
+      "text": {
+        "en": "Streamlit, Docker, Apache Airflow, Scikit-learn, MLflow - Deep Learning, NLP, ML",
+        "fr": "Streamlit, Docker, Apache Airflow, Scikit-learn, MLflow - Deep Learning, NLP, Machine Learning"
+      }
+    },
+    {
+      "id": "tech-analysis",
+      "type": "technologies",
+      "title": {
+        "en": "Analysis & Conception",
+        "fr": "Analyse & Conception"
+      },
+      "date": "",
+      "link": "",
+      "sub": {
+        "en": "",
+        "fr": ""
+      },
+      "text": {
+        "en": "Merise, MCD, UML (Class, Sequence, Use Case Diagrams), ERD",
+        "fr": "Merise, MCD, UML (Diagrammes de classes, séquences, cas d'utilisation), ERD"
+      }
+    },
+    {
+      "id": "tech-databases",
+      "type": "technologies",
+      "title": {
+        "en": "Databases",
+        "fr": "Bases de données"
+      },
+      "date": "",
+      "link": "",
+      "sub": {
+        "en": "",
+        "fr": ""
+      },
+      "text": {
+        "en": "MySQL, PostgreSQL - Relational Modeling & Query Optimization",
+        "fr": "MySQL, PostgreSQL - Modélisation relationnelle & Optimisation des requêtes"
+      }
+    },
+    {
+      "id": "tech-tools-pm",
+      "type": "technologies",
+      "title": {
+        "en": "Tools & Project Management",
+        "fr": "Outils & Gestion de Projet"
+      },
+      "date": "",
+      "link": "",
+      "sub": {
+        "en": "",
+        "fr": ""
+      },
+      "text": {
+        "en": "Git, GitHub, Jira, Trello, GitHub Planning, Postman, VS Code",
+        "fr": "Git, GitHub, Jira, Trello, GitHub Planning, Postman, VS Code"
+      }
+    },
+    {
+      "id": "tech-methodologies",
+      "type": "technologies",
+      "title": {
+        "en": "Methodologies & Web Design",
+        "fr": "Méthodologies & Conception Web"
+      },
+      "date": "",
+      "link": "",
+      "sub": {
+        "en": "",
+        "fr": ""
+      },
+      "text": {
+        "en": "Agile (Scrum, Kanban) - Web Design with Figma (Wireframing & Prototyping)",
+        "fr": "Méthodologies Agiles (Scrum, Kanban) - Conception Web sous Figma (Maquettage & Prototypage)"
+      }
+    },
+    {
+      "id": "exp-anticsolution",
+      "type": "experience",
+      "title": {
+        "en": "Intern – Full Stack Developer",
+        "fr": "Stagiaire – Développeuse Full Stack"
+      },
+      "date": "15/05/2026 - 15/07/2026",
+      "link": "",
+      "sub": {
+        "en": "AnticSolution – Tilila, Agadir",
+        "fr": "AnticSolution – Tilila, Agadir"
+      },
+      "text": {
+        "en": "- Developed a multi-tenant SaaS platform for managing reservations, activities, catering, logistics, and clients, featuring a secure guest portal and role-specific dashboards.\n- Built reactive UI components and real-time events with Vue.js, Alpine.js, Tailwind CSS, Vite, and Laravel Reverb.\n- Engineered backend services, REST APIs, and database architecture using Laravel, PHP, PostgreSQL, Filament, Redis, AWS (S3), Stripe, and Twilio.",
+        "fr": "- Développement d'une plateforme SaaS multi-tenant pour la gestion des réservations, activités, restauration, logistique et clients, avec portail invité sécurisé et tableaux de bord par rôles.\n- Création d'interfaces réactives et d'événements en temps réel avec Vue.js, Alpine.js, Tailwind CSS, Vite et Laravel Reverb.\n- Conception de l'architecture backend, APIs REST et base de données avec Laravel, PHP, PostgreSQL, Filament, Redis, AWS (S3), Stripe et Twilio."
+      }
+    },
+    {
+      "id": "exp-valableu",
+      "type": "experience",
+      "title": {
+        "en": "Intern – Software Documentation",
+        "fr": "Stagiaire – Documentation Logicielle"
+      },
+      "date": "01/04/2024 - 01/05/2024",
+      "link": "",
+      "sub": {
+        "en": "Vala Bleu – Al Massira, Agadir",
+        "fr": "Vala Bleu – Al Massira, Agadir"
+      },
+      "text": {
+        "en": "- Created user guides and technical documentation for two software systems.\n- Documented user interfaces, core features, interactive elements, and end-to-end user workflows.",
+        "fr": "- Rédaction de manuels d'utilisation et de documentations techniques pour deux solutions logicielles.\n- Modélisation et documentation des interfaces utilisateurs, fonctionnalités métier, boutons et parcours utilisateurs."
+      }
+    },
+    {
+      "id": "proj-chatla",
+      "type": "project_fs",
+      "title": {
+        "en": "Chatla – Moroccan Botanical & Nursery Marketplace",
+        "fr": "Chatla – Marketplace pour Pépinières Marocaines"
+      },
+      "date": "May 2026",
+      "link": "https://github.com/sabri-rihab/Chatla",
+      "sub": {
+        "en": "Laravel, PHP, JavaScript, CSS, Tokens, REST API, Tailwind CSS, Alpine.js, Docker",
+        "fr": "Laravel, PHP, JavaScript, CSS, Tokens, API REST, Tailwind CSS, Alpine.js, Docker"
+      },
+      "text": {
+        "en": "- Platform connecting plant nurseries with customers, simplifying catalog management and the search for available plants.\n- Architected multi-criteria botanical search across Moroccan regions, plant families, growth stages, sunlight, watering needs, and toxicity.\n- Developed nursery owner dashboard with real-time KPI counters, low-stock alerts, inventory controls, and geolocation coordinates.",
+        "fr": "- Plateforme reliant les pépinières aux clients, facilitant la recherche de plantes et la gestion de catalogue.\n- Moteur de recherche multicritère par régions marocaines, familles botaniques, stades de croissance, ensoleillement, arrosage et toxicité.\n- Espace de gestion pour pépiniéristes avec indicateurs clés (KPIs) en temps réel, alertes de stock et géolocalisation."
+      }
+    },
+    {
+      "id": "proj-gourmetlibrary",
+      "type": "project_fs",
+      "title": {
+        "en": "GourmetLibrary – Culinary Books & Recipe Collection Platform",
+        "fr": "GourmetLibrary – Gestion de Livres Culinaires & Recettes"
+      },
+      "date": "April 2026",
+      "link": "https://github.com/sabri-rihab/GourmetLibrary",
+      "sub": {
+        "en": "Laravel, PHP, Vue.js, WebSocket, Tokens, REST API, MySQL, Tailwind CSS",
+        "fr": "Laravel, PHP, Vue.js, WebSocket, Tokens, API REST, MySQL, Tailwind CSS"
+      },
+      "text": {
+        "en": "- Platform for managing a collection of books and cooking recipes, featuring search, availability tracking, and book condition management.\n- Built real-time availability updates and notifications using WebSockets and a reactive Vue.js interface.\n- Implemented token-secured REST API, loan history tracking, and back-office administrative moderation tools.",
+        "fr": "- Plateforme de gestion d'une collection de livres et recettes culinaires, avec recherche et suivi de l'état des ouvrages.\n- Mises à jour de disponibilité et notifications en direct grâce aux WebSockets et interface réactive Vue.js.\n- Mise en place d'une API REST sécurisée par jetons, suivi des emprunts et outils d'administration."
+      }
+    },
+    {
+      "id": "proj-easycoloc",
+      "type": "project_fs",
+      "title": {
+        "en": "EasyColoc – Shared Living Expense & Debt Settlement Platform",
+        "fr": "EasyColoc – Gestion de Dépenses et Dettes en Colocation"
+      },
+      "date": "March 2026",
+      "link": "https://github.com/sabri-rihab/EasyColoc",
+      "sub": {
+        "en": "Laravel, Blade, Tailwind CSS, MySQL, JavaScript, UML Modeling",
+        "fr": "Laravel, Blade, Tailwind CSS, MySQL, JavaScript, Modélisation UML"
+      },
+      "text": {
+        "en": "- Collaborative flat-sharing application to track communal expenses and eliminate manual balance calculations.\n- Implemented graph-based debt simplification algorithm to optimize mutual repayments (\"who owes whom\").\n- Structured relational schema with UML diagrams and secure token-based invitation links.",
+        "fr": "- Application collaborative de colocation pour le suivi des dépenses communes et l'équilibrage des comptes.\n- Algorithme d'optimisation des dettes pour simplifier les remboursements et éviter les transactions superflues.\n- Schéma relationnel modélisé sous UML et système d'invitations sécurisées par jetons."
+      }
+    },
+    {
+      "id": "proj-ggmanager",
+      "type": "project_fs",
+      "title": {
+        "en": "GGManager – Competitive E-Sport Tournament Management Platform",
+        "fr": "GGManager – Plateforme de Tournois E-Sport"
+      },
+      "date": "March 2026",
+      "link": "https://github.com/sabri-rihab/GGManager-",
+      "sub": {
+        "en": "PHP 8, Laravel, Laravel Sanctum, MySQL, Tailwind CSS, REST API",
+        "fr": "PHP 8, Laravel, Laravel Sanctum, MySQL, Tailwind CSS, API REST"
+      },
+      "text": {
+        "en": "- Competitive tournament platform supporting player registrations, bracket generation, and match scheduling.\n- Implemented 3-role authorization (Organizers, Players, Spectators) secured with Laravel Sanctum tokens.\n- Dynamic leaderboard computation with real-time match score updates and automated bracket progression.",
+        "fr": "- Plateforme de tournois e-sport gérant inscriptions d'équipes, arbres de tournois et plannings de matchs.\n- Authentification à 3 rôles (Organisateurs, Joueurs, Spectateurs) sécurisée par jetons Laravel Sanctum.\n- Calcul automatique des classements, mise à jour des scores en direct et progression dans les brackets."
+      }
+    },
+    {
+      "id": "proj-worksphere",
+      "type": "project_fs",
+      "title": {
+        "en": "WorkSphere – Interactive Office Floor Plan & Space Allocation",
+        "fr": "WorkSphere – Gestion Interactive de Plan d'Étage"
+      },
+      "date": "February 2026",
+      "link": "https://github.com/sabri-rihab/Workspher",
+      "sub": {
+        "en": "JavaScript Vanilla, DOM Manipulation, HTML5, CSS3, LocalStorage",
+        "fr": "JavaScript natif, Manipulation du DOM, HTML5, CSS3, LocalStorage"
+      },
+      "text": {
+        "en": "- Interactive visual floor plan web app enabling drag-and-drop worker desk placement and zone capacity management.\n- Built client-side CRUD worker management with real-time validation and LocalStorage persistence.\n- Enforced business constraint rules preventing room overcrowding and validating role-based space assignments.",
+        "fr": "- Application interactive de plan d'étage avec affectation des postes par glisser-déposer et contrôle des capacités.\n- Gestion CRUD des employés côté client avec validation des formulaires et persistance LocalStorage.\n- Contrôle en temps réel des jauges de salles et respect des règles métier d'accès aux zones."
+      }
+    },
+    {
+      "id": "proj-bookbus",
+      "type": "project_fs",
+      "title": {
+        "en": "BookBus – SATAT Intercity Coach Travel Booking Platform",
+        "fr": "BookBus – Réservation de Voyages en Autocar SATAT"
+      },
+      "date": "January 2026",
+      "link": "https://github.com/sabri-rihab/bookbus-laravel",
+      "sub": {
+        "en": "PHP, Laravel, Blade, MySQL, Tailwind CSS, MVC Architecture",
+        "fr": "PHP, Laravel, Blade, MySQL, Tailwind CSS, Architecture MVC"
+      },
+      "text": {
+        "en": "- Online booking portal for intercity coach transit network with dynamic departure schedules.\n- Developed interactive seat selection preventing double-booking through atomic database transactions.\n- Back-office operations dashboard for fleet management, route scheduling, and ticket verification.",
+        "fr": "- Portail de réservation en ligne pour réseau d'autocars interurbains avec horaires de départ dynamiques.\n- Sélection interactive des places assises évitant les réservations en doublon via transactions SQL.\n- Tableau de bord opérateur pour la gestion de flotte, la planification des trajets et le contrôle des billets."
+      }
+    },
+    {
+      "id": "proj-loyaltypoints",
+      "type": "project_fs",
+      "title": {
+        "en": "LoyaltyPoints – Customer Rewards & Redemption Platform",
+        "fr": "LoyaltyPoints – Moteur de Fidélité & Récompenses Clients"
+      },
+      "date": "January 2026",
+      "link": "https://github.com/sabri-rihab/loyaltyPoints",
+      "sub": {
+        "en": "PHP, Object-Oriented Programming (OOP / MVC), MySQL, JavaScript",
+        "fr": "PHP, Programmation Orientée Objet (POO / MVC), MySQL, JavaScript"
+      },
+      "text": {
+        "en": "- Customer loyalty rewards engine calculating earned points on purchases and managing gift redemptions.\n- Catalog redemption flow enabling customers to convert earned points into checkout discounts.\n- Transaction ledger ensuring points balance integrity following strict OOP design patterns.",
+        "fr": "- Moteur de fidélisation créditant automatiquement des points selon le montant des achats clients.\n- Catalogue d'échange permettant la conversion des points en réductions lors du paiement.\n- Historique des transactions garantissant l'intégrité des soldes selon les principes stricts de la POO."
+      }
+    },
+    {
+      "id": "proj-diagnostic-multimodal",
+      "type": "project_ai",
+      "title": {
+        "en": "Multimodal Brain Tumor Diagnostics (Classification & Detection)",
+        "fr": "Diagnostic Multimodal des Tumeurs Cérébrales"
+      },
+      "date": "2026",
+      "link": "https://github.com/sabri-rihab/Diagnostic_multimodal",
+      "sub": {
+        "en": "Python, InceptionV3, YOLOv8n, Apache Airflow, MLflow, FastAPI, Streamlit, Docker",
+        "fr": "Python, InceptionV3, YOLOv8n, Apache Airflow, MLflow, FastAPI, Streamlit, Docker"
+      },
+      "text": {
+        "en": "- Dual-stage Deep Learning pipeline: tumor classification via InceptionV3 and bounding box detection with YOLOv8n.\n- Orchestrated automated retraining and validation pipelines using Apache Airflow with MLflow tracking.\n- Deployed high-throughput FastAPI inference service and interactive Streamlit clinical diagnostic dashboard.",
+        "fr": "- Pipeline Deep Learning à deux niveaux : classification par InceptionV3 et détection/localisation par YOLOv8n.\n- Orchestration automatisée du réentraînement sous Apache Airflow avec suivi des métriques sous MLflow.\n- Déploiement d'une API d'inférence FastAPI et d'un tableau de bord clinique interactif sous Streamlit."
+      }
+    },
+    {
+      "id": "proj-mentalhealth",
+      "type": "project_ai",
+      "title": {
+        "en": "Student Mental Health Risk Predictor & MLOps Pipeline",
+        "fr": "Prédicteur de Risque de Santé Mentale Étudiante & MLOps"
+      },
+      "date": "2026",
+      "link": "https://github.com/sabri-rihab/MentalHealth_SC_1",
+      "sub": {
+        "en": "Python, Scikit-learn, Apache Airflow, Streamlit, Docker Compose, Parquet, Joblib",
+        "fr": "Python, Scikit-learn, Apache Airflow, Streamlit, Docker Compose, Parquet, Joblib"
+      },
+      "text": {
+        "en": "- End-to-end MLOps pipeline for psychological risk assessment with data preprocessing and hyperparameter tuning.\n- Scheduled automated retraining, model evaluation, and artifact versioning via Apache Airflow DAGs.\n- Containerized interactive Streamlit web dashboard for real-time risk scoring and risk factor visualization.",
+        "fr": "- Pipeline MLOps complet pour l'évaluation des risques psychologiques avec nettoyage et optimisation des modèles.\n- Réentraînement automatisé, évaluation continue et versioning des modèles via des DAGs Apache Airflow.\n- Application web interactive conteneurisée sous Streamlit pour l'analyse en direct des facteurs de risque."
+      }
+    },
+    {
+      "id": "proj-meteorisk",
+      "type": "project_ai",
+      "title": {
+        "en": "Météorisk – Weather Risk ETL Pipeline & Logistics Dashboard",
+        "fr": "Météorisk – Pipeline ETL Météorologique & Dashboard Logistique"
+      },
+      "date": "2026",
+      "link": "https://github.com/sabri-rihab/M-t-orisk",
+      "sub": {
+        "en": "Python, Open-Meteo API, PostgreSQL, Apache Airflow, Streamlit, Docker, Pandas",
+        "fr": "Python, API Open-Meteo, PostgreSQL, Apache Airflow, Streamlit, Docker, Pandas"
+      },
+      "text": {
+        "en": "- Medallion architecture (Bronze, Silver, Gold) ETL pipeline ingesting weather forecasts across Moroccan cities.\n- Engineered composite Weather Risk Score (0–100) and hazard classifications for logistics delivery planning.\n- Automated Airflow scheduling with PostgreSQL storage and interactive Streamlit monitoring dashboard.",
+        "fr": "- Architecture ETL Medallion (Bronze, Silver, Gold) collectant les prévisions météo des villes marocaines.\n- Score composite de risque météo (0–100) et alertes pour l'optimisation des tournées logistiques.\n- Automatisation sous Apache Airflow avec stockage PostgreSQL et visualisations sous Streamlit."
+      }
+    },
+    {
+      "id": "proj-brainscan",
+      "type": "project_ai",
+      "title": {
+        "en": "BrainScan – MRI Brain Tumor Image Classifier",
+        "fr": "BrainScan – Classificateur d'Images IRM de Tumeurs Cérébrales"
+      },
+      "date": "2026",
+      "link": "https://github.com/sabri-rihab/BrainScan",
+      "sub": {
+        "en": "Python, TensorFlow/Keras, OpenCV, CNN, Transfer Learning, NumPy, Matplotlib",
+        "fr": "Python, TensorFlow/Keras, OpenCV, CNN, Transfer Learning, NumPy, Matplotlib"
+      },
+      "text": {
+        "en": "- Convolutional Neural Network (CNN) models for automated multi-class brain MRI scan classification.\n- Applied image preprocessing, data augmentation, and contrast filtering using OpenCV.\n- Evaluated model accuracy, precision, and recall confirmed via confusion matrix analysis.",
+        "fr": "- Réseaux de neurones convolutifs (CNN) pour la classification automatisée d'IRM cérébrales.\n- Prétraitement d'images médicales, augmentation de données et rehaussement de contraste avec OpenCV.\n- Évaluation des métriques diagnostiques (précision, rappel) validée par matrice de confusion."
+      }
+    },
+    {
+      "id": "proj-deliveryeta",
+      "type": "project_ai",
+      "title": {
+        "en": "DeliveryETA – Food & Package Delivery Time Prediction",
+        "fr": "DeliveryETA – Prédiction du Temps de Livraison"
+      },
+      "date": "2026",
+      "link": "https://github.com/sabri-rihab/DeliveryETA",
+      "sub": {
+        "en": "Python, Scikit-learn, Random Forest Regressor, Pandas, Feature Engineering, GridSearchCV",
+        "fr": "Python, Scikit-learn, Random Forest Regressor, Pandas, Feature Engineering, GridSearchCV"
+      },
+      "text": {
+        "en": "- Supervised regression models (Random Forest, Gradient Boosting) predicting food delivery arrival times.\n- Feature engineering on traffic congestion, weather factors, preparation times, and delivery distances.\n- Hyperparameter optimization with GridSearchCV minimizing MAE and RMSE prediction errors.",
+        "fr": "- Modèles de régression supervisée (Random Forest, Gradient Boosting) pour prédire l'heure d'arrivée des livraisons.\n- Ingénierie des caractéristiques : trafic, météo, temps de préparation et distances de livraison.\n- Optimisation des hyperparamètres par GridSearchCV pour minimiser les erreurs MAE et RMSE."
+      }
+    },
+    {
+      "id": "proj-diabetes-risk",
+      "type": "project_ai",
+      "title": {
+        "en": "DiabèteRisque – Clinical Diabetes Risk Prediction & MLOps",
+        "fr": "DiabèteRisque – Prédiction du Risque de Diabète & MLOps"
+      },
+      "date": "2026",
+      "link": "https://github.com/sabri-rihab/Diab-teRisque",
+      "sub": {
+        "en": "Python, Scikit-learn, FastAPI, Streamlit, MLflow, Docker Compose, Apache Airflow",
+        "fr": "Python, Scikit-learn, FastAPI, Streamlit, MLflow, Docker Compose, Apache Airflow"
+      },
+      "text": {
+        "en": "- Predictive modeling system for early clinical detection of diabetes risk based on patient health indicators.\n- Handled class imbalance using SMOTE, standardized features, and tracked experiments via MLflow.\n- Containerized deployment with FastAPI REST inference endpoints and interactive Streamlit patient interface.",
+        "fr": "- Système prédictif de dépistage précoce du risque de diabète à partir d'indicateurs cliniques.\n- Gestion du déséquilibre de classes par SMOTE, normalisation et suivi des modèles sous MLflow.\n- Déploiement conteneurisé avec API REST FastAPI et interface interactive sous Streamlit."
+      }
+    }
   ],
-  cvs:[
-   {id:'c1',name:'Master CV (EN)',lang:'en',headline:'Full-Stack Developer & AI/ML Engineer',ids:['t1','t2','t3','t4','t5','e1','ed1','a1'],accent:'#2f4a7d',photo:true},
-   {id:'c2',name:'Master CV (FR)',lang:'fr',headline:'Développeuse Full Stack & Ingénieure IA/ML',ids:['t1','t2','t3','t4','t5','e1','ed1','a1'],accent:'#2f4a7d',photo:true}
+  "cvs": [
+    {
+      "id": "c1",
+      "name": "Full-Stack Developer (EN)",
+      "lang": "en",
+      "headline": "Full-Stack Developer",
+      "ids": [
+        "edu-youcode",
+        "edu-ista",
+        "edu-bac",
+        "tech-frontend",
+        "tech-backend",
+        "tech-databases",
+        "tech-analysis",
+        "tech-tools-pm",
+        "tech-methodologies",
+        "exp-anticsolution",
+        "exp-valableu",
+        "proj-chatla",
+        "proj-gourmetlibrary",
+        "proj-easycoloc"
+      ],
+      "accent": "#2f4a7d",
+      "photo": true
+    },
+    {
+      "id": "c2",
+      "name": "Développeuse Full-Stack (FR)",
+      "lang": "fr",
+      "headline": "Développeuse Full-Stack",
+      "ids": [
+        "edu-youcode",
+        "edu-ista",
+        "edu-bac",
+        "tech-frontend",
+        "tech-backend",
+        "tech-databases",
+        "tech-analysis",
+        "tech-tools-pm",
+        "tech-methodologies",
+        "exp-anticsolution",
+        "exp-valableu",
+        "proj-chatla",
+        "proj-gourmetlibrary",
+        "proj-easycoloc"
+      ],
+      "accent": "#2f4a7d",
+      "photo": true
+    },
+    {
+      "id": "c3",
+      "name": "AI & Data Science (EN)",
+      "lang": "en",
+      "headline": "AI & Machine Learning Engineer",
+      "ids": [
+        "edu-youcode",
+        "edu-ista",
+        "edu-bac",
+        "tech-data-ml",
+        "tech-backend",
+        "tech-databases",
+        "tech-analysis",
+        "tech-tools-pm",
+        "exp-anticsolution",
+        "proj-diagnostic-multimodal",
+        "proj-mentalhealth",
+        "proj-meteorisk",
+        "proj-brainscan",
+        "proj-deliveryeta"
+      ],
+      "accent": "#1b4965",
+      "photo": true
+    },
+    {
+      "id": "c4",
+      "name": "Master CV (EN)",
+      "lang": "en",
+      "headline": "Full-Stack Developer & AI/ML Engineer",
+      "ids": [
+        "edu-youcode",
+        "edu-ista",
+        "edu-bac",
+        "tech-frontend",
+        "tech-backend",
+        "tech-data-ml",
+        "tech-databases",
+        "tech-analysis",
+        "tech-tools-pm",
+        "tech-methodologies",
+        "exp-anticsolution",
+        "exp-valableu",
+        "proj-chatla",
+        "proj-gourmetlibrary",
+        "proj-diagnostic-multimodal",
+        "proj-mentalhealth",
+        "proj-meteorisk"
+      ],
+      "accent": "#2f4a7d",
+      "photo": true
+    }
   ],
-  cur:'c1',
-  tab:'info'
- };
+  "cur": "c1",
+  "tab": "cv"
+};
 }
 
 function normalizeState(){
- if(!S||!S.profile||!S.items||(S.profile&&S.profile.name==='Yassine Maftah')||(S.items&&S.items.some(i=>i.link&&i.link.includes('yassinmaftah'))))S=seed();
+ if(!S||!S.profile||!S.items||(S.profile&&S.profile.name==='Yassine Maftah')||!S.items.some(i=>i.type==='project_fs'))S=seed();
  if(!S.profile.headline)S.profile.headline={en:'Full-Stack Developer',fr:'Développeur Full Stack'};
  else S.profile.headline=normBi(S.profile.headline);
  if(S.profile.langs!=null)S.profile.langs=normBi(S.profile.langs);
@@ -651,16 +1201,18 @@ function page(){
   const a=c.ids.map(id=>S.items.find(i=>i.id===id)).filter(i=>i&&i.type===t);
   if(!a.length)return;
   any=true;
-  let secTitle=typeLabel;
-  if(t==='technologies')secTitle=l==='fr'?'Compétences Techniques':'Technical Skills';
-  else if(t==='project')secTitle=l==='fr'?'Projets':'Projects';
-  else if(t==='experience')secTitle=l==='fr'?'Expérience Professionnelle':'Experience';
-  else if(t==='education')secTitle=l==='fr'?'Formation':'Education';
-  else if(t==='other')secTitle=l==='fr'?'Autres':'Other';
+     let secTitle=typeLabel;
+   if(t==='education')secTitle=l==='fr'?'Formation':'Education';
+   else if(t==='technologies')secTitle=l==='fr'?'Compétences Techniques':'Technical Skills';
+   else if(t==='experience')secTitle=l==='fr'?'Expériences Professionnelles':'Professional Experience';
+   else if(t==='project_fs')secTitle=l==='fr'?'Projets Professionnels (Full-Stack)':'Professional Projects (Full-Stack)';
+   else if(t==='project_ai')secTitle=l==='fr'?'Projets Intelligence Artificielle & Data':'AI & Data Science Projects';
+   else if(t==='project')secTitle=l==='fr'?'Projets Professionnels':'Professional Projects';
+   else if(t==='other')secTitle=l==='fr'?'Autres':'Other';
 
-  h+=t==='project'
-   ?`<h3><a class="project-count-link" href="${p.github ? esc(url(p.github)) : 'https://github.com/sabri-rihab'}" target="_blank" rel="noopener noreferrer" title="Explore my GitHub repositories">${esc(secTitle)} <span class="project-count">40+</span></a></h3>`
-   :`<h3>${esc(secTitle)}</h3>`;
+   h+=(t==='project'||t==='project_fs'||t==='project_ai')
+    ?`<h3><a class="project-count-link" href="${p.github ? esc(url(p.github)) : 'https://github.com/sabri-rihab'}" target="_blank" rel="noopener noreferrer" title="Explore my GitHub repositories">${esc(secTitle)} <span class="project-count">20+</span></a></h3>`
+    :`<h3>${esc(secTitle)}</h3>`;
   if(t==='technologies'){
    h+=`<div class="tech-cols">`+a.map(i=>`<div class="tech-item it"><div class="ctl"><button data-a="up" data-id="${i.id}">↑</button><button data-a="down" data-id="${i.id}">↓</button><button data-a="rm" data-id="${i.id}">✕</button></div><b>${esc(tVal(i.title,l).replace(/\s*:?\s*$/,''))} :</b> ${esc(tVal(i.text,l))}</div>`).join('')+`</div>`;
   }else{
