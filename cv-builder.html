@@ -122,6 +122,7 @@ label{display:block;font-size:12px;color:var(--mut);margin:8px 0 3px}
  <button id="exp">Export backup</button>
  <button id="imp" title="Import a full backup or a project list">Import JSON / Backup</button>
   <button id="impProjects" class="pri" title="Merge projects and technologies without replacing existing CVs">+ Import data (EN / FR)</button>
+  <button id="resetBtn" title="Reset all profile, skills, and projects to Rihab's default data" style="border-color:#d9534f;color:#d9534f">Reset Defaults</button>
   <input id="projectFile" type="file" accept=".json" hidden>
  <input id="impf" type="file" accept=".json" hidden>
 </header>
@@ -186,12 +187,8 @@ function seed(){
    linkedin:'linkedin.com/in/rihab-sabri',
    headline:{en:'Full-Stack Developer & AI/ML Engineer',fr:'Développeuse Full Stack & Ingénieure IA/ML'},
    langs:{
-    en:'Arabic: Native
-French: Fluent (B2/C1)
-English: Professional (B2)',
-    fr:'Arabe : Langue maternelle
-Français : Niveau avancé (B2/C1)
-Anglais : Niveau professionnel (B2)'
+    en:'Arabic: Native\nFrench: Fluent (B2/C1)\nEnglish: Professional (B2)',
+    fr:'Arabe : Langue maternelle\nFrançais : Niveau avancé (B2/C1)\nAnglais : Niveau professionnel (B2)'
    },
    photo:''
   },
@@ -201,19 +198,9 @@ Anglais : Niveau professionnel (B2)'
    {id:'t3',type:'technologies',title:{en:'Databases',fr:'Bases de données'},link:'',sub:{en:'',fr:''},date:'',text:{en:'MySQL - PostgreSQL - SQLite - Relational Modeling & Indexing',fr:'MySQL - PostgreSQL - SQLite - Modélisation relationnelle & Indexation'}},
    {id:'t4',type:'technologies',title:{en:'Machine Learning & Deep Learning',fr:'Machine Learning & Deep Learning'},link:'',sub:{en:'',fr:''},date:'',text:{en:'Scikit-learn - PyTorch - TensorFlow - InceptionV3 - YOLOv8 - CNN - Regression - Classification - SMOTE - GridSearchCV',fr:'Scikit-learn - PyTorch - TensorFlow - InceptionV3 - YOLOv8 - CNN - Régression - Classification - SMOTE - GridSearchCV'}},
    {id:'t5',type:'technologies',title:{en:'MLOps & Deployment',fr:'MLOps & Déploiement'},link:'',sub:{en:'',fr:''},date:'',text:{en:'MLflow - FastAPI - Streamlit - Docker - Docker Compose - Joblib',fr:'MLflow - FastAPI - Streamlit - Docker - Docker Compose - Joblib'}},
-   {id:'e1',type:'experience',title:{en:'Full-Stack & AI Developer – Academic & Client Projects',fr:'Développeuse Full Stack & IA – Projets Académiques & Réalisations'},date:'2024 - Present',link:'https://github.com/sabri-rihab',sub:{en:'YouCode (UM6P & Simplon), Morocco',fr:'YouCode (UM6P & Simplon), Maroc'},text:{en:'- Designed and developed full-stack web applications and machine learning systems adhering to clean code and architectural best practices
-- Implemented end-to-end MLOps workflows with Apache Airflow, MLflow, Docker, FastAPI, and Streamlit
-- Collaborated in agile teams using Git, GitHub workflows, pull request reviews, and sprint retrospectives',fr:'- Conception et développement d\'applications web full-stack et de systèmes de machine learning respectant les bonnes pratiques d\'architecture
-- Déploiement de workflows MLOps complets avec Apache Airflow, MLflow, Docker, FastAPI et Streamlit
-- Travail en équipe selon les méthodes agiles avec Git, revues de pull requests et sprints Scrum'}},
-   {id:'ed1',type:'education',title:{en:'Web & Artificial Intelligence Development | YouCode (UM6P & Simplon)',fr:'Développement Web & Intelligence Artificielle | YouCode (UM6P & Simplon)'},date:'2024 - 2026',link:'https://youcode.ma/',sub:{en:'Youssoufia, Morocco',fr:'Youssoufia, Maroc'},text:{en:'- Intensive 2-year project-based curriculum covering Full-Stack Web Development, Data Engineering, and Applied AI/ML
-- Active peer-learning, agile sprints, system design, and production deployment of web applications and machine learning pipelines',fr:'- Formation intensive en 2 ans axée sur la pratique : Développement Full Stack, Data Engineering et IA/Machine Learning
-- Apprentissage par projets, méthodologies agiles (Scrum), conception logicielle et mise en production de pipelines d\'IA'}},
-   {id:'a1',type:'project',title:{en:'Chatla – Moroccan Botanical & Nursery Marketplace',fr:'Chatla – Marketplace pour Pépinières Marocaines'},date:'2026',link:'https://github.com/sabri-rihab/Chatla',sub:{en:'PHP 8.4, Laravel 13, Tailwind CSS, Alpine.js, PostgreSQL/MySQL, Docker',fr:'PHP 8.4, Laravel 13, Tailwind CSS, Alpine.js, PostgreSQL/MySQL, Docker'},text:{en:'- Architected a multi-vendor marketplace connecting Moroccan plant nurseries with gardeners and landscapers
-- Built advanced botanical discovery with multi-criteria filtering (growth stages, sunlight, watering needs, toxicity)
-- Developed nursery owner dashboard with real-time KPI metrics, stock alerts, inventory controls, and geolocation',fr:'- Conception d\'une marketplace multi-vendeurs reliant les pépinières marocaines aux particuliers et paysagistes
-- Développement d\'un moteur de recherche botanique multicritère (stade de croissance, ensoleillement, arrosage, toxicité)
-- Création d\'un espace de gestion pour pépiniéristes avec indicateurs clés (KPIs), alertes de stock et géolocalisation'}}
+   {id:'e1',type:'experience',title:{en:'Full-Stack & AI Developer – Academic & Client Projects',fr:'Développeuse Full Stack & IA – Projets Académiques & Réalisations'},date:'2024 - Present',link:'https://github.com/sabri-rihab',sub:{en:'YouCode (UM6P & Simplon), Morocco',fr:'YouCode (UM6P & Simplon), Maroc'},text:{en:'- Designed and developed full-stack web applications and machine learning systems adhering to clean code and architectural best practices\n- Implemented end-to-end MLOps workflows with Apache Airflow, MLflow, Docker, FastAPI, and Streamlit\n- Collaborated in agile teams using Git, GitHub workflows, pull request reviews, and sprint retrospectives',fr:'- Conception et développement d\'applications web full-stack et de systèmes de machine learning respectant les bonnes pratiques d\'architecture\n- Déploiement de workflows MLOps complets avec Apache Airflow, MLflow, Docker, FastAPI et Streamlit\n- Travail en équipe selon les méthodes agiles avec Git, revues de pull requests et sprints Scrum'}},
+   {id:'ed1',type:'education',title:{en:'Web & Artificial Intelligence Development | YouCode (UM6P & Simplon)',fr:'Développement Web & Intelligence Artificielle | YouCode (UM6P & Simplon)'},date:'2024 - 2026',link:'https://youcode.ma/',sub:{en:'Youssoufia, Morocco',fr:'Youssoufia, Maroc'},text:{en:'- Intensive 2-year project-based curriculum covering Full-Stack Web Development, Data Engineering, and Applied AI/ML\n- Active peer-learning, agile sprints, system design, and production deployment of web applications and machine learning pipelines',fr:'- Formation intensive en 2 ans axée sur la pratique : Développement Full Stack, Data Engineering et IA/Machine Learning\n- Apprentissage par projets, méthodologies agiles (Scrum), conception logicielle et mise en production de pipelines d\'IA'}},
+   {id:'a1',type:'project',title:{en:'Chatla – Moroccan Botanical & Nursery Marketplace',fr:'Chatla – Marketplace pour Pépinières Marocaines'},date:'2026',link:'https://github.com/sabri-rihab/Chatla',sub:{en:'PHP 8.4, Laravel 13, Tailwind CSS, Alpine.js, PostgreSQL/MySQL, Docker',fr:'PHP 8.4, Laravel 13, Tailwind CSS, Alpine.js, PostgreSQL/MySQL, Docker'},text:{en:'- Architected a multi-vendor marketplace connecting Moroccan plant nurseries with gardeners and landscapers\n- Built advanced botanical discovery with multi-criteria filtering (growth stages, sunlight, watering needs, toxicity)\n- Developed nursery owner dashboard with real-time KPI metrics, stock alerts, inventory controls, and geolocation',fr:'- Conception d\'une marketplace multi-vendeurs reliant les pépinières marocaines aux particuliers et paysagistes\n- Développement d\'un moteur de recherche botanique multicritère (stade de croissance, ensoleillement, arrosage, toxicité)\n- Création d\'un espace de gestion pour pépiniéristes avec indicateurs clés (KPIs), alertes de stock et géolocalisation'}}
   ],
   cvs:[
    {id:'c1',name:'Master CV (EN)',lang:'en',headline:'Full-Stack Developer & AI/ML Engineer',ids:['t1','t2','t3','t4','t5','e1','ed1','a1'],accent:'#2f4a7d',photo:true},
@@ -225,7 +212,7 @@ Anglais : Niveau professionnel (B2)'
 }
 
 function normalizeState(){
- if(!S||!S.profile||(S.profile&&S.profile.name==='Yassine Maftah'))S=seed();
+ if(!S||!S.profile||!S.items||(S.profile&&S.profile.name==='Yassine Maftah')||(S.items&&S.items.some(i=>i.link&&i.link.includes('yassinmaftah'))))S=seed();
  if(!S.profile.headline)S.profile.headline={en:'Full-Stack Developer',fr:'Développeur Full Stack'};
  else S.profile.headline=normBi(S.profile.headline);
  if(S.profile.langs!=null)S.profile.langs=normBi(S.profile.langs);
@@ -725,6 +712,7 @@ addEventListener('resize',fit);
 /* ---------- shell ---------- */
 function tab(t){S.tab=t;save();$('#tInfo').classList.toggle('on',t==='info');$('#tCV').classList.toggle('on',t==='cv');t==='info'?viewInfo():viewCV()}
 $('#tInfo').onclick=()=>tab('info');$('#tCV').onclick=()=>tab('cv');
+$('#resetBtn').onclick=()=>{if(confirm('Reset all data to default profile and projects?')){S=seed();save();tab(S.tab||'info');}};
 $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='cv-backup.json';a.click()};
 // Built-in translations for the 12 original portfolio projects.
 // When importing a legacy English-only file, translations are filled without
