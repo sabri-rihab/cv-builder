@@ -2,1342 +2,697 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My CV Builder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Builder – Rihab Sabri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=PT+Serif&family=Questrial&family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Cardo&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f5f7;--panel:#fff;--tx:#1d2330;--mut:#6b7385;--bd:#dde1e8;--ac:#2f4a7d;--inp:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171d;--panel:#1d222b;--tx:#e8ebf1;--mut:#9aa3b5;--bd:#2f3644;--ac:#7ea2e6;--inp:#262c38;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#14171d;--panel:#1d222b;--tx:#e8ebf1;--mut:#9aa3b5;--bd:#2f3644;--ac:#7ea2e6;--inp:#262c38;color-scheme:dark}
+/* ================= APP UI ================= */
+:root{--bg:#eef0f4;--panel:#fff;--tx:#1d2330;--mut:#6b7385;--bd:#dde1e8;--ac:#123b73;--soft:#f6f7fa}
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{display:flex;gap:8px;align-items:center;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--bd);flex-wrap:wrap}
-header h1{font-size:16px;margin:0 12px 0 0}
-button,select,input,textarea{font:inherit;color:var(--tx)}
-button{background:var(--panel);border:1px solid var(--bd);border-radius:6px;padding:6px 12px;cursor:pointer}
-button:hover{border-color:var(--ac)}
-button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
-:root[data-theme="dark"] button.pri,:root:not([data-theme="light"]) button.pri{color:#111}
-button.on{border-color:var(--ac);color:var(--ac);font-weight:600}
-input,textarea,select{background:var(--inp);border:1px solid var(--bd);border-radius:6px;padding:7px 9px;width:100%}
-textarea{min-height:90px;resize:vertical}
-label{display:block;font-size:12px;color:var(--mut);margin:8px 0 3px}
-.lbl-row{display:flex;justify-content:space-between;align-items:center;margin:8px 0 3px}
-.lbl-row label{margin:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:var(--panel);border:1px solid var(--bd);border-radius:6px;padding:5px 10px;cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--ac);color:var(--ac)}
+button.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+button.pri:hover{filter:brightness(1.15);color:#fff}
+button.danger{color:#b42318;border-color:#f3c4bf}
+button.xs{padding:1px 7px;font-size:11px;border-radius:4px}
+input[type=text],input:not([type]),input[type=url],select,textarea{background:#fff;border:1px solid var(--bd);border-radius:6px;padding:6px 8px;width:100%}
+textarea{resize:vertical;min-height:58px}
+input[type=checkbox],input[type=radio]{accent-color:var(--ac);margin:0}
+label.f{display:block;font-size:11px;color:var(--mut);margin:7px 0 2px}
+.app-h{display:flex;gap:8px;align-items:center;padding:9px 14px;background:var(--panel);border-bottom:1px solid var(--bd);flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.app-h h1{font-size:15px;margin:0 10px 0 0}
+.app-h .tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .sp{flex:1}
-.wrap{max-width:960px;margin:0 auto;padding:16px}
-.card{background:var(--panel);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:14px}
-.card h2{font-size:15px;margin:0 0 6px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
-@media(max-width:640px){.g2{grid-template-columns:1fr}}
-.row{display:flex;gap:8px;align-items:center}
-.item{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;border-top:1px solid var(--bd);padding:8px 0}
-.item small{color:var(--mut)}
-.ph{width:72px;height:72px;border-radius:0;object-fit:cover;background:var(--bd)}
-
-.btn-xs{background:var(--bg);border:1px solid var(--bd);border-radius:4px;padding:2px 7px;font-size:11px;cursor:pointer;color:var(--mut);line-height:1.2}
-.btn-xs:hover{border-color:var(--ac);color:var(--ac)}
-
-.badge-missing{background:#fff3cd;color:#856404;border:1px solid #ffeeba;border-radius:3px;padding:1px 5px;font-size:10px;font-weight:600;margin-left:6px;white-space:nowrap;display:inline-block}
-:root[data-theme="dark"] .badge-missing{background:#3a3010;color:#ffd966;border-color:#5c4810}
-.badge-lang{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:3px;padding:1px 5px;font-size:10px;font-weight:700;margin-left:4px;text-transform:uppercase}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.muted{color:var(--mut);font-size:11.5px}
 
 /* builder layout */
-#build{display:grid;grid-template-columns:340px 1fr;height:calc(100vh - 54px)}
-@media(max-width:800px){#build{grid-template-columns:1fr;height:auto}}
-#left{overflow:auto;padding:12px;border-right:1px solid var(--bd);background:var(--panel)}
-#right{overflow:auto;padding:12px;display:flex;flex-direction:column;align-items:center;gap:10px}
-.grp{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:12px 0 4px}
-.src{display:flex;gap:8px;justify-content:space-between;align-items:center;border:1px solid var(--bd);border-radius:8px;padding:6px 8px;margin-bottom:5px}
-.src.used{opacity:.5}
-.src-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;flex:1;min-width:0}
-.src-title span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tool{display:flex;gap:8px;flex-wrap:wrap;align-items:center;width:100%;max-width:794px}
-.tool input[type=text]{flex:1;min-width:140px}
-.tool input[type=color]{width:38px;padding:2px;height:34px}
-#pagebox{transform-origin:top center}
-#page{width:794px;min-height:1123px;background:#fff;color:#1a1a1a;padding:44px 48px;box-shadow:0 2px 14px rgba(0,0,0,.25);font:12.5px/1.45 Calibri,Arial,sans-serif}
-#page h1{margin:0;font-size:26px;color:var(--cvac)}
-#page .hl{font-size:14px;color:#444;margin-top:2px}
+#build{display:grid;grid-template-columns:390px 1fr;height:calc(100vh - 51px)}
+#left{overflow:auto;background:var(--panel);border-right:1px solid var(--bd);padding:10px 12px 40px}
+#right{overflow:auto;padding:12px 16px 30px;display:flex;flex-direction:column;align-items:center;gap:10px}
+@media(max-width:900px){#build{grid-template-columns:1fr;height:auto}#left{border-right:0}}
+.box{border:1px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:8px;background:var(--panel)}
+.box h3{margin:0 0 6px;font-size:13px}
+details.grp{border:1px solid var(--bd);border-radius:10px;margin-bottom:8px;background:var(--panel)}
+details.grp>summary{cursor:pointer;padding:9px 10px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary::after{content:"+";color:var(--mut);font-weight:700}
+details.grp[open]>summary::after{content:"–"}
+details.grp>summary .cnt{margin-left:auto;font-weight:400;color:var(--mut);font-size:11.5px}
+.gbody{padding:0 10px 10px}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:5px 2px;border-top:1px solid var(--soft);cursor:pointer}
+.opt:first-child{border-top:0}
+.opt input{margin-top:3px}
+.opt .ot{flex:1;min-width:0}
+.opt .ot b{font-weight:600}
+.opt .ot small{display:block;color:var(--mut);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt .mv{display:flex;gap:2px}
+.cat{margin:8px 0 2px}
+.cat-h{display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:4px}
+.cat-h b{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--bd);border-radius:999px;padding:3px 9px 3px 7px;cursor:pointer;font-size:12px;background:var(--soft);user-select:none}
+.chip:has(input:checked){border-color:var(--ac);background:#e8eef8;color:var(--ac);font-weight:600}
+.subh{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:10px 0 2px}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:7px;overflow:hidden}
+.seg button{border:0;border-radius:0;padding:5px 14px;font-weight:600}
+.seg button.on{background:var(--ac);color:#fff}
+.tool{display:flex;gap:10px;align-items:center;flex-wrap:wrap;width:100%;max-width:794px}
+.fit{font-size:12px;padding:4px 9px;border-radius:999px;background:#e7f6ec;color:#146c2e}
+.fit.bad{background:#fde8e6;color:#b42318}
+.fit.warn{background:#fff4dc;color:#8a5a00}
+.hint{font-size:11.5px;color:var(--mut);max-width:794px;width:100%}
+#pagebox{width:794px;transform-origin:top left}
+#pagewrap{position:relative}
 
-/* Contact line */
-#page .ct{font-size:11.5px;color:#333;margin-top:7px;display:flex;flex-wrap:wrap;align-items:center;line-height:1.4}
-#page .ct-item{display:inline-flex;align-items:center;color:#333;text-decoration:none;white-space:nowrap}
-#page a.ct-item{color:#333;text-decoration:none}
-#page a.ct-item:hover{text-decoration:underline}
-#page .ct-sep{margin:0 7px;color:#888;font-size:10px}
-#page .ct-ico{width:12px;height:12px;margin-right:4px;vertical-align:-1.5px;flex-shrink:0;fill:currentColor}
+/* edit view */
+.wrap{max-width:1000px;margin:0 auto;padding:14px}
+.card{background:var(--panel);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
+.card>h2{font-size:15px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.card>p{margin:0 0 8px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px}
+@media(max-width:700px){.g2,.g3{grid-template-columns:1fr}}
+.ed-item{border:1px solid var(--bd);border-radius:10px;padding:8px 10px 10px;margin-top:10px;background:var(--soft)}
+.ed-top{display:flex;align-items:center;gap:6px}
+.ed-top b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--bd)}
 
-/* Linked GitHub portfolio count in the printed CV and on-screen preview. */
-#page h3 .project-count-link{color:inherit;text-decoration:none;display:inline-flex;align-items:baseline;gap:7px}
-#page h3 .project-count-link:hover{text-decoration:underline}
-#page h3 .project-count{font-size:.85em;font-weight:700;letter-spacing:0;opacity:.85}
-/* CV Sections & Items */
-#page h3{margin:14px 0 6px;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--cvac,#1d2330);border-bottom:1.5px solid var(--cvac,#1d2330);padding-bottom:2px}
-#page .it{position:relative;margin-bottom:8px}
-#page .it-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-#page .t{font-weight:700;font-size:13px}
-#page .t a{color:#1a1a1a;text-decoration:underline;text-decoration-color:var(--cvac)}
-#page .d{font-size:11.5px;font-weight:600;color:#555;white-space:nowrap;margin-left:auto;text-align:right}
-#page .s{color:#555;font-size:11.5px;margin-top:1px}
-#page ul{margin:2px 0 0;padding-left:18px}
-#page p{margin:2px 0 0}
-#page .top{display:flex;justify-content:space-between;gap:16px;align-items:center}
-#page .top img{width:92px;height:92px;border-radius:0;object-fit:cover}
+/* ================= CV PAGE (mirrors the example CV) ================= */
+#page{
+ --accent:#123b73;
+ width:794px;height:1122px;overflow:hidden;background:#fff;color:#000;
+ padding:14px 40px 16px 56px;box-shadow:0 3px 18px rgba(0,0,0,.22);
+ font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:12px;line-height:1.3;
+ -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+#cvInner{display:flow-root}
+#page a{color:inherit}
+:where(#page) :is(h1,h2,p,ul){margin:0}
+/* header */
+.cv-top{display:flex;align-items:center;gap:1.5em;padding-left:2.4em}
+.cv-photo{width:12.6em;height:12.6em;border-radius:50%;object-fit:cover;flex-shrink:0}
+.cv-id{flex:1;display:flex;flex-direction:column-reverse;align-items:center;text-align:center;gap:.6em;padding-bottom:1.2em}
+.cv-head{font-family:Inter,Arial,sans-serif;font-weight:800;font-size:2.2em;line-height:1.1;color:var(--accent);text-transform:uppercase;letter-spacing:.01em}
+/* .1em spacing keeps the name readable by ATS parsers; wider spacing is extracted as "R I H A B" */
+.cv-name{font-family:Questrial,"Century Gothic",Arial,sans-serif;font-weight:400;font-size:1.45em;letter-spacing:.1em;text-transform:uppercase;margin-right:-.1em}
+.cv-name.wide{font-size:1.3em;letter-spacing:.42em;margin-right:-.42em}
+.cv-ct{display:flex;justify-content:space-between;align-items:center;gap:.8em;margin-top:.7em;padding:0 .3em .35em 1.4em;border-bottom:1px solid #000;font-family:Questrial,"Century Gothic",Arial,sans-serif;font-size:.95em}
+.cv-ct span,.cv-ct a{display:inline-flex;align-items:center;gap:.45em;white-space:nowrap;text-decoration:none}
+.cv-ct a.u{text-decoration:underline}
+.cv-ct svg{width:1.45em;height:1.45em;flex-shrink:0}
+/* sections */
+.cv-sec{border-bottom:1px solid #000;padding:.35em 0 .55em}
+.cv-sec:last-child{border-bottom:0}
+.cv-sec>h2{font-family:"PT Serif",Georgia,serif;font-weight:400;font-size:1.36em;text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:1px;margin:0 0 .4em .5em;line-height:1.25}
+.cv-sec>h2 a{text-decoration:inherit}
+.cv-sec>h2 .n{font-size:.92em}
+.b{font-weight:700}
+.date{white-space:nowrap;text-align:right;padding-left:1em}
+/* education */
+.edu{display:flex;justify-content:space-between;align-items:flex-start;margin:.25em 0 .55em}
+.edu:last-child{margin-bottom:.15em}
+.edu .b{font-size:1.02em}
+.edu .date{font-size:1.02em;padding-top:.1em}
+/* skills */
+.sk{margin:.5em 0;font-size:1.02em;line-height:1.3}
+.sk b{font-weight:700}
+.sk.bul{display:list-item;list-style:disc;margin-left:1.9em}
+/* experience */
+.exp{display:grid;grid-template-columns:1fr auto;column-gap:1.2em;margin:.35em 0 .55em .9em;font-family:"Open Sans",Arial,sans-serif;font-size:.97em}
+.exp .b{font-size:1.02em}
+.exp ul{padding-left:2.4em;margin-top:.25em!important}
+.exp li{margin:.05em 0}
+.exp-r{text-align:right;white-space:nowrap}
+.exp-r .i{font-style:italic}
+.exp-tech{grid-column:1/-1;margin:.45em 0 0 1em!important;font-family:Inter,Arial,sans-serif;font-size:1.02em}
+/* projects */
+.pj-g{font-family:"PT Serif",Georgia,serif;font-size:1.04em;font-style:italic;margin:.35em 0 .15em .2em}
+.pj{margin:.3em 0 .55em}
+.pj-h{display:flex;justify-content:space-between;align-items:baseline}
+.pj-n{font-weight:800;text-decoration:underline;font-size:1.02em}
+.pj-d{margin:.3em 0 0 .9em!important;font-size:.92em;line-height:1.35}
+.pj-t{margin:.4em 0 0 4.4em!important;font-size:.85em}
+/* soft skills & languages */
+.cv-row{display:grid;grid-template-columns:18.5em 1fr;align-items:start}
+.cv-row>h2{margin-bottom:0}
+.cv-row ul{list-style:none;padding:0;display:grid;font-family:Cardo,Georgia,serif;font-size:1.16em;line-height:1.2;padding-top:.2em}
+.cv-row ul.c2{grid-template-columns:1fr 1.25fr}
+.cv-row ul.c3{grid-template-columns:repeat(3,1fr)}
+.cv-empty{color:#999;text-align:center;margin-top:8em;font-size:1.2em}
 
-/* 2-column technologies layout */
-#page .tech-cols{columns:2;column-gap:24px;margin-bottom:4px}
-#page .tech-item{break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid;display:block;margin-bottom:6px;font-size:12px;line-height:1.45;position:relative}
-#page .tech-item b{color:#111;font-weight:700}
-
-/* Left panel collapsible groups */
-.grp-wrap{margin-bottom:8px}
-.grp-hdr{display:flex;justify-content:space-between;align-items:center;width:100%;padding:8px 10px;background:var(--bg);border:1px solid var(--bd);border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;color:var(--tx);text-align:left}
-.grp-hdr:hover{border-color:var(--ac)}
-.grp-ind{font-size:14px;font-weight:700;color:var(--mut)}
-.grp-body{padding-top:6px;display:flex;flex-direction:column;gap:5px}
-
-.ctl{position:absolute;right:0;top:0;display:none;gap:3px;z-index:2}
-.it:hover .ctl{display:flex}
-.ctl button{padding:1px 7px;font-size:12px;background:#fff;color:#222;border-color:#bbb}
-.empty{color:#999;text-align:center;margin-top:120px}
-
+/* ================= PRINT: only the A4 page ================= */
+@page{size:A4;margin:0}
 @media print{
- @page{size:A4;margin:0}
- body *{visibility:hidden}
- #page,#page *{visibility:visible}
- /* Keep the exact CV layout and wording; shrink ONLY the print rendering when needed. */
- #page{position:absolute;left:0;top:0;box-shadow:none;width:210mm;min-height:0;padding:12mm 14mm;zoom:var(--cv-print-scale,1)}
- #pagebox{transform:none!important;height:auto!important;width:auto!important;margin:0!important}
- .ctl,.empty{display:none!important}
+ html,body{height:auto;background:#fff}
+ .app-h,#left,.tool,.hint,#edit{display:none!important}
+ #build{display:block;height:auto}
+ #right{display:block;padding:0;overflow:visible}
+ #pagewrap{height:auto!important;width:auto!important}
+ #pagebox{transform:none!important}
+ #page{box-shadow:none;width:210mm;height:296.6mm}
 }
 </style>
 </head>
 <body>
-<header>
- <h1>My CV Builder <small style="font-size:10px;color:var(--mut);font-weight:400">v2.1 · EN/FR</small></h1>
- <button id="tInfo" class="on">1. My Info</button>
- <button id="tCV">2. Create CV</button>
+<header class="app-h">
+ <h1>CV Builder</h1>
+ <button class="tab" id="tabCv">1. Customize CV</button>
+ <button class="tab" id="tabEdit">2. Edit content</button>
  <span class="sp"></span>
- <button id="exp">Export backup</button>
- <button id="imp" title="Import a full backup or a project list">Import JSON / Backup</button>
-  <button id="impProjects" class="pri" title="Merge projects and technologies without replacing existing CVs">+ Import data (EN / FR)</button>
-  <button id="resetBtn" title="Reset all profile, skills, and projects to Rihab's default data" style="border-color:#d9534f;color:#d9534f">Reset Defaults</button>
-  <input id="projectFile" type="file" accept=".json" hidden>
- <input id="impf" type="file" accept=".json" hidden>
+ <button id="btnExport" title="Download all your data as a JSON file">Export backup</button>
+ <button id="btnImport" title="Restore a JSON backup exported from this builder">Import backup</button>
+ <button id="btnReset" class="danger" title="Restore the default content">Reset</button>
+ <input type="file" id="fileImport" accept=".json,application/json" hidden>
+ <input type="file" id="filePhoto" accept="image/*" hidden>
 </header>
 <div id="view"></div>
 
 <script>
-const $=s=>document.querySelector(s);
-const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const url=u=>!u?'':(/^(https?:|mailto:|tel:)/.test(u)?u:'https://'+u);
-const TYPES=[
-  ['education','Education'],
-  ['technologies','Technical Skills'],
-  ['experience','Professional Experience'],
-  ['project_fs','Full-Stack Projects'],
-  ['project_ai','AI & Machine Learning Projects'],
-  ['project','Other Projects'],
-  ['other','Other']
-];
-const KEY='cvbuilder.v1';
-let S;
+/* ---------------- helpers ---------------- */
+const KEY='cvbuilder.v2';
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=p=>(p||'id')+'-'+Math.random().toString(36).slice(2,8);
+const T=(v,l)=>v==null?'':typeof v==='string'?v:(v[l]&&v[l].trim()?v[l]:(v[l==='en'?'fr':'en']||''));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const href=u=>!u?'':/^(https?:|mailto:|tel:)/i.test(u)?u:'https://'+u;
+const prettyUrl=u=>String(u||'').replace(/^https?:\/\//i,'').replace(/^www\./i,'').replace(/\/+$/,'');
+const lastSeg=u=>{const p=prettyUrl(u).split(/[?#]/)[0].split('/').filter(Boolean);return p.length>1?p[p.length-1]:p[0]||''};
+const skKey=(cat,it)=>cat.id+'::'+it.en;
 
-// Bilingual helpers
-const normBi=v=>{
- if(v==null)return{en:'',fr:''};
- if(typeof v==='string')return{en:v,fr:''};
- return{en:v.en||'',fr:v.fr||''};
+const L={
+ en:{edu:'Education',skills:'Technical Skills',exp:'Professional Experience',proj:'Professional Projects',soft:'Soft Skills',langs:'Languages',fs:'Full-Stack Web Development',ai:'Artificial Intelligence & Data',tech:'Technologies'},
+ fr:{edu:'Formation',skills:'Compétences Techniques',exp:'Expériences Professionnelles',proj:'Projets Professionnels',soft:'Savoir-être',langs:'Langues',fs:'Développement Web Full-Stack',ai:'Intelligence Artificielle & Data',tech:'Technologies'}
 };
 
-const curLang=()=>(cv()&&cv().lang)?cv().lang:'en';
-
-const tVal=(v,lang)=>{
- if(v==null)return'';
- if(typeof v==='string')return v;
- const l=lang||curLang();
- if(v[l]&&v[l].trim())return v[l];
- const o=l==='en'?'fr':'en';
- if(v[o]&&v[o].trim())return v[o];
- return '';
+const ICON={
+ phone:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.3 1z"/></svg>',
+ email:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M2 5h20v14H2z"/><path fill="none" stroke="#fff" stroke-width="1.6" d="M2.5 5.8 12 13l9.5-7.2"/></svg>',
+ city:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>',
+ linkedin:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="2" fill="#000"/><path fill="#fff" d="M5.3 9.4h3v9.3h-3zM6.8 4.6a1.7 1.7 0 1 1 0 3.5 1.7 1.7 0 0 1 0-3.5zM10.2 9.4h2.9v1.3c.4-.8 1.4-1.5 2.9-1.5 3 0 3.6 2 3.6 4.6v4.9h-3v-4.3c0-1 0-2.4-1.5-2.4s-1.8 1.1-1.8 2.3v4.4h-3z"/></svg>',
+ github:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#000"/><path fill="#fff" d="M12 3.6a8.4 8.4 0 0 0-2.7 16.4c.4 0 .6-.2.6-.4v-1.5c-2.3.5-2.8-1.1-2.8-1.1-.4-1-.9-1.2-.9-1.2-.8-.5 0-.5 0-.5.8.1 1.3.9 1.3.9.8 1.3 2 .9 2.4.7.1-.5.3-.9.5-1.1-1.9-.2-3.8-.9-3.8-4.2 0-.9.3-1.7.9-2.3-.1-.2-.4-1.1.1-2.2 0 0 .7-.2 2.3.9a8 8 0 0 1 4.2 0c1.6-1.1 2.3-.9 2.3-.9.5 1.1.2 2 .1 2.2.5.6.9 1.4.9 2.3 0 3.2-2 4-3.8 4.2.3.3.6.8.6 1.5v2.3c0 .2.2.5.6.4A8.4 8.4 0 0 0 12 3.6z"/></svg>',
+ portfolio:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#000"/><path fill="none" stroke="#fff" stroke-width="1.4" d="M2.5 12h19M12 2.2c3 3.2 3 16.4 0 19.6M12 2.2c-3 3.2-3 16.4 0 19.6"/></svg>'
 };
 
-const isMissing=(v,lang)=>{
- if(v==null)return true;
- if(typeof v==='string')return false;
- return!v[lang]||!v[lang].trim();
-};
-
-const ICONS={
- phone:`<svg class="ct-ico" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>`,
- email:`<svg class="ct-ico" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>`,
- pin:`<svg class="ct-ico" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>`,
- github:`<svg class="ct-ico" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>`,
- linkedin:`<svg class="ct-ico" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.2a1.66 1.66 0 0 0-1.66 1.66 1.66 1.66 0 0 0 1.66 1.66 1.66 1.66 0 0 0 1.66-1.66A1.66 1.66 0 0 0 7.83 6.2z"/></svg>`
-};
-
-function extractUser(u){
- if(!u)return'';
- let clean=String(u).split(/[?#]/)[0].replace(/\/+$/,'');
- const parts=clean.split('/').filter(Boolean);
- return parts.length?parts[parts.length-1]:clean;
-}
-
+/* ---------------- default content ---------------- */
 function seed(){
+ const exampleSkills=['fe::JavaScript','fe::jQuery','fe::HTML5','fe::CSS','fw::React.js','fw::Tailwind CSS','fw::Bootstrap','be::C','be::Python','be::PHP','be::Laravel','be::Node.js','be::Express.js','be::FastAPI','be::REST API','data::Streamlit','data::Docker','data::Apache Airflow','data::Scikit-learn','an::Merise','an::MCD','an::UML','an::ERD','db::MySQL','db::PostgreSQL','tools::Git','tools::GitHub','pm::Jira','pm::Trello','pm::GitHub Projects','meth::Agile (Scrum, Kanban)','design::Figma','learn::Deep Learning','learn::NLP','learn::Machine Learning'];
+ const base={lang:'en',photo:true,photoRadius:50,accent:'#123b73',
+  contact:{phone:true,email:true,city:false,linkedin:true,github:true,portfolio:false},
+  linkStyle:'short',edu:['edu-youcode','edu-ista','edu-bac'],exp:['exp-valableu','exp-antic'],expTech:true,
+  soft:['soft-patience','soft-pressure','soft-adapt','soft-curious'],langs:['lang-ar','lang-en','lang-fr'],langLevels:false,
+  projGroups:true,fit:'auto',maxFs:12.5};
  return {
-  "profile": {
-    "name": "Rihab Sabri",
-    "phone": "+212 767 85 03 10",
-    "email": "rihabsabri21@gmail.com",
-    "city": "Agadir, Morocco",
-    "github": "https://github.com/sabri-rihab",
-    "linkedin": "https://www.linkedin.com/in/sabri-rihab/",
-    "headline": {
-      "en": "Full-Stack Developer",
-      "fr": "Développeuse Full-Stack"
-    },
-    "langs": {
-      "en": "Arabic: Native\nFrench: Fluent\nEnglish: Fluent",
-      "fr": "Arabe : Langue maternelle\nFrançais : Courant\nAnglais : Courant"
-    },
-    "photo": ""
+  version:2,
+  profile:{
+   name:'Rihab Sabri',phone:'+212 767 85 03 10',email:'rihabsabri21@gmail.com',
+   city:{en:'Agadir, Morocco',fr:'Agadir, Maroc'},
+   linkedin:'https://www.linkedin.com/in/sabri-rihab/',github:'https://github.com/sabri-rihab',portfolio:'',
+   projectCount:'20',photo:'photo.jpg'
   },
-  "items": [
-    {
-      "id": "edu-youcode",
-      "type": "education",
-      "title": {
-        "en": "Full-Stack / AI Development",
-        "fr": "Développement Full-Stack et Intelligence Artificielle"
-      },
-      "date": "2025 – Present",
-      "link": "https://youcode.ma/",
-      "sub": {
-        "en": "YouCode - UM6P, Safi",
-        "fr": "YouCode - UM6P, Safi"
-      },
-      "text": {
-        "en": "- Intensive hands-on project-based curriculum covering Full-Stack Web Development, Data Engineering, and Applied AI/ML.\n- Active peer-learning, agile sprints (Scrum/Kanban), system design, and production deployment of web applications and machine learning pipelines.",
-        "fr": "- Formation intensive par projets en Développement Web Full-Stack, Data Engineering et IA/Machine Learning appliqué.\n- Travail collaboratif en équipe agile (Scrum/Kanban), architecture logicielle et mise en production d'applications web et de pipelines d'IA."
-      }
-    },
-    {
-      "id": "edu-ista",
-      "type": "education",
-      "title": {
-        "en": "Specialized Technician Diploma in Digital Development (TSDD)",
-        "fr": "Diplôme de Technicien Spécialisé en Développement Digital"
-      },
-      "date": "2022 - 2024",
-      "link": "",
-      "sub": {
-        "en": "ISTA Taddart, Agadir",
-        "fr": "ISTA Taddart, Agadir"
-      },
-      "text": {
-        "en": "- Comprehensive training in algorithms, object-oriented programming (OOP), relational databases, web development, and digital solutions.",
-        "fr": "- Formation approfondie en algorithmique, programmation orientée objet (POO), bases de données relationnelles, développement web et modélisation logicielle."
-      }
-    },
-    {
-      "id": "edu-bac",
-      "type": "education",
-      "title": {
-        "en": "High School Diploma in Mathematical Sciences (Track A)",
-        "fr": "Baccalauréat en Sciences Mathématiques A"
-      },
-      "date": "2022",
-      "link": "",
-      "sub": {
-        "en": "Lycée Lakhsass, Lakhsass",
-        "fr": "Lycée Lakhsass, Lakhsass"
-      },
-      "text": {
-        "en": "- Rigorous foundation in advanced mathematics, physics, and analytical problem-solving.",
-        "fr": "- Spécialisation rigoureuse en mathématiques avancées, physique et raisonnement analytique."
-      }
-    },
-    {
-      "id": "tech-frontend",
-      "type": "technologies",
-      "title": {
-        "en": "Frontend Development",
-        "fr": "Développement Front-End"
-      },
-      "date": "",
-      "link": "",
-      "sub": {
-        "en": "",
-        "fr": ""
-      },
-      "text": {
-        "en": "JavaScript, jQuery, HTML5, CSS3 - React.js, TailwindCSS, Bootstrap, Vue.js, Alpine.js",
-        "fr": "JavaScript, jQuery, HTML5, CSS3 - React.js, TailwindCSS, Bootstrap, Vue.js, Alpine.js"
-      }
-    },
-    {
-      "id": "tech-backend",
-      "type": "technologies",
-      "title": {
-        "en": "Backend Development",
-        "fr": "Développement Back-End"
-      },
-      "date": "",
-      "link": "",
-      "sub": {
-        "en": "",
-        "fr": ""
-      },
-      "text": {
-        "en": "PHP, Laravel, Python, C, Node.js, Express.js, FastAPI, RESTful APIs, Laravel Sanctum",
-        "fr": "PHP, Laravel, Python, C, Node.js, Express.js, FastAPI, API REST, Laravel Sanctum"
-      }
-    },
-    {
-      "id": "tech-data-ml",
-      "type": "technologies",
-      "title": {
-        "en": "Data & ML Tools",
-        "fr": "Outils Data & ML"
-      },
-      "date": "",
-      "link": "",
-      "sub": {
-        "en": "",
-        "fr": ""
-      },
-      "text": {
-        "en": "Streamlit, Docker, Apache Airflow, Scikit-learn, MLflow - Deep Learning, NLP, ML",
-        "fr": "Streamlit, Docker, Apache Airflow, Scikit-learn, MLflow - Deep Learning, NLP, Machine Learning"
-      }
-    },
-    {
-      "id": "tech-analysis",
-      "type": "technologies",
-      "title": {
-        "en": "Analysis & Conception",
-        "fr": "Analyse & Conception"
-      },
-      "date": "",
-      "link": "",
-      "sub": {
-        "en": "",
-        "fr": ""
-      },
-      "text": {
-        "en": "Merise, MCD, UML (Class, Sequence, Use Case Diagrams), ERD",
-        "fr": "Merise, MCD, UML (Diagrammes de classes, séquences, cas d'utilisation), ERD"
-      }
-    },
-    {
-      "id": "tech-databases",
-      "type": "technologies",
-      "title": {
-        "en": "Databases",
-        "fr": "Bases de données"
-      },
-      "date": "",
-      "link": "",
-      "sub": {
-        "en": "",
-        "fr": ""
-      },
-      "text": {
-        "en": "MySQL, PostgreSQL - Relational Modeling & Query Optimization",
-        "fr": "MySQL, PostgreSQL - Modélisation relationnelle & Optimisation des requêtes"
-      }
-    },
-    {
-      "id": "tech-tools-pm",
-      "type": "technologies",
-      "title": {
-        "en": "Tools & Project Management",
-        "fr": "Outils & Gestion de Projet"
-      },
-      "date": "",
-      "link": "",
-      "sub": {
-        "en": "",
-        "fr": ""
-      },
-      "text": {
-        "en": "Git, GitHub, Jira, Trello, GitHub Planning, Postman, VS Code",
-        "fr": "Git, GitHub, Jira, Trello, GitHub Planning, Postman, VS Code"
-      }
-    },
-    {
-      "id": "tech-methodologies",
-      "type": "technologies",
-      "title": {
-        "en": "Methodologies & Web Design",
-        "fr": "Méthodologies & Conception Web"
-      },
-      "date": "",
-      "link": "",
-      "sub": {
-        "en": "",
-        "fr": ""
-      },
-      "text": {
-        "en": "Agile (Scrum, Kanban) - Web Design with Figma (Wireframing & Prototyping)",
-        "fr": "Méthodologies Agiles (Scrum, Kanban) - Conception Web sous Figma (Maquettage & Prototypage)"
-      }
-    },
-    {
-      "id": "exp-anticsolution",
-      "type": "experience",
-      "title": {
-        "en": "Intern – Full Stack Developer",
-        "fr": "Stagiaire – Développeuse Full Stack"
-      },
-      "date": "15/05/2026 - 15/07/2026",
-      "link": "",
-      "sub": {
-        "en": "AnticSolution – Tilila, Agadir",
-        "fr": "AnticSolution – Tilila, Agadir"
-      },
-      "text": {
-        "en": "- Developed a multi-tenant SaaS platform for managing reservations, activities, catering, logistics, and clients, featuring a secure guest portal and role-specific dashboards.\n- Built reactive UI components and real-time events with Vue.js, Alpine.js, Tailwind CSS, Vite, and Laravel Reverb.\n- Engineered backend services, REST APIs, and database architecture using Laravel, PHP, PostgreSQL, Filament, Redis, AWS (S3), Stripe, and Twilio.",
-        "fr": "- Développement d'une plateforme SaaS multi-tenant pour la gestion des réservations, activités, restauration, logistique et clients, avec portail invité sécurisé et tableaux de bord par rôles.\n- Création d'interfaces réactives et d'événements en temps réel avec Vue.js, Alpine.js, Tailwind CSS, Vite et Laravel Reverb.\n- Conception de l'architecture backend, APIs REST et base de données avec Laravel, PHP, PostgreSQL, Filament, Redis, AWS (S3), Stripe et Twilio."
-      }
-    },
-    {
-      "id": "exp-valableu",
-      "type": "experience",
-      "title": {
-        "en": "Intern – Software Documentation",
-        "fr": "Stagiaire – Documentation Logicielle"
-      },
-      "date": "01/04/2024 - 01/05/2024",
-      "link": "",
-      "sub": {
-        "en": "Vala Bleu – Al Massira, Agadir",
-        "fr": "Vala Bleu – Al Massira, Agadir"
-      },
-      "text": {
-        "en": "- Created user guides and technical documentation for two software systems.\n- Documented user interfaces, core features, interactive elements, and end-to-end user workflows.",
-        "fr": "- Rédaction de manuels d'utilisation et de documentations techniques pour deux solutions logicielles.\n- Modélisation et documentation des interfaces utilisateurs, fonctionnalités métier, boutons et parcours utilisateurs."
-      }
-    },
-    {
-      "id": "proj-chatla",
-      "type": "project_fs",
-      "title": {
-        "en": "Chatla – Moroccan Botanical & Nursery Marketplace",
-        "fr": "Chatla – Marketplace pour Pépinières Marocaines"
-      },
-      "date": "May 2026",
-      "link": "https://github.com/sabri-rihab/Chatla",
-      "sub": {
-        "en": "Laravel, PHP, JavaScript, CSS, Tokens, REST API, Tailwind CSS, Alpine.js, Docker",
-        "fr": "Laravel, PHP, JavaScript, CSS, Tokens, API REST, Tailwind CSS, Alpine.js, Docker"
-      },
-      "text": {
-        "en": "- Platform connecting plant nurseries with customers, simplifying catalog management and the search for available plants.\n- Architected multi-criteria botanical search across Moroccan regions, plant families, growth stages, sunlight, watering needs, and toxicity.\n- Developed nursery owner dashboard with real-time KPI counters, low-stock alerts, inventory controls, and geolocation coordinates.",
-        "fr": "- Plateforme reliant les pépinières aux clients, facilitant la recherche de plantes et la gestion de catalogue.\n- Moteur de recherche multicritère par régions marocaines, familles botaniques, stades de croissance, ensoleillement, arrosage et toxicité.\n- Espace de gestion pour pépiniéristes avec indicateurs clés (KPIs) en temps réel, alertes de stock et géolocalisation."
-      }
-    },
-    {
-      "id": "proj-gourmetlibrary",
-      "type": "project_fs",
-      "title": {
-        "en": "GourmetLibrary – Culinary Books & Recipe Collection Platform",
-        "fr": "GourmetLibrary – Gestion de Livres Culinaires & Recettes"
-      },
-      "date": "April 2026",
-      "link": "https://github.com/sabri-rihab/GourmetLibrary",
-      "sub": {
-        "en": "Laravel, PHP, Vue.js, WebSocket, Tokens, REST API, MySQL, Tailwind CSS",
-        "fr": "Laravel, PHP, Vue.js, WebSocket, Tokens, API REST, MySQL, Tailwind CSS"
-      },
-      "text": {
-        "en": "- Platform for managing a collection of books and cooking recipes, featuring search, availability tracking, and book condition management.\n- Built real-time availability updates and notifications using WebSockets and a reactive Vue.js interface.\n- Implemented token-secured REST API, loan history tracking, and back-office administrative moderation tools.",
-        "fr": "- Plateforme de gestion d'une collection de livres et recettes culinaires, avec recherche et suivi de l'état des ouvrages.\n- Mises à jour de disponibilité et notifications en direct grâce aux WebSockets et interface réactive Vue.js.\n- Mise en place d'une API REST sécurisée par jetons, suivi des emprunts et outils d'administration."
-      }
-    },
-    {
-      "id": "proj-easycoloc",
-      "type": "project_fs",
-      "title": {
-        "en": "EasyColoc – Shared Living Expense & Debt Settlement Platform",
-        "fr": "EasyColoc – Gestion de Dépenses et Dettes en Colocation"
-      },
-      "date": "March 2026",
-      "link": "https://github.com/sabri-rihab/EasyColoc",
-      "sub": {
-        "en": "Laravel, Blade, Tailwind CSS, MySQL, JavaScript, UML Modeling",
-        "fr": "Laravel, Blade, Tailwind CSS, MySQL, JavaScript, Modélisation UML"
-      },
-      "text": {
-        "en": "- Collaborative flat-sharing application to track communal expenses and eliminate manual balance calculations.\n- Implemented graph-based debt simplification algorithm to optimize mutual repayments (\"who owes whom\").\n- Structured relational schema with UML diagrams and secure token-based invitation links.",
-        "fr": "- Application collaborative de colocation pour le suivi des dépenses communes et l'équilibrage des comptes.\n- Algorithme d'optimisation des dettes pour simplifier les remboursements et éviter les transactions superflues.\n- Schéma relationnel modélisé sous UML et système d'invitations sécurisées par jetons."
-      }
-    },
-    {
-      "id": "proj-ggmanager",
-      "type": "project_fs",
-      "title": {
-        "en": "GGManager – Competitive E-Sport Tournament Management Platform",
-        "fr": "GGManager – Plateforme de Tournois E-Sport"
-      },
-      "date": "March 2026",
-      "link": "https://github.com/sabri-rihab/GGManager-",
-      "sub": {
-        "en": "PHP 8, Laravel, Laravel Sanctum, MySQL, Tailwind CSS, REST API",
-        "fr": "PHP 8, Laravel, Laravel Sanctum, MySQL, Tailwind CSS, API REST"
-      },
-      "text": {
-        "en": "- Competitive tournament platform supporting player registrations, bracket generation, and match scheduling.\n- Implemented 3-role authorization (Organizers, Players, Spectators) secured with Laravel Sanctum tokens.\n- Dynamic leaderboard computation with real-time match score updates and automated bracket progression.",
-        "fr": "- Plateforme de tournois e-sport gérant inscriptions d'équipes, arbres de tournois et plannings de matchs.\n- Authentification à 3 rôles (Organisateurs, Joueurs, Spectateurs) sécurisée par jetons Laravel Sanctum.\n- Calcul automatique des classements, mise à jour des scores en direct et progression dans les brackets."
-      }
-    },
-    {
-      "id": "proj-worksphere",
-      "type": "project_fs",
-      "title": {
-        "en": "WorkSphere – Interactive Office Floor Plan & Space Allocation",
-        "fr": "WorkSphere – Gestion Interactive de Plan d'Étage"
-      },
-      "date": "February 2026",
-      "link": "https://github.com/sabri-rihab/Workspher",
-      "sub": {
-        "en": "JavaScript Vanilla, DOM Manipulation, HTML5, CSS3, LocalStorage",
-        "fr": "JavaScript natif, Manipulation du DOM, HTML5, CSS3, LocalStorage"
-      },
-      "text": {
-        "en": "- Interactive visual floor plan web app enabling drag-and-drop worker desk placement and zone capacity management.\n- Built client-side CRUD worker management with real-time validation and LocalStorage persistence.\n- Enforced business constraint rules preventing room overcrowding and validating role-based space assignments.",
-        "fr": "- Application interactive de plan d'étage avec affectation des postes par glisser-déposer et contrôle des capacités.\n- Gestion CRUD des employés côté client avec validation des formulaires et persistance LocalStorage.\n- Contrôle en temps réel des jauges de salles et respect des règles métier d'accès aux zones."
-      }
-    },
-    {
-      "id": "proj-bookbus",
-      "type": "project_fs",
-      "title": {
-        "en": "BookBus – SATAT Intercity Coach Travel Booking Platform",
-        "fr": "BookBus – Réservation de Voyages en Autocar SATAT"
-      },
-      "date": "January 2026",
-      "link": "https://github.com/sabri-rihab/bookbus-laravel",
-      "sub": {
-        "en": "PHP, Laravel, Blade, MySQL, Tailwind CSS, MVC Architecture",
-        "fr": "PHP, Laravel, Blade, MySQL, Tailwind CSS, Architecture MVC"
-      },
-      "text": {
-        "en": "- Online booking portal for intercity coach transit network with dynamic departure schedules.\n- Developed interactive seat selection preventing double-booking through atomic database transactions.\n- Back-office operations dashboard for fleet management, route scheduling, and ticket verification.",
-        "fr": "- Portail de réservation en ligne pour réseau d'autocars interurbains avec horaires de départ dynamiques.\n- Sélection interactive des places assises évitant les réservations en doublon via transactions SQL.\n- Tableau de bord opérateur pour la gestion de flotte, la planification des trajets et le contrôle des billets."
-      }
-    },
-    {
-      "id": "proj-loyaltypoints",
-      "type": "project_fs",
-      "title": {
-        "en": "LoyaltyPoints – Customer Rewards & Redemption Platform",
-        "fr": "LoyaltyPoints – Moteur de Fidélité & Récompenses Clients"
-      },
-      "date": "January 2026",
-      "link": "https://github.com/sabri-rihab/loyaltyPoints",
-      "sub": {
-        "en": "PHP, Object-Oriented Programming (OOP / MVC), MySQL, JavaScript",
-        "fr": "PHP, Programmation Orientée Objet (POO / MVC), MySQL, JavaScript"
-      },
-      "text": {
-        "en": "- Customer loyalty rewards engine calculating earned points on purchases and managing gift redemptions.\n- Catalog redemption flow enabling customers to convert earned points into checkout discounts.\n- Transaction ledger ensuring points balance integrity following strict OOP design patterns.",
-        "fr": "- Moteur de fidélisation créditant automatiquement des points selon le montant des achats clients.\n- Catalogue d'échange permettant la conversion des points en réductions lors du paiement.\n- Historique des transactions garantissant l'intégrité des soldes selon les principes stricts de la POO."
-      }
-    },
-    {
-      "id": "proj-diagnostic-multimodal",
-      "type": "project_ai",
-      "title": {
-        "en": "Multimodal Brain Tumor Diagnostics (Classification & Detection)",
-        "fr": "Diagnostic Multimodal des Tumeurs Cérébrales"
-      },
-      "date": "2026",
-      "link": "https://github.com/sabri-rihab/Diagnostic_multimodal",
-      "sub": {
-        "en": "Python, InceptionV3, YOLOv8n, Apache Airflow, MLflow, FastAPI, Streamlit, Docker",
-        "fr": "Python, InceptionV3, YOLOv8n, Apache Airflow, MLflow, FastAPI, Streamlit, Docker"
-      },
-      "text": {
-        "en": "- Dual-stage Deep Learning pipeline: tumor classification via InceptionV3 and bounding box detection with YOLOv8n.\n- Orchestrated automated retraining and validation pipelines using Apache Airflow with MLflow tracking.\n- Deployed high-throughput FastAPI inference service and interactive Streamlit clinical diagnostic dashboard.",
-        "fr": "- Pipeline Deep Learning à deux niveaux : classification par InceptionV3 et détection/localisation par YOLOv8n.\n- Orchestration automatisée du réentraînement sous Apache Airflow avec suivi des métriques sous MLflow.\n- Déploiement d'une API d'inférence FastAPI et d'un tableau de bord clinique interactif sous Streamlit."
-      }
-    },
-    {
-      "id": "proj-mentalhealth",
-      "type": "project_ai",
-      "title": {
-        "en": "Student Mental Health Risk Predictor & MLOps Pipeline",
-        "fr": "Prédicteur de Risque de Santé Mentale Étudiante & MLOps"
-      },
-      "date": "2026",
-      "link": "https://github.com/sabri-rihab/MentalHealth_SC_1",
-      "sub": {
-        "en": "Python, Scikit-learn, Apache Airflow, Streamlit, Docker Compose, Parquet, Joblib",
-        "fr": "Python, Scikit-learn, Apache Airflow, Streamlit, Docker Compose, Parquet, Joblib"
-      },
-      "text": {
-        "en": "- End-to-end MLOps pipeline for psychological risk assessment with data preprocessing and hyperparameter tuning.\n- Scheduled automated retraining, model evaluation, and artifact versioning via Apache Airflow DAGs.\n- Containerized interactive Streamlit web dashboard for real-time risk scoring and risk factor visualization.",
-        "fr": "- Pipeline MLOps complet pour l'évaluation des risques psychologiques avec nettoyage et optimisation des modèles.\n- Réentraînement automatisé, évaluation continue et versioning des modèles via des DAGs Apache Airflow.\n- Application web interactive conteneurisée sous Streamlit pour l'analyse en direct des facteurs de risque."
-      }
-    },
-    {
-      "id": "proj-meteorisk",
-      "type": "project_ai",
-      "title": {
-        "en": "Météorisk – Weather Risk ETL Pipeline & Logistics Dashboard",
-        "fr": "Météorisk – Pipeline ETL Météorologique & Dashboard Logistique"
-      },
-      "date": "2026",
-      "link": "https://github.com/sabri-rihab/M-t-orisk",
-      "sub": {
-        "en": "Python, Open-Meteo API, PostgreSQL, Apache Airflow, Streamlit, Docker, Pandas",
-        "fr": "Python, API Open-Meteo, PostgreSQL, Apache Airflow, Streamlit, Docker, Pandas"
-      },
-      "text": {
-        "en": "- Medallion architecture (Bronze, Silver, Gold) ETL pipeline ingesting weather forecasts across Moroccan cities.\n- Engineered composite Weather Risk Score (0–100) and hazard classifications for logistics delivery planning.\n- Automated Airflow scheduling with PostgreSQL storage and interactive Streamlit monitoring dashboard.",
-        "fr": "- Architecture ETL Medallion (Bronze, Silver, Gold) collectant les prévisions météo des villes marocaines.\n- Score composite de risque météo (0–100) et alertes pour l'optimisation des tournées logistiques.\n- Automatisation sous Apache Airflow avec stockage PostgreSQL et visualisations sous Streamlit."
-      }
-    },
-    {
-      "id": "proj-brainscan",
-      "type": "project_ai",
-      "title": {
-        "en": "BrainScan – MRI Brain Tumor Image Classifier",
-        "fr": "BrainScan – Classificateur d'Images IRM de Tumeurs Cérébrales"
-      },
-      "date": "2026",
-      "link": "https://github.com/sabri-rihab/BrainScan",
-      "sub": {
-        "en": "Python, TensorFlow/Keras, OpenCV, CNN, Transfer Learning, NumPy, Matplotlib",
-        "fr": "Python, TensorFlow/Keras, OpenCV, CNN, Transfer Learning, NumPy, Matplotlib"
-      },
-      "text": {
-        "en": "- Convolutional Neural Network (CNN) models for automated multi-class brain MRI scan classification.\n- Applied image preprocessing, data augmentation, and contrast filtering using OpenCV.\n- Evaluated model accuracy, precision, and recall confirmed via confusion matrix analysis.",
-        "fr": "- Réseaux de neurones convolutifs (CNN) pour la classification automatisée d'IRM cérébrales.\n- Prétraitement d'images médicales, augmentation de données et rehaussement de contraste avec OpenCV.\n- Évaluation des métriques diagnostiques (précision, rappel) validée par matrice de confusion."
-      }
-    },
-    {
-      "id": "proj-deliveryeta",
-      "type": "project_ai",
-      "title": {
-        "en": "DeliveryETA – Food & Package Delivery Time Prediction",
-        "fr": "DeliveryETA – Prédiction du Temps de Livraison"
-      },
-      "date": "2026",
-      "link": "https://github.com/sabri-rihab/DeliveryETA",
-      "sub": {
-        "en": "Python, Scikit-learn, Random Forest Regressor, Pandas, Feature Engineering, GridSearchCV",
-        "fr": "Python, Scikit-learn, Random Forest Regressor, Pandas, Feature Engineering, GridSearchCV"
-      },
-      "text": {
-        "en": "- Supervised regression models (Random Forest, Gradient Boosting) predicting food delivery arrival times.\n- Feature engineering on traffic congestion, weather factors, preparation times, and delivery distances.\n- Hyperparameter optimization with GridSearchCV minimizing MAE and RMSE prediction errors.",
-        "fr": "- Modèles de régression supervisée (Random Forest, Gradient Boosting) pour prédire l'heure d'arrivée des livraisons.\n- Ingénierie des caractéristiques : trafic, météo, temps de préparation et distances de livraison.\n- Optimisation des hyperparamètres par GridSearchCV pour minimiser les erreurs MAE et RMSE."
-      }
-    },
-    {
-      "id": "proj-diabetes-risk",
-      "type": "project_ai",
-      "title": {
-        "en": "DiabèteRisque – Clinical Diabetes Risk Prediction & MLOps",
-        "fr": "DiabèteRisque – Prédiction du Risque de Diabète & MLOps"
-      },
-      "date": "2026",
-      "link": "https://github.com/sabri-rihab/Diab-teRisque",
-      "sub": {
-        "en": "Python, Scikit-learn, FastAPI, Streamlit, MLflow, Docker Compose, Apache Airflow",
-        "fr": "Python, Scikit-learn, FastAPI, Streamlit, MLflow, Docker Compose, Apache Airflow"
-      },
-      "text": {
-        "en": "- Predictive modeling system for early clinical detection of diabetes risk based on patient health indicators.\n- Handled class imbalance using SMOTE, standardized features, and tracked experiments via MLflow.\n- Containerized deployment with FastAPI REST inference endpoints and interactive Streamlit patient interface.",
-        "fr": "- Système prédictif de dépistage précoce du risque de diabète à partir d'indicateurs cliniques.\n- Gestion du déséquilibre de classes par SMOTE, normalisation et suivi des modèles sous MLflow.\n- Déploiement conteneurisé avec API REST FastAPI et interface interactive sous Streamlit."
-      }
-    }
+  edu:[
+   {id:'edu-youcode',title:{en:'Full-Stack / AI Development',fr:'Développement Full-Stack et Intelligence Artificielle'},school:{en:'YouCode - UM6P, Safi',fr:'YouCode - UM6P, Safi'},date:{en:'2025 – Present',fr:'2025 – Présent'}},
+   {id:'edu-ista',title:{en:'Specialized Technician Diploma in Digital Development',fr:'Diplôme de Technicien Spécialisé en Développement Digital'},school:{en:'ISTA Taddart, Agadir',fr:'ISTA Taddart, Agadir'},date:{en:'2022 – 2024',fr:'2022 – 2024'}},
+   {id:'edu-bac',title:{en:'High School Diploma in Mathematical Sciences (Track A)',fr:'Baccalauréat en Sciences Mathématiques A'},school:{en:'Lycée Lakhsass, Lakhsass',fr:'Lycée Lakhsass, Lakhsass'},date:{en:'2022',fr:'2022'}}
   ],
-  "cvs": [
-    {
-      "id": "c1",
-      "name": "Full-Stack Developer (EN)",
-      "lang": "en",
-      "headline": "Full-Stack Developer",
-      "ids": [
-        "edu-youcode",
-        "edu-ista",
-        "edu-bac",
-        "tech-frontend",
-        "tech-backend",
-        "tech-databases",
-        "tech-analysis",
-        "tech-tools-pm",
-        "tech-methodologies",
-        "exp-anticsolution",
-        "exp-valableu",
-        "proj-chatla",
-        "proj-gourmetlibrary",
-        "proj-easycoloc"
-      ],
-      "accent": "#2f4a7d",
-      "photo": true
-    },
-    {
-      "id": "c2",
-      "name": "Développeuse Full-Stack (FR)",
-      "lang": "fr",
-      "headline": "Développeuse Full-Stack",
-      "ids": [
-        "edu-youcode",
-        "edu-ista",
-        "edu-bac",
-        "tech-frontend",
-        "tech-backend",
-        "tech-databases",
-        "tech-analysis",
-        "tech-tools-pm",
-        "tech-methodologies",
-        "exp-anticsolution",
-        "exp-valableu",
-        "proj-chatla",
-        "proj-gourmetlibrary",
-        "proj-easycoloc"
-      ],
-      "accent": "#2f4a7d",
-      "photo": true
-    },
-    {
-      "id": "c3",
-      "name": "AI & Data Science (EN)",
-      "lang": "en",
-      "headline": "AI & Machine Learning Engineer",
-      "ids": [
-        "edu-youcode",
-        "edu-ista",
-        "edu-bac",
-        "tech-data-ml",
-        "tech-backend",
-        "tech-databases",
-        "tech-analysis",
-        "tech-tools-pm",
-        "exp-anticsolution",
-        "proj-diagnostic-multimodal",
-        "proj-mentalhealth",
-        "proj-meteorisk",
-        "proj-brainscan",
-        "proj-deliveryeta"
-      ],
-      "accent": "#1b4965",
-      "photo": true
-    },
-    {
-      "id": "c4",
-      "name": "Master CV (EN)",
-      "lang": "en",
-      "headline": "Full-Stack Developer & AI/ML Engineer",
-      "ids": [
-        "edu-youcode",
-        "edu-ista",
-        "edu-bac",
-        "tech-frontend",
-        "tech-backend",
-        "tech-data-ml",
-        "tech-databases",
-        "tech-analysis",
-        "tech-tools-pm",
-        "tech-methodologies",
-        "exp-anticsolution",
-        "exp-valableu",
-        "proj-chatla",
-        "proj-gourmetlibrary",
-        "proj-diagnostic-multimodal",
-        "proj-mentalhealth",
-        "proj-meteorisk"
-      ],
-      "accent": "#2f4a7d",
-      "photo": true
-    }
+  exp:[
+   {id:'exp-valableu',title:{en:'Intern – Software Documentation',fr:'Stagiaire – Documentation Logicielle'},company:'Vala Bleu',place:'Al Massira, Agadir',
+    date:{en:'From 01/04/2024 to 01/05/2024',fr:'Du 01/04/2024 au 01/05/2024'},
+    bullets:{en:'Created user guides and technical documentation for two software products.\nDocumented user interfaces, features, buttons and user workflows.',
+             fr:'Rédaction de guides utilisateurs et de documentation technique pour deux logiciels.\nDocumentation des interfaces, fonctionnalités, boutons et parcours utilisateurs.'},
+    tech:''},
+   {id:'exp-antic',title:{en:'Intern – Full-Stack Developer',fr:'Stagiaire – Développeuse Full-Stack'},company:'AnticSolution',place:'Tilila, Agadir',
+    date:{en:'From 15/05/2026 to 15/07/2026',fr:'Du 15/05/2026 au 15/07/2026'},
+    bullets:{en:'Contributed to a multi-tenant SaaS platform for managing reservations, activities, catering, logistics and clients, featuring a secure guest portal and role-specific dashboards.',
+             fr:'Participation au développement d\'une plateforme SaaS multi-tenant de gestion des réservations, activités, restauration, logistique et clients, avec portail invité sécurisé et tableaux de bord par rôle.'},
+    tech:'Laravel, PHP, PostgreSQL, Filament, Vue.js, Alpine.js, Tailwind CSS, Vite, Laravel Reverb, Redis, AWS (S3), Stripe, Twilio'}
   ],
-  "cur": "c1",
-  "tab": "cv"
-};
+  proj:[
+   /* ---- Full-Stack ---- */
+   {id:'p-chatla',type:'fs',name:{en:'Chatla',fr:'Chatla'},date:{en:'May 2026',fr:'Mai 2026'},link:'https://github.com/sabri-rihab/Chatla',
+    desc:{en:'Platform connecting plant nurseries with customers, simplifying catalog management and the search for available plants.',
+          fr:'Plateforme reliant les pépinières aux clients, simplifiant la gestion du catalogue et la recherche de plantes disponibles.'},
+    tech:'Laravel, PHP, JavaScript, CSS, Token Authentication, REST API'},
+   {id:'p-gourmet',type:'fs',name:{en:'GourmetLibrary',fr:'GourmetLibrary'},date:{en:'April 2026',fr:'Avril 2026'},link:'https://github.com/sabri-rihab/GourmetLibrary',
+    desc:{en:'Platform for managing a collection of books and cooking recipes, featuring search, availability tracking and book condition management.',
+          fr:'Plateforme de gestion d\'une collection de livres et de recettes culinaires, avec recherche, suivi de disponibilité et gestion de l\'état des livres.'},
+    tech:'Laravel, PHP, Vue.js, WebSocket, Token Authentication, REST API'},
+   {id:'p-easycoloc',type:'fs',name:{en:'EasyColoc',fr:'EasyColoc'},date:{en:'March 2026',fr:'Mars 2026'},link:'https://github.com/sabri-rihab/EasyColoc',
+    desc:{en:'Flat-sharing app that tracks shared expenses and settles “who owes whom” automatically with a debt-simplification algorithm.',
+          fr:'Application de colocation qui suit les dépenses communes et calcule automatiquement « qui doit quoi à qui » grâce à un algorithme de simplification des dettes.'},
+    tech:'Laravel, Blade, Tailwind CSS, MySQL, JavaScript, UML'},
+   {id:'p-ggmanager',type:'fs',name:{en:'GGManager',fr:'GGManager'},date:{en:'March 2026',fr:'Mars 2026'},link:'https://github.com/sabri-rihab/GGManager-',
+    desc:{en:'E-sport tournament platform with role-based access (organizers, players, spectators), bracket generation and live score updates.',
+          fr:'Plateforme de tournois e-sport avec accès par rôle (organisateurs, joueurs, spectateurs), génération des arbres de tournoi et scores en direct.'},
+    tech:'PHP 8, Laravel, Laravel Sanctum, MySQL, REST API'},
+   {id:'p-worksphere',type:'fs',name:{en:'WorkSphere',fr:'WorkSphere'},date:{en:'February 2026',fr:'Février 2026'},link:'https://github.com/sabri-rihab/Workspher',
+    desc:{en:'Interactive office floor plan for assigning employees to rooms by drag-and-drop, enforcing room capacity and role-based access rules.',
+          fr:'Plan d\'étage interactif pour affecter les employés aux salles par glisser-déposer, avec contrôle de la capacité et des accès par rôle.'},
+    tech:'JavaScript, HTML5, CSS3, DOM, LocalStorage'},
+   {id:'p-bookbus',type:'fs',name:{en:'BookBus',fr:'BookBus'},date:{en:'January 2026',fr:'Janvier 2026'},link:'https://github.com/sabri-rihab/bookbus-laravel',
+    desc:{en:'Intercity coach booking platform with trip search, interactive seat selection and protection against double bookings.',
+          fr:'Plateforme de réservation de voyages en autocar avec recherche de trajets, choix interactif des sièges et protection contre les doubles réservations.'},
+    tech:'PHP, Laravel, Blade, MySQL, Tailwind CSS, MVC'},
+   {id:'p-loyalty',type:'fs',name:{en:'LoyaltyPoints',fr:'LoyaltyPoints'},date:{en:'January 2026',fr:'Janvier 2026'},link:'https://github.com/sabri-rihab/loyaltyPoints',
+    desc:{en:'Customer loyalty system that awards points on every purchase and converts them into rewards and checkout discounts.',
+          fr:'Système de fidélité qui attribue des points à chaque achat et les convertit en récompenses et en réductions.'},
+    tech:'PHP, OOP, MVC, MySQL, JavaScript'},
+   /* ---- AI & Data ---- */
+   {id:'p-multimodal',type:'ai',name:{en:'Multimodal Brain Tumor Diagnosis',fr:'Diagnostic Multimodal des Tumeurs Cérébrales'},date:{en:'2026',fr:'2026'},link:'https://github.com/sabri-rihab/Diagnostic_multimodal',
+    desc:{en:'Two-stage deep learning system that classifies brain MRI scans (InceptionV3) and localizes tumors (YOLOv8), served through a REST API.',
+          fr:'Système de deep learning en deux étapes qui classe les IRM cérébrales (InceptionV3) et localise les tumeurs (YOLOv8), exposé via une API REST.'},
+    tech:'Python, TensorFlow, InceptionV3, YOLOv8, FastAPI, Apache Airflow, MLflow, Streamlit, Docker'},
+   {id:'p-mental',type:'ai',name:{en:'Student Mental Health Predictor',fr:'Prédiction de la Santé Mentale des Étudiants'},date:{en:'2026',fr:'2026'},link:'https://github.com/sabri-rihab/MentalHealth_SC_1',
+    desc:{en:'End-to-end MLOps pipeline predicting student mental-health risk, with automated retraining and an interactive dashboard.',
+          fr:'Pipeline MLOps de bout en bout prédisant le risque de santé mentale des étudiants, avec réentraînement automatisé et tableau de bord interactif.'},
+    tech:'Python, Scikit-learn, Apache Airflow, Streamlit, Docker'},
+   {id:'p-meteorisk',type:'ai',name:{en:'Météorisk',fr:'Météorisk'},date:{en:'2026',fr:'2026'},link:'https://github.com/sabri-rihab/M-t-orisk',
+    desc:{en:'Weather-risk ETL pipeline (Bronze / Silver / Gold layers) computing a risk score for Moroccan cities to support delivery planning.',
+          fr:'Pipeline ETL (couches Bronze / Silver / Gold) calculant un score de risque météo pour les villes marocaines afin d\'aider à planifier les livraisons.'},
+    tech:'Python, Apache Airflow, PostgreSQL, Open-Meteo API, Pandas, Streamlit, Docker'},
+   {id:'p-brainscan',type:'ai',name:{en:'BrainScan',fr:'BrainScan'},date:{en:'2026',fr:'2026'},link:'https://github.com/sabri-rihab/BrainScan',
+    desc:{en:'Convolutional neural network (CNN) classifying brain MRI scans into tumor types, with image preprocessing and data augmentation.',
+          fr:'Réseau de neurones convolutif (CNN) classant les IRM cérébrales par type de tumeur, avec prétraitement d\'images et augmentation de données.'},
+    tech:'Python, TensorFlow/Keras, OpenCV, CNN, NumPy'},
+   {id:'p-delivery',type:'ai',name:{en:'DeliveryETA',fr:'DeliveryETA'},date:{en:'2026',fr:'2026'},link:'https://github.com/sabri-rihab/DeliveryETA',
+    desc:{en:'Regression model predicting food delivery times from distance, traffic, weather and preparation-time features.',
+          fr:'Modèle de régression prédisant le temps de livraison à partir de la distance, du trafic, de la météo et du temps de préparation.'},
+    tech:'Python, Scikit-learn, Random Forest, Pandas, GridSearchCV'},
+   {id:'p-diabete',type:'ai',name:{en:'DiabèteRisque',fr:'DiabèteRisque'},date:{en:'2026',fr:'2026'},link:'https://github.com/sabri-rihab/Diab-teRisque',
+    desc:{en:'Diabetes risk prediction from clinical indicators, with experiment tracking and a REST API serving real-time predictions.',
+          fr:'Prédiction du risque de diabète à partir d\'indicateurs cliniques, avec suivi des expériences et API REST de prédiction en temps réel.'},
+    tech:'Python, Scikit-learn, FastAPI, MLflow, Streamlit, Docker'}
+  ],
+  skillCats:[
+   {id:'fe',label:{en:'Frontend Development',fr:'Développement Front-End'},items:[{en:'JavaScript'},{en:'jQuery'},{en:'HTML5'},{en:'CSS'}]},
+   {id:'fw',label:{en:'Frameworks & Libraries',fr:'Frameworks & Bibliothèques'},items:[{en:'React.js'},{en:'Tailwind CSS'},{en:'Bootstrap'},{en:'Vue.js'},{en:'Alpine.js'}]},
+   {id:'be',label:{en:'Backend Development',fr:'Développement Back-End'},items:[{en:'C'},{en:'Python'},{en:'PHP'},{en:'Laravel'},{en:'Node.js'},{en:'Express.js'},{en:'FastAPI'},{en:'REST API',fr:'API REST'}]},
+   {id:'data',label:{en:'Data & ML Tools',fr:'Outils Data & ML'},items:[{en:'Streamlit'},{en:'Docker'},{en:'Apache Airflow'},{en:'Scikit-learn'},{en:'MLflow'},{en:'TensorFlow / Keras'},{en:'Pandas'},{en:'OpenCV'}]},
+   {id:'an',label:{en:'Analysis & Design',fr:'Analyse & Conception'},items:[{en:'Merise'},{en:'MCD'},{en:'UML'},{en:'ERD'}]},
+   {id:'db',label:{en:'Databases',fr:'Bases de données'},items:[{en:'MySQL'},{en:'PostgreSQL'}]},
+   {id:'tools',label:{en:'Tools',fr:'Outils'},items:[{en:'Git'},{en:'GitHub'},{en:'Postman'},{en:'VS Code'}]},
+   {id:'pm',label:{en:'Project Management',fr:'Gestion de projet'},items:[{en:'Jira'},{en:'Trello'},{en:'GitHub Projects'}]},
+   {id:'meth',label:{en:'Methodologies',fr:'Méthodologies'},items:[{en:'Agile (Scrum, Kanban)',fr:'Agile (Scrum, Kanban)'}]},
+   {id:'design',label:{en:'Web Design',fr:'Conception Web'},items:[{en:'Figma'}]},
+   {id:'learn',label:{en:'Currently Learning',fr:'En cours d\'apprentissage'},bullet:true,items:[{en:'Deep Learning'},{en:'NLP'},{en:'Machine Learning'}]}
+  ],
+  soft:[
+   {id:'soft-patience',en:'Patience',fr:'Patience'},
+   {id:'soft-pressure',en:'Ability to Work Under Pressure',fr:'Capacité à travailler sous pression'},
+   {id:'soft-adapt',en:'Adaptability',fr:'Adaptabilité'},
+   {id:'soft-curious',en:'Curious and Eager to Learn',fr:'Curiosité et envie d\'apprendre'},
+   {id:'soft-deadlines',en:'Meeting Deadlines',fr:'Respect des délais'},
+   {id:'soft-team',en:'Teamwork',fr:'Travail en équipe'},
+   {id:'soft-problem',en:'Problem Solving',fr:'Résolution de problèmes'},
+   {id:'soft-comm',en:'Communication',fr:'Communication'},
+   {id:'soft-autonomy',en:'Autonomy',fr:'Autonomie'},
+   {id:'soft-rigor',en:'Attention to Detail',fr:'Rigueur'}
+  ],
+  langs:[
+   {id:'lang-ar',name:{en:'Arabic',fr:'Arabe'},level:{en:'Native',fr:'Langue maternelle'}},
+   {id:'lang-en',name:{en:'English',fr:'Anglais'},level:{en:'',fr:''}},
+   {id:'lang-fr',name:{en:'French',fr:'Français'},level:{en:'',fr:''}}
+  ],
+  cvs:[
+   Object.assign(clone(base),{id:'cv-fs',name:'Full-Stack Developer',headline:{en:'Full-Stack Developer',fr:'Développeuse Full-Stack'},
+    skills:exampleSkills,proj:['p-chatla','p-gourmet']}),
+   Object.assign(clone(base),{id:'cv-ai',name:'AI & Data Developer',headline:{en:'AI & Data Developer',fr:'Développeuse IA & Data'},
+    skills:exampleSkills.concat(['data::MLflow','data::TensorFlow / Keras','data::Pandas','data::OpenCV']),proj:['p-multimodal','p-mental','p-meteorisk']})
+  ],
+  cur:'cv-fs',tab:'cv'
+ };
 }
 
-function normalizeState(){
- if(!S||!S.profile||!S.items||(S.profile&&S.profile.name==='Yassine Maftah')||!S.items.some(i=>i.type==='project_fs'))S=seed();
- if(!S.profile.headline)S.profile.headline={en:'Full-Stack Developer',fr:'Développeur Full Stack'};
- else S.profile.headline=normBi(S.profile.headline);
- if(S.profile.langs!=null)S.profile.langs=normBi(S.profile.langs);
- if(S.items){
-  S.items.forEach(i=>{
-   if(i.type==='skills')i.type='technologies';
-   if(i.date==null)i.date='';
-   i.title=normBi(i.title);
-   i.sub=normBi(i.sub);
-   i.text=normBi(i.text);
-  });
- }
- if(S.cvs){
-  S.cvs.forEach(c=>{
-   if(!c.lang)c.lang='en';
-    c.headline=normBi(c.headline);
-  });
- }
-}
-
+/* ---------------- state ---------------- */
+let S;
 function load(){
- try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
- normalizeState();
+ try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+ if(!S||S.version!==2||!Array.isArray(S.cvs)||!S.cvs.length)S=seed();
 }
-
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('Could not save (storage full or blocked). Use Export backup.')}}
-const uid=()=>Math.random().toString(36).slice(2,9);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('Could not save in this browser (storage full or blocked). Use "Export backup" to keep your work.')}}
 const cv=()=>S.cvs.find(c=>c.id===S.cur)||S.cvs[0];
+const byId=(list,id)=>S[list].find(x=>x.id===id);
 
-/* ---------- INFO TAB ---------- */
-const PF=[['name','Full name'],['phone','Phone'],['email','Email'],['city','City, Country'],['github','GitHub link'],['linkedin','LinkedIn link']];
-let editing=null, editingTech=null;
+/* ---------------- CV rendering ---------------- */
+function cvHTML(c){
+ const l=c.lang, p=S.profile, t=L[l];
+ const head=T(c.headline,l);
+ // contact
+ const ct=[];
+ const lnk=(u)=>c.linkStyle==='full'?prettyUrl(u):lastSeg(u);
+ if(c.contact.phone&&p.phone)ct.push(`<span>${ICON.phone}${esc(p.phone)}</span>`);
+ if(c.contact.email&&p.email)ct.push(`<a href="mailto:${esc(p.email)}">${ICON.email}${esc(p.email)}</a>`);
+ if(c.contact.city&&T(p.city,l))ct.push(`<span>${ICON.city}${esc(T(p.city,l))}</span>`);
+ if(c.contact.linkedin&&p.linkedin)ct.push(`<a class="u" href="${esc(href(p.linkedin))}">${ICON.linkedin}${esc(lnk(p.linkedin))}</a>`);
+ if(c.contact.github&&p.github)ct.push(`<a class="u" href="${esc(href(p.github))}">${ICON.github}${esc(lnk(p.github))}</a>`);
+ if(c.contact.portfolio&&p.portfolio)ct.push(`<a class="u" href="${esc(href(p.portfolio))}">${ICON.portfolio}${esc(prettyUrl(p.portfolio))}</a>`);
 
-function viewInfo(){
- const p=S.profile;
- $('#view').innerHTML=`<div class="wrap">
- <div class="card"><h2>Personal info</h2>
-  <div class="row" style="margin-bottom:6px"><img class="ph" id="ph" alt=""><div><input type="file" id="pf" accept="image/*"><small style="color:var(--mut)">Profile photo (stays in your browser)</small></div></div>
-  <div class="g2">${PF.map(([k,l])=>`<div><label>${l}</label><input data-p="${k}" value="${esc(p[k])}"></div>`).join('')}</div>
-  
-  <div class="g2" style="margin-top:6px">
-   <div>
-    <label>Headline (English)</label>
-    <input id="pfHlEn" value="${esc(p.headline.en)}">
-   </div>
-   <div>
-    <div class="lbl-row">
-     <label>Headline (Français)</label>
-     <button type="button" class="btn-xs" id="copyHlEnFr">Copy EN to FR</button>
-    </div>
-    <input id="pfHlFr" value="${esc(p.headline.fr)}">
-   </div>
-  </div>
+ let h=`<header class="cv-top">${c.photo&&p.photo?`<img class="cv-photo" src="${esc(p.photo)}" alt="${esc(p.name)}" style="border-radius:${c.photoRadius??50}%">`:''}
+  <div class="cv-id"><h1 class="cv-name${c.nameWide?' wide':''}">${esc(p.name)}</h1><p class="cv-head">${esc(head)}</p></div></header>
+  ${ct.length?`<div class="cv-ct">${ct.join('')}</div>`:''}`;
 
-  <div class="g2" style="margin-top:6px">
-   <div>
-    <label>Languages (English, one per line)</label>
-    <textarea id="pfLangsEn" style="min-height:70px">${esc(p.langs.en)}</textarea>
-   </div>
-   <div>
-    <div class="lbl-row">
-     <label>Langues (Français, une par ligne)</label>
-     <button type="button" class="btn-xs" id="copyLangsEnFr">Copy EN to FR</button>
-    </div>
-    <textarea id="pfLangsFr" style="min-height:70px">${esc(p.langs.fr)}</textarea>
-   </div>
-  </div>
- </div>
+ const sec=(title,body,cls='')=>`<section class="cv-sec ${cls}"><h2>${title}</h2>${body}</section>`;
+ const pick=(list,ids)=>S[list].filter(x=>ids.includes(x.id));
 
- <div class="card">
-  <h2 id="techH">Technologies</h2>
-  <div class="g2">
-   <div>
-    <label>Category title (English)</label>
-    <input id="techCatEn" placeholder="Front-End">
-   </div>
-   <div>
-    <div class="lbl-row">
-     <label>Titre catégorie (Français)</label>
-     <button type="button" class="btn-xs" id="copyCatEnFr">Copy EN to FR</button>
-    </div>
-    <input id="techCatFr" placeholder="Front-End">
-   </div>
-  </div>
-  <div class="g2" style="margin-top:6px">
-   <div>
-    <label>Technologies (English)</label>
-    <input id="techListEn" placeholder="HTML / CSS - JavaScript - React...">
-   </div>
-   <div>
-    <div class="lbl-row">
-     <label>Technologies (Français)</label>
-     <button type="button" class="btn-xs" id="copyTechListEnFr">Copy EN to FR</button>
-    </div>
-    <input id="techListFr" placeholder="HTML / CSS - JavaScript - React...">
-   </div>
-  </div>
-  <div class="row" style="margin-top:10px">
-   <button class="pri" id="techSave">Save Category</button>
-   <button id="techCancel" hidden>Cancel</button>
-  </div>
- </div>
+ const edu=pick('edu',c.edu);
+ if(edu.length)h+=sec(esc(t.edu),edu.map(e=>`<div class="edu"><div><div class="b">${esc(T(e.title,l))}</div><div>${esc(T(e.school,l))}</div></div><div class="date">${esc(T(e.date,l))}</div></div>`).join(''));
 
- <div class="card"><h2 id="fh">Add info (Projects, Experience, Education, Other)</h2>
-  <div class="g2">
-   <div><label>Type</label><select id="ft">${TYPES.filter(([t])=>t!=='technologies').map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></div>
-   <div><label>Date (optional, e.g. 2026 or 05/2026 - 07/2026)</label><input id="fdt" placeholder="2026 or 05/2026 - 07/2026"></div>
-  </div>
-  <div style="margin-top:6px">
-   <label>Link (optional)</label><input id="fl" placeholder="https://github.com/...">
-  </div>
+ const skLines=S.skillCats.map(cat=>{
+  const its=cat.items.filter(it=>c.skills.includes(skKey(cat,it))).map(it=>T(it,l));
+  return its.length?`<p class="sk${cat.bullet?' bul':''}"><b>${esc(T(cat.label,l))} :</b> ${esc(its.join(', '))}</p>`:'';
+ }).join('');
+ if(skLines)h+=sec(esc(t.skills),skLines);
 
-  <div class="g2" style="margin-top:6px">
-   <div>
-    <label>Title (English)</label>
-    <input id="ftiEn" placeholder="Project or job title">
-   </div>
-   <div>
-    <div class="lbl-row">
-     <label>Titre (Français)</label>
-     <button type="button" class="btn-xs" id="copyTitleEnFr">Copy EN to FR</button>
-    </div>
-    <input id="ftiFr" placeholder="Titre du projet ou poste">
-   </div>
-  </div>
+ const exp=pick('exp',c.exp);
+ if(exp.length)h+=sec(esc(t.exp),exp.map(e=>{
+  const bl=T(e.bullets,l).split('\n').map(s=>s.replace(/^\s*[-•]\s*/,'').trim()).filter(Boolean);
+  const where=[e.company?`<i>${esc(e.company)}</i>`:'',esc(e.place||'')].filter(Boolean).join(' – ');
+  return `<div class="exp"><div><div class="b">${esc(T(e.title,l))}</div>${bl.length?`<ul>${bl.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:''}</div>
+   <div class="exp-r"><div class="b">${where}</div><div class="i">${esc(T(e.date,l))}</div></div>
+   ${c.expTech&&e.tech?`<p class="exp-tech"><b>${t.tech} :</b> ${esc(e.tech)}</p>`:''}</div>`;
+ }).join(''));
 
-  <div class="g2" style="margin-top:6px">
-   <div>
-    <label>Small line (English: company, tech stack...)</label>
-    <input id="fsEn" placeholder="e.g. Laravel 12, React, Tailwind CSS">
-   </div>
-   <div>
-    <div class="lbl-row">
-     <label>Ligne secondaire (Français)</label>
-     <button type="button" class="btn-xs" id="copySubEnFr">Copy EN to FR</button>
-    </div>
-    <input id="fsFr" placeholder="ex. Laravel 12, React, Tailwind CSS">
-   </div>
-  </div>
-
-  <div class="g2" style="margin-top:6px">
-   <div>
-    <label>Text (English - start a line with "- " for a bullet point)</label>
-    <textarea id="fxEn" placeholder="- Built a web platform using..."></textarea>
-   </div>
-   <div>
-    <div class="lbl-row">
-     <label>Texte (Français - commencer par "- " pour une puce)</label>
-     <button type="button" class="btn-xs" id="copyTextEnFr">Copy EN to FR</button>
-    </div>
-    <textarea id="fxFr" placeholder="- Développé une plateforme web avec..."></textarea>
-   </div>
-  </div>
-
-  <div class="row" style="margin-top:10px"><button class="pri" id="fsave">Save</button><button id="fcancel" hidden>Cancel</button></div>
- </div>
-
- <div class="card"><h2>Saved info</h2><div id="list"></div></div></div>`;
-
- setPh();
- document.querySelectorAll('[data-p]').forEach(i=>i.oninput=()=>{S.profile[i.dataset.p]=i.value;save()});
- $('#pf').onchange=e=>photo(e.target.files[0]);
-
- $('#pfHlEn').oninput=()=>{S.profile.headline.en=$('#pfHlEn').value;save()};
- $('#pfHlFr').oninput=()=>{S.profile.headline.fr=$('#pfHlFr').value;save()};
- $('#copyHlEnFr').onclick=()=>{$('#pfHlFr').value=$('#pfHlEn').value;S.profile.headline.fr=$('#pfHlFr').value;save()};
-
- $('#pfLangsEn').oninput=()=>{S.profile.langs.en=$('#pfLangsEn').value;save()};
- $('#pfLangsFr').oninput=()=>{S.profile.langs.fr=$('#pfLangsFr').value;save()};
- $('#copyLangsEnFr').onclick=()=>{$('#pfLangsFr').value=$('#pfLangsEn').value;S.profile.langs.fr=$('#pfLangsFr').value;save()};
-
- $('#copyCatEnFr').onclick=()=>{$('#techCatFr').value=$('#techCatEn').value};
- $('#copyTechListEnFr').onclick=()=>{$('#techListFr').value=$('#techListEn').value};
-
- $('#copyTitleEnFr').onclick=()=>{$('#ftiFr').value=$('#ftiEn').value};
- $('#copySubEnFr').onclick=()=>{$('#fsFr').value=$('#fsEn').value};
- $('#copyTextEnFr').onclick=()=>{$('#fxFr').value=$('#fxEn').value};
-
- $('#techSave').onclick=saveTech;
- $('#techCancel').onclick=clearTech;
-
- $('#fsave').onclick=saveItem;
- $('#fcancel').onclick=clearForm;
-
- $('#list').onclick=e=>{
-  const b=e.target.closest('button');if(!b)return;
-  const id=b.dataset.id;
-  if(b.dataset.a==='del'&&confirm('Delete this item?')){
-   S.items=S.items.filter(i=>i.id!==id);
-   S.cvs.forEach(c=>c.ids=c.ids.filter(x=>x!==id));
-   save();list();
-  }
-  if(b.dataset.a==='edit'){
-   const i=S.items.find(i=>i.id===id);
-   if(!i)return;
-   if(i.type==='technologies'){
-    editingTech=id;
-    $('#techCatEn').value=i.title.en||'';
-    $('#techCatFr').value=i.title.fr||'';
-    $('#techListEn').value=i.text.en||'';
-    $('#techListFr').value=i.text.fr||'';
-    $('#techH').textContent='Edit Technology Category';
-    $('#techCancel').hidden=false;
-    $('#techCatEn').focus();
-    $('#techCatEn').scrollIntoView({behavior:'smooth',block:'center'});
-   }else{
-    editing=id;
-    $('#ft').value=i.type;
-    $('#fdt').value=i.date||'';
-    $('#fl').value=i.link||'';
-    $('#ftiEn').value=i.title.en||'';
-    $('#ftiFr').value=i.title.fr||'';
-    $('#fsEn').value=i.sub.en||'';
-    $('#fsFr').value=i.sub.fr||'';
-    $('#fxEn').value=i.text.en||'';
-    $('#fxFr').value=i.text.fr||'';
-    $('#fh').textContent='Edit item';
-    $('#fcancel').hidden=false;
-    $('#ftiEn').focus();
-    $('#ftiEn').scrollIntoView({behavior:'smooth',block:'center'});
-   }
-  }
- };
- list();
-}
-
-function clearTech(){
- editingTech=null;
- $('#techCatEn').value='';
- $('#techCatFr').value='';
- $('#techListEn').value='';
- $('#techListFr').value='';
- $('#techH').textContent='Technologies';
- $('#techCancel').hidden=true;
-}
-
-function saveTech(){
- const title={en:$('#techCatEn').value.trim(),fr:$('#techCatFr').value.trim()};
- const text={en:$('#techListEn').value.trim(),fr:$('#techListFr').value.trim()};
- if(!title.en&&!title.fr){alert('Please write a category title');return}
- if(!title.en)title.en=title.fr;
- if(!title.fr)title.fr=title.en;
- if(!text.en)text.en=text.fr;
- if(!text.fr)text.fr=text.en;
-
- if(editingTech){
-  const item=S.items.find(i=>i.id===editingTech);
-  if(item){item.title=title;item.text=text}
- }else{
-  S.items.push({id:uid(),type:'technologies',title,text,link:'',sub:{en:'',fr:''},date:''});
+ const pj=S.proj.filter(x=>c.proj.includes(x.id));
+ if(pj.length){
+  const one=x=>`<div class="pj"><div class="pj-h">${x.link?`<a class="pj-n" href="${esc(href(x.link))}">${esc(T(x.name,l))}</a>`:`<span class="pj-n">${esc(T(x.name,l))}</span>`}<span class="date">${esc(T(x.date,l))}</span></div>
+    ${T(x.desc,l)?`<p class="pj-d">${esc(T(x.desc,l))}</p>`:''}${x.tech?`<p class="pj-t"><b>${t.tech} :</b> ${esc(x.tech)}</p>`:''}</div>`;
+  const fs=pj.filter(x=>x.type!=='ai'), ai=pj.filter(x=>x.type==='ai');
+  const both=c.projGroups&&fs.length&&ai.length;
+  const body=both?`<p class="pj-g">${t.fs}</p>${fs.map(one).join('')}<p class="pj-g">${t.ai}</p>${ai.map(one).join('')}`:fs.concat(ai).map(one).join('');
+  const cnt=String(p.projectCount||'').trim();
+  const title=`${esc(t.proj)}${cnt?` <span class="n">(${esc(cnt)})</span>`:''}`;
+  h+=sec(p.github?`<a href="${esc(href(p.github))}">${title}</a>`:title,body);
  }
- save();clearTech();list();
+
+ const soft=pick('soft',c.soft);
+ if(soft.length)h+=sec(esc(t.soft),`<ul class="c2">${soft.map(s=>`<li>${esc(T(s,l))}</li>`).join('')}</ul>`,'cv-row');
+
+ const langs=pick('langs',c.langs);
+ if(langs.length)h+=sec(esc(t.langs),`<ul class="c3">${langs.map(x=>{const lv=T(x.level,l);return `<li>${esc(T(x.name,l))}${c.langLevels&&lv?` (${esc(lv)})`:''}</li>`}).join('')}</ul>`,'cv-row');
+
+ return h;
 }
 
-function clearForm(){
- editing=null;
- ['ftiEn','ftiFr','fdt','fl','fsEn','fsFr','fxEn','fxFr'].forEach(i=>$('#'+i).value='');
- $('#fh').textContent='Add info (Projects, Experience, Education, Other)';
- $('#fcancel').hidden=true;
+const MIN_FS=6.5;
+function renderPage(){
+ const c=cv(), pg=$('#page'); if(!pg)return;
+ pg.style.setProperty('--accent',c.accent||'#123b73');
+ pg.lang=c.lang;
+ const inner=$('#cvInner');
+ inner.innerHTML=cvHTML(c);
+ // auto-fit: find the largest font size that keeps everything on one A4 page
+ const cs=getComputedStyle(pg);
+ const avail=pg.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+ const fits=fs=>{pg.style.fontSize=fs+'px';return inner.offsetHeight<=avail};
+ let fs,ok;
+ if(c.fit==='auto'){
+  const hi=+c.maxFs||12.5;
+  if(fits(hi)){fs=hi}else{let lo=MIN_FS,h2=hi;for(let i=0;i<16;i++){const m=(lo+h2)/2;fits(m)?lo=m:h2=m}fs=Math.floor(lo*100)/100}
+  ok=fits(fs);
+ }else{fs=+c.fit;ok=fits(fs)}
+ const st=$('#fitState');
+ if(st){
+  const pct=Math.round(inner.offsetHeight/avail*100);
+  const small=ok&&fs<9.5;
+  st.className='fit'+(ok?(small?' warn':''):' bad');
+  st.textContent=ok?`✓ One page · text ${fs.toFixed(1)} px · ${pct}% filled${small?' – getting small, consider removing an item':''}`:`✗ Too long for one page (${pct}%) – remove items${c.fit==='auto'?'':' or lower the text size'}`;
+ }
+ const sl=$('#fsVal');if(sl&&c.fit==='auto')sl.textContent=fs.toFixed(1)+' px (auto)';
+ scalePreview();
+}
+function scalePreview(){
+ const r=$('#right'),box=$('#pagebox'),wrap=$('#pagewrap');if(!r||!box)return;
+ const k=Math.min(1,(r.clientWidth-32)/794);
+ box.style.transform=`scale(${k})`;wrap.style.width=794*k+'px';wrap.style.height=1122*k+'px';
 }
 
-function saveItem(){
- const title={en:$('#ftiEn').value.trim(),fr:$('#ftiFr').value.trim()};
- if(!title.en&&!title.fr){alert('Please write a title');return}
- const o={
-  type:$('#ft').value,
-  date:$('#fdt').value.trim(),
-  link:$('#fl').value.trim(),
-  title,
-  sub:{en:$('#fsEn').value.trim(),fr:$('#fsFr').value.trim()},
-  text:{en:$('#fxEn').value.trim(),fr:$('#fxFr').value.trim()}
- };
- if(editing)Object.assign(S.items.find(i=>i.id===editing),o);
- else S.items.push({id:uid(),...o});
- save();clearForm();list();
-}
-
-function list(){
- const l=curLang();
- $('#list').innerHTML=S.items.length?TYPES.map(([t,typeLabel])=>{
-  const a=S.items.filter(i=>i.type===t);
-  if(!a.length)return'';
-  return `<div class="grp">${typeLabel}</div>`+a.map(i=>{
-   let desc='';
-   const tTitle=tVal(i.title,l);
-   const tSub=tVal(i.sub,l);
-   const tText=tVal(i.text,l);
-   let badges='';
-   if(isMissing(i.title,'en')||isMissing(i.text,'en'))badges+=`<span class="badge-missing">missing EN</span>`;
-   if(isMissing(i.title,'fr')||isMissing(i.text,'fr'))badges+=`<span class="badge-missing">missing FR</span>`;
-   
-   if(t==='technologies'){
-    desc=`<b>${esc(tTitle)}</b>${badges} : <small style="color:var(--tx)">${esc(tText)}</small>`;
-   }else{
-    desc=`<b>${esc(tTitle)}</b>${badges} ${i.date?`<small style="color:var(--mut)">(${esc(i.date)})</small>`:''} ${i.link?'<small>🔗</small>':''}<br><small>${esc(tSub)}</small>`;
-   }
-   return `<div class="item"><div>${desc}</div><div class="row"><button data-a="edit" data-id="${i.id}">Edit</button><button data-a="del" data-id="${i.id}">Delete</button></div></div>`;
-  }).join('');
- }).join(''):'<small>Nothing saved yet.</small>';
-}
-
-function setPh(){const p=$('#ph');if(p){p.src=S.profile.photo||'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}}
-function photo(f){if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=300;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,300,300);S.profile.photo=c.toDataURL('image/jpeg',.85);save();setPh()};im.src=r.result};r.readAsDataURL(f)}
-
-/* ---------- CV TAB ---------- */
-const openGroups=new Set();
-
+/* ---------------- Customize view ---------------- */
+const openG=new Set(['skills','projfs','projai']);
 function viewCV(){
  const c=cv();
- if(!c.lang)c.lang='en';
- $('#view').innerHTML=`<div id="build"><div id="left"></div><div id="right">
- <div class="tool">
-  <select id="cs" style="width:auto">${S.cvs.map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${esc(x.name)} (${(x.lang||'en').toUpperCase()})</option>`).join('')}</select>
-  <button id="cn">New CV</button><button id="cd">Delete</button><button id="cr">Rename</button>
-  <span style="font-size:12px;color:var(--mut);margin-left:4px">Language:</span>
-  <select id="cvLang" style="width:auto;font-weight:600">
-   <option value="en" ${c.lang==='en'?'selected':''}>EN</option>
-   <option value="fr" ${c.lang==='fr'?'selected':''}>FR</option>
-  </select>
- </div>
- <div class="tool"><input type="text" id="hl" placeholder="Headline (e.g. Full-Stack Developer)" value="${esc(tVal(c.headline,c.lang))}">
-  <input type="color" id="ac" value="${c.accent}" title="Accent color">
-  <label style="margin:0"><input type="checkbox" id="sp" ${c.photo?'checked':''} style="width:auto"> Photo</label>
-  <button class="pri" id="pdf">Download PDF</button></div>
- <div id="pagebox"><div id="page"></div></div></div></div>`;
-
- $('#cs').onchange=e=>{S.cur=e.target.value;save();viewCV()};
- $('#cvLang').onchange=e=>{c.lang=e.target.value;save();viewCV()};
- $('#cn').onclick=()=>{const n=prompt('Name of the new CV (e.g. AI/ML Engineer)');if(!n)return;const d={id:uid(),name:n,lang:c.lang||'en',headline:{en:'',fr:''},ids:[],accent:c.accent,photo:c.photo};S.cvs.push(d);S.cur=d.id;save();viewCV()};
- $('#cr').onclick=()=>{const n=prompt('New name',c.name);if(n){c.name=n;save();viewCV()}};
- $('#cd').onclick=()=>{if(S.cvs.length<2){alert('You need at least one CV');return}if(confirm('Delete this CV? (your saved info stays)')){S.cvs=S.cvs.filter(x=>x!==c);S.cur=S.cvs[0].id;save();viewCV()}};
- $('#hl').oninput=e=>{c.headline=normBi(c.headline);c.headline[c.lang]=e.target.value;save();page()};
- $('#ac').oninput=e=>{c.accent=e.target.value;save();page()};
- $('#sp').onchange=e=>{c.photo=e.target.checked;save();page()};
- $('#pdf').onclick=()=>{fitPrintToA4();window.print()};
-
- $('#left').onclick=e=>{
-  const b=e.target.closest('button');if(!b)return;
-  const grp=b.dataset.grp;
-  if(grp){
-   if(openGroups.has(grp))openGroups.delete(grp);
-   else openGroups.add(grp);
-   left();
-   return;
-  }
-  const id=b.dataset.id;
-  if(id){
-   c.ids=c.ids.includes(id)?c.ids.filter(x=>x!==id):[...c.ids,id];
-   save();left();page();
-  }
- };
-
- $('#pagebox').onclick=e=>{
-  const b=e.target.closest('button');if(!b)return;
-  const id=b.dataset.id, a=b.dataset.a;
-  if(a==='rm'){
-   c.ids=c.ids.filter(x=>x!==id);
-  }else{
-   const it=S.items.find(i=>i.id===id);
-   if(!it)return;
-   const t=it.type;
-   const g=c.ids.filter(x=>{const item=S.items.find(i=>i.id===x);return item&&item.type===t});
-   const k=g.indexOf(id);
-   const o=g[k+(a==='up'?-1:1)];
-   if(o){
-    const i1=c.ids.indexOf(id), i2=c.ids.indexOf(o);
-    [c.ids[i1],c.ids[i2]]=[c.ids[i2],c.ids[i1]];
-   }
-  }
-  save();left();page();
- };
-
- left();page();
+ $('#view').innerHTML=`<div id="build"><aside id="left"></aside><main id="right">
+  <div class="tool">
+   <div class="seg" role="group" aria-label="CV language"><button data-lang="en" class="${c.lang==='en'?'on':''}">English</button><button data-lang="fr" class="${c.lang==='fr'?'on':''}">Français</button></div>
+   <span id="fitState" class="fit"></span><span class="sp"></span>
+   <button class="pri" id="btnPdf">⬇ Download PDF</button>
+  </div>
+  <div class="hint">“Download PDF” opens the print window: pick <b>Save as PDF</b> as the destination, keep <b>Margins: None/Default</b> and <b>Scale 100%</b>. The PDF contains real, selectable text, so ATS software can read it.</div>
+  <div id="pagewrap"><div id="pagebox"><div id="page"><div id="cvInner"></div></div></div></div>
+ </main></div>`;
+ $$('[data-lang]').forEach(b=>b.onclick=()=>{c.lang=b.dataset.lang;save();viewCV()});
+ $('#btnPdf').onclick=downloadPdf;
+ leftPanel();bindLeft();renderPage();
 }
 
-function left(){
- const c=cv();
- const l=c.lang||'en';
- let h=`<b>Click an item to add it to the page</b>
- <div class="grp">Always on the page</div>
- <div class="src used"><span>Name, contacts, languages</span></div>`;
+function leftPanel(){
+ const c=cv(), l=c.lang, p=S.profile, left=$('#left');
+ const scroll=left.scrollTop;
+ $$('details.grp',left).forEach(d=>d.open?openG.add(d.dataset.g):openG.delete(d.dataset.g));
+ const chk=(attr,checked,body,extra='')=>`<label class="opt"><input type="checkbox" ${attr} ${checked?'checked':''}><span class="ot">${body}</span>${extra}</label>`;
+ const grp=(g,title,count,body)=>`<details class="grp" data-g="${g}" ${openG.has(g)?'open':''}><summary>${title}<span class="cnt">${count}</span></summary><div class="gbody">${body}</div></details>`;
+ const sel=(list)=>S[list].filter(x=>c[list].includes(x.id)).length;
 
- TYPES.forEach(([t,typeLabel])=>{
-  const a=S.items.filter(i=>i.type===t);
-  const isOpen=openGroups.has(t);
-  h+=`<div class="grp-wrap">
-   <button type="button" class="grp-hdr" data-grp="${t}">
-    <span>${typeLabel} (${a.length})</span>
-    <span class="grp-ind">${isOpen?'−':'+'}</span>
-   </button>`;
-  if(isOpen){
-   h+=`<div class="grp-body">`;
-   if(!a.length){
-    h+=`<div style="padding:6px 8px;color:var(--mut);font-size:12px">No items saved yet.</div>`;
-   }else{
-    a.forEach(i=>{
-     const u=c.ids.includes(i.id);
-     const title=tVal(i.title,l);
-     const miss=isMissing(i.title,l)||isMissing(i.text,l);
-     const missBadge=miss?`<span class="badge-missing">missing ${l.toUpperCase()}</span>`:'';
-     h+=`<div class="src ${u?'used':''}">
-      <div class="src-title" title="${esc(title)}">
-       <span>${esc(title)}</span>${missBadge}
-      </div>
-      <button data-id="${i.id}">${u?'Remove':'+ Add'}</button>
-     </div>`;
-    });
+ let h=`<div class="box"><h3>Which CV?</h3>
+  <select id="cvSel">${S.cvs.map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>
+  <div class="row" style="margin-top:6px"><button id="cvNew">New</button><button id="cvDup">Duplicate</button><button id="cvRen">Rename</button><button id="cvDel" class="danger">Delete</button></div>
+  <div class="g2"><div><label class="f">Job title (English)</label><input data-cvf="headline.en" value="${esc(c.headline.en)}"></div>
+  <div><label class="f">Titre du poste (Français)</label><input data-cvf="headline.fr" value="${esc(c.headline.fr)}"></div></div>
+  <div class="row" style="margin-top:8px;justify-content:space-between">
+   <label class="row" style="cursor:pointer"><input type="checkbox" data-cvb="photo" ${c.photo?'checked':''}> Show photo</label>
+   <span class="row"><button id="photoBtn" class="xs">Change photo…</button><label class="row muted">Title color <input type="color" data-cvf="accent" value="${esc(c.accent)}" style="width:34px;height:24px;padding:0;border:1px solid var(--bd);border-radius:4px"></label></span>
+  </div>
+  <div class="row" style="margin-top:8px"><span class="muted" style="width:78px">Photo shape</span>
+   <button class="xs" data-rad="0" title="Square">■ Square</button><button class="xs" data-rad="12" title="Rounded corners">▢ Rounded</button><button class="xs" data-rad="50" title="Circle">● Circle</button></div>
+  <div class="row" style="margin-top:4px;flex-wrap:nowrap"><span class="muted" style="width:78px;flex-shrink:0">Corner radius</span>
+   <input type="range" data-cvn="photoRadius" min="0" max="50" step="1" value="${c.photoRadius??50}" style="flex:1;min-width:60px" title="Corner radius"><span id="radVal" class="muted" style="width:34px;text-align:right">${c.photoRadius??50}%</span></div>
+  <label class="row" style="margin-top:8px;cursor:pointer;align-items:flex-start;flex-wrap:nowrap"><input type="checkbox" data-cvb="nameWide" ${c.nameWide?'checked':''} style="margin-top:3px"><span>Wide letter spacing on my name (R I H A B, like the original)<br><span class="muted">Off = ATS-safe. Some ATS read wide spacing as separate letters.</span></span></label></div>`;
+
+ // contact
+ const CT=[['phone','Phone',p.phone],['email','Email',p.email],['city','City',T(p.city,l)],['linkedin','LinkedIn',p.linkedin],['github','GitHub',p.github],['portfolio','Portfolio',p.portfolio]];
+ h+=grp('contact','Contact & links',CT.filter(([k,,v])=>c.contact[k]&&v).length+' shown',
+  CT.map(([k,lab,v])=>chk(`data-ct="${k}" ${v?'':'disabled'}`,c.contact[k]&&v,`<b>${lab}</b><small>${v?esc(v):'empty – add it in “Edit content”'}</small>`)).join('')+
+  `<div class="subh">Link text</div>
+   <label class="opt"><input type="radio" name="ls" value="short" ${c.linkStyle!=='full'?'checked':''}><span class="ot">Username only <small>sabri-rihab (like the example)</small></span></label>
+   <label class="opt"><input type="radio" name="ls" value="full" ${c.linkStyle==='full'?'checked':''}><span class="ot">Full address <small>linkedin.com/in/sabri-rihab – best for ATS &amp; printed copies</small></span></label>`);
+
+ // education
+ h+=grp('edu',L[l].edu,sel('edu')+'/'+S.edu.length,
+  S.edu.map(e=>chk(`data-list="edu" data-id="${e.id}"`,c.edu.includes(e.id),`<b>${esc(T(e.title,l))}</b><small>${esc(T(e.school,l))} · ${esc(T(e.date,l))}</small>`)).join('')||'<p class="muted">No education yet.</p>');
+
+ // skills
+ const nSk=S.skillCats.reduce((n,cat)=>n+cat.items.filter(it=>c.skills.includes(skKey(cat,it))).length,0);
+ h+=grp('skills',L[l].skills,nSk+' selected',
+  S.skillCats.map(cat=>`<div class="cat"><div class="cat-h"><b>${esc(T(cat.label,l))}</b><button class="xs" data-cat-all="${cat.id}">All</button><button class="xs" data-cat-none="${cat.id}">None</button></div>
+   <div class="chips">${cat.items.map(it=>`<label class="chip"><input type="checkbox" data-skill="${esc(skKey(cat,it))}" ${c.skills.includes(skKey(cat,it))?'checked':''}>${esc(T(it,l))}</label>`).join('')}</div></div>`).join('')+
+  `<div class="subh">Add a skill</div><div class="row" style="flex-wrap:nowrap"><select id="newSkCat" style="width:44%">${S.skillCats.map(cat=>`<option value="${cat.id}">${esc(T(cat.label,l))}</option>`).join('')}</select><input id="newSk" placeholder="e.g. Redis"><button id="newSkAdd">Add</button></div>`);
+
+ // experience
+ h+=grp('exp',L[l].exp,sel('exp')+'/'+S.exp.length,
+  S.exp.map(e=>chk(`data-list="exp" data-id="${e.id}"`,c.exp.includes(e.id),`<b>${esc(T(e.title,l))}</b><small>${esc(e.company)} · ${esc(T(e.date,l))}</small>`)).join('')+
+  `<label class="row" style="margin-top:6px;cursor:pointer"><input type="checkbox" data-cvb="expTech" ${c.expTech?'checked':''}> Show the “Technologies” line</label>`);
+
+ // projects
+ const projList=type=>{const a=S.proj.filter(x=>(x.type==='ai')===(type==='ai'));return a.map((x,i)=>chk(`data-list="proj" data-id="${x.id}"`,c.proj.includes(x.id),
+   `<b>${esc(T(x.name,l))}</b> <span class="muted">${esc(T(x.date,l))}</span><small>${esc(T(x.desc,l))}</small>`,
+   `<span class="mv"><button class="xs" data-pmove="-1" data-id="${x.id}" title="Move up" ${i?'':'disabled'}>↑</button><button class="xs" data-pmove="1" data-id="${x.id}" title="Move down" ${i<a.length-1?'':'disabled'}>↓</button></span>`)).join('')||'<p class="muted">No projects yet.</p>'};
+ const nP=t=>S.proj.filter(x=>(x.type==='ai')===(t==='ai')&&c.proj.includes(x.id)).length;
+ h+=grp('projfs',l==='fr'?'Projets Full-Stack':'Full-Stack projects',nP('fs')+'/'+S.proj.filter(x=>x.type!=='ai').length,projList('fs'));
+ h+=grp('projai',l==='fr'?'Projets IA & Data':'AI & Data projects',nP('ai')+'/'+S.proj.filter(x=>x.type==='ai').length,projList('ai'));
+ h+=`<div class="box"><label class="row" style="cursor:pointer"><input type="checkbox" data-cvb="projGroups" ${c.projGroups?'checked':''}> Split projects into “Full-Stack” and “AI & Data” on the CV (when both are selected)</label>
+  <div class="row" style="margin-top:6px;flex-wrap:nowrap"><span class="muted" style="white-space:nowrap">Number shown in the title “${esc(L[l].proj)} (…)”</span><input data-pf="projectCount" value="${esc(p.projectCount)}" style="width:70px"></div></div>`;
+
+ // soft skills
+ h+=grp('soft',L[l].soft,sel('soft')+' selected',
+  `<div class="chips">${S.soft.map(s=>`<label class="chip"><input type="checkbox" data-list="soft" data-id="${s.id}" ${c.soft.includes(s.id)?'checked':''}>${esc(T(s,l))}</label>`).join('')}</div>
+  <div class="subh">Add a soft skill</div><div class="row" style="flex-wrap:nowrap"><input id="newSoftEn" placeholder="English"><input id="newSoftFr" placeholder="Français"><button id="newSoftAdd">Add</button></div>
+  <p class="muted" style="margin:6px 0 0">Tip: 4 or 6 items fill the two columns evenly.</p>`);
+
+ // languages
+ h+=grp('langs',L[l].langs,sel('langs')+' selected',
+  S.langs.map(x=>chk(`data-list="langs" data-id="${x.id}"`,c.langs.includes(x.id),`<b>${esc(T(x.name,l))}</b><small>${esc(T(x.level,l))||'no level set'}</small>`)).join('')+
+  `<label class="row" style="margin-top:6px;cursor:pointer"><input type="checkbox" data-cvb="langLevels" ${c.langLevels?'checked':''}> Show levels, e.g. “Arabic (Native)”</label>`);
+
+ // layout
+ const auto=c.fit==='auto';
+ h+=grp('layout','Text size',auto?'auto':'manual',
+  `<label class="opt"><input type="radio" name="fitm" value="auto" ${auto?'checked':''}><span class="ot"><b>Automatic (recommended)</b><small>Picks the largest size that keeps everything on one page</small></span></label>
+   <label class="opt"><input type="radio" name="fitm" value="manual" ${auto?'':'checked'}><span class="ot"><b>Manual</b></span></label>
+   <div class="row" style="flex-wrap:nowrap;margin-top:4px"><span class="muted" style="white-space:nowrap">${auto?'Max size':'Size'}</span>
+   <input type="range" id="fsRange" min="7" max="14" step="0.1" value="${auto?(c.maxFs||12.5):c.fit}" style="flex:1"><span id="fsVal" class="muted" style="width:90px;text-align:right">${auto?'':(+c.fit).toFixed(1)+' px'}</span></div>`);
+
+ left.innerHTML=h;
+ left.scrollTop=scroll;
+}
+
+function bindLeft(){
+ const left=$('#left');
+ left.addEventListener('change',e=>{
+  const el=e.target, c=cv();
+  if(el.id==='cvSel'){S.cur=el.value;save();viewCV();return}
+  if(el.dataset.list){const a=c[el.dataset.list],id=el.dataset.id;c[el.dataset.list]=el.checked?[...a.filter(x=>x!==id),id]:a.filter(x=>x!==id);save();renderPage();refreshCounts();return}
+  if(el.dataset.skill){const k=el.dataset.skill;c.skills=el.checked?[...c.skills.filter(x=>x!==k),k]:c.skills.filter(x=>x!==k);save();renderPage();refreshCounts();return}
+  if(el.dataset.ct){c.contact[el.dataset.ct]=el.checked;save();renderPage();return}
+  if(el.dataset.cvb){c[el.dataset.cvb]=el.checked;save();renderPage();return}
+  if(el.name==='ls'){c.linkStyle=el.value;save();renderPage();return}
+  if(el.name==='fitm'){if(el.value==='auto')c.fit='auto';else{const cur=parseFloat(getComputedStyle($('#page')).fontSize);c.fit=Math.round(cur*10)/10}save();leftPanel();renderPage();return}
+ });
+ left.addEventListener('input',e=>{
+  const el=e.target, c=cv();
+  if(el.dataset.cvf){const [a,b]=el.dataset.cvf.split('.');if(b)c[a][b]=el.value;else c[a]=el.value;save();renderPage();return}
+  if(el.dataset.pf){S.profile[el.dataset.pf]=el.value;save();renderPage();return}
+  if(el.dataset.cvn){c[el.dataset.cvn]=+el.value;if(el.dataset.cvn==='photoRadius')$('#radVal').textContent=el.value+'%';save();renderPage();return}
+  if(el.id==='fsRange'){const v=+el.value;if(c.fit==='auto')c.maxFs=v;else{c.fit=v;$('#fsVal').textContent=v.toFixed(1)+' px'}save();renderPage();return}
+ });
+ left.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const c=cv();
+  if(b.dataset.catAll||b.dataset.catNone){
+   const cat=S.skillCats.find(x=>x.id===(b.dataset.catAll||b.dataset.catNone));const keys=cat.items.map(it=>skKey(cat,it));
+   c.skills=c.skills.filter(k=>!keys.includes(k));if(b.dataset.catAll)c.skills.push(...keys);save();leftPanel();renderPage();return}
+  if(b.dataset.rad!=null){c.photoRadius=+b.dataset.rad;if(!c.photo)c.photo=true;save();leftPanel();renderPage();return}
+  if(b.dataset.pmove){e.preventDefault();moveProj(b.dataset.id,+b.dataset.pmove);save();leftPanel();renderPage();return}
+  switch(b.id){
+   case 'cvNew':{const n=prompt('Name of the new CV (e.g. "Laravel Developer")');if(!n)return;const d=Object.assign(clone(c),{id:uid('cv'),name:n,edu:[],skills:[],exp:[],proj:[],soft:[],langs:[]});S.cvs.push(d);S.cur=d.id;save();viewCV();break}
+   case 'cvDup':{const d=Object.assign(clone(c),{id:uid('cv'),name:c.name+' (copy)'});S.cvs.push(d);S.cur=d.id;save();viewCV();break}
+   case 'cvRen':{const n=prompt('New name',c.name);if(n){c.name=n;save();leftPanel()}break}
+   case 'cvDel':{if(S.cvs.length<2){alert('You need at least one CV.');return}if(confirm(`Delete the CV "${c.name}"? Your content (projects, skills…) is kept.`)){S.cvs=S.cvs.filter(x=>x!==c);S.cur=S.cvs[0].id;save();viewCV()}break}
+   case 'photoBtn':$('#filePhoto').click();break;
+   case 'newSkAdd':{const v=$('#newSk').value.trim();if(!v)return;const cat=S.skillCats.find(x=>x.id===$('#newSkCat').value);
+    if(!cat.items.some(it=>it.en.toLowerCase()===v.toLowerCase()))cat.items.push({en:v});const k=skKey(cat,cat.items.find(it=>it.en.toLowerCase()===v.toLowerCase()));if(!c.skills.includes(k))c.skills.push(k);save();leftPanel();renderPage();break}
+   case 'newSoftAdd':{const en=$('#newSoftEn').value.trim(),fr=$('#newSoftFr').value.trim();if(!en&&!fr)return;const s={id:uid('soft'),en:en||fr,fr:fr||en};S.soft.push(s);c.soft.push(s.id);save();leftPanel();renderPage();break}
+  }
+ });
+}
+function refreshCounts(){
+ // cheap: re-render only the summary counters by rebuilding the panel while preserving scroll/open state
+ leftPanel();
+}
+function moveProj(id,dir){
+ const it=S.proj.find(x=>x.id===id);const same=S.proj.filter(x=>(x.type==='ai')===(it.type==='ai'));
+ const j=same.indexOf(it)+dir;if(j<0||j>=same.length)return;
+ const a=S.proj.indexOf(it),b=S.proj.indexOf(same[j]);[S.proj[a],S.proj[b]]=[S.proj[b],S.proj[a]];
+}
+
+function downloadPdf(){
+ const c=cv(),old=document.title;
+ document.title=`${S.profile.name.replace(/\s+/g,'_')}_CV_${c.name.replace(/[^\w]+/g,'_')}_${c.lang.toUpperCase()}`.replace(/_+/g,'_');
+ const restore=()=>{document.title=old;removeEventListener('afterprint',restore)};
+ addEventListener('afterprint',restore);
+ renderPage();
+ setTimeout(()=>window.print(),50);
+}
+
+/* ---------------- Edit content view ---------------- */
+const SCHEMA={
+ edu:{title:'Education',add:()=>({id:uid('edu'),title:{en:'',fr:''},school:{en:'',fr:''},date:{en:'',fr:''}}),
+  name:x=>T(x.title,'en'),fields:[['title','bi','Degree / programme'],['school','bi','School, city'],['date','bi','Dates']]},
+ exp:{title:'Professional experience',add:()=>({id:uid('exp'),title:{en:'',fr:''},company:'',place:'',date:{en:'',fr:''},bullets:{en:'',fr:''},tech:''}),
+  name:x=>T(x.title,'en')+' – '+x.company,fields:[['title','bi','Job title'],['company','txt','Company'],['place','txt','Location'],['date','bi','Dates'],['bullets','biarea','Tasks (one per line = one bullet)'],['tech','txt','Technologies (comma separated)']]},
+ proj:{title:'Projects',add:()=>({id:uid('p'),type:'fs',name:{en:'',fr:''},date:{en:'',fr:''},link:'',desc:{en:'',fr:''},tech:''}),
+  name:x=>T(x.name,'en')+(x.type==='ai'?'  · AI & Data':'  · Full-Stack'),fields:[['name','bi','Project name'],['type','type','Category'],['date','bi','Date'],['link','txt','Link (GitHub…)'],['desc','biarea','Short description (1–2 lines)'],['tech','txt','Technologies (comma separated)']]},
+ skillCats:{title:'Technical skill categories',add:()=>({id:uid('cat'),label:{en:'',fr:''},items:[]}),
+  name:x=>T(x.label,'en'),fields:[['label','bi','Category name'],['items','skills','Skills – one per line. Add a French version after “|” if it differs, e.g. REST API | API REST'],['bullet','bool','Show as a bullet line (like “Currently Learning”)']]},
+ soft:{title:'Soft skills',add:()=>({id:uid('soft'),en:'',fr:''}),name:x=>x.en,fields:[['','biroot','Soft skill']]},
+ langs:{title:'Languages',add:()=>({id:uid('lang'),name:{en:'',fr:''},level:{en:'',fr:''}}),name:x=>T(x.name,'en'),fields:[['name','bi','Language'],['level','bi','Level (optional)']]}
+};
+
+function viewEdit(){
+ const p=S.profile;
+ const pf=(k,lab,ph='')=>`<div><label class="f">${lab}</label><input data-prof="${k}" value="${esc(p[k])}" placeholder="${ph}"></div>`;
+ let h=`<div class="wrap" id="edit">
+ <div class="card"><h2>Personal information</h2><p class="muted">Used by every CV. Changes save automatically in this browser.</p>
+  <div class="row"><img class="ph" id="ph" alt="" src="${esc(p.photo||'')}" style="border-radius:${cv().photoRadius??50}%"><button id="photoBtn2">Upload photo…</button><button id="photoDel" class="danger">Remove photo</button></div>
+  <div class="g3">${pf('name','Full name')}${pf('phone','Phone')}${pf('email','Email')}</div>
+  <div class="g3">${pf('linkedin','LinkedIn URL','https://www.linkedin.com/in/…')}${pf('github','GitHub URL','https://github.com/…')}${pf('portfolio','Portfolio URL (optional)','https://…')}</div>
+  <div class="g3"><div><label class="f">City (English)</label><input data-prof="city.en" value="${esc(p.city.en)}"></div><div><label class="f">Ville (Français)</label><input data-prof="city.fr" value="${esc(p.city.fr)}"></div>${pf('projectCount','Projects count shown in title','20')}</div>
+ </div>`;
+ for(const [list,sc] of Object.entries(SCHEMA)){
+  h+=`<div class="card" data-elist="${list}"><h2>${sc.title}<span class="sp"></span><button class="pri" data-add="${list}">+ Add</button></h2>`;
+  S[list].forEach((x,i)=>{
+   h+=`<div class="ed-item"><div class="ed-top"><b>${esc(sc.name(x))||'<i class="muted">(new)</i>'}</b>
+    <button class="xs" data-emove="-1" data-l="${list}" data-i="${i}" ${i?'':'disabled'}>↑</button><button class="xs" data-emove="1" data-l="${list}" data-i="${i}" ${i<S[list].length-1?'':'disabled'}>↓</button><button class="xs danger" data-edel="${list}" data-i="${i}">Delete</button></div>`;
+   for(const [f,kind,lab] of sc.fields){
+    const at=`data-l="${list}" data-i="${i}" data-f="${f}"`;
+    if(kind==='bi')h+=`<div class="g2"><div><label class="f">${lab} (EN)</label><input ${at} data-lg="en" value="${esc(x[f].en)}"></div><div><label class="f">${lab} (FR)</label><input ${at} data-lg="fr" value="${esc(x[f].fr)}"></div></div>`;
+    else if(kind==='biroot')h+=`<div class="g2"><div><label class="f">${lab} (EN)</label><input ${at} data-lg="en" data-root="1" value="${esc(x.en)}"></div><div><label class="f">${lab} (FR)</label><input ${at} data-lg="fr" data-root="1" value="${esc(x.fr)}"></div></div>`;
+    else if(kind==='biarea')h+=`<div class="g2"><div><label class="f">${lab} (EN)</label><textarea ${at} data-lg="en">${esc(x[f].en)}</textarea></div><div><label class="f">${lab} (FR)</label><textarea ${at} data-lg="fr">${esc(x[f].fr)}</textarea></div></div>`;
+    else if(kind==='txt')h+=`<label class="f">${lab}</label><input ${at} value="${esc(x[f])}">`;
+    else if(kind==='type')h+=`<label class="f">${lab}</label><select ${at}><option value="fs" ${x.type!=='ai'?'selected':''}>Full-Stack</option><option value="ai" ${x.type==='ai'?'selected':''}>AI & Data</option></select>`;
+    else if(kind==='skills')h+=`<label class="f">${lab}</label><textarea ${at} style="min-height:80px">${esc(x.items.map(it=>it.fr&&it.fr!==it.en?it.en+' | '+it.fr:it.en).join('\n'))}</textarea>`;
+    else if(kind==='bool')h+=`<label class="row" style="margin-top:6px;cursor:pointer"><input type="checkbox" ${at} ${x[f]?'checked':''}> ${lab}</label>`;
    }
    h+=`</div>`;
-  }
+  });
   h+=`</div>`;
- });
-
- $('#left').innerHTML=h;
-}
-
-function fmt(t){if(!t)return'';const L=t.split('\n').filter(x=>x.trim());let h='',ul=false;L.forEach(l=>{if(/^\s*[-•]\s+/.test(l)){if(!ul){h+='<ul>';ul=true}h+='<li>'+esc(l.replace(/^\s*[-•]\s+/,''))+'</li>'}else{if(ul){h+='</ul>';ul=false}h+='<p>'+esc(l)+'</p>'}});return h+(ul?'</ul>':'')}
-
-function page(){
- const c=cv(), p=S.profile, pg=$('#page');
- const l=c.lang||'en';
- pg.style.setProperty('--cvac',c.accent);
-
- const ct=[];
- if(p.phone) ct.push(`<span class="ct-item">${ICONS.phone}<span>${esc(p.phone)}</span></span>`);
- if(p.email) ct.push(`<a class="ct-item" href="mailto:${esc(p.email)}">${ICONS.email}<span>${esc(p.email)}</span></a>`);
- if(p.city) ct.push(`<span class="ct-item">${ICONS.pin}<span>${esc(p.city)}</span></span>`);
- if(p.github) ct.push(`<a class="ct-item" href="${esc(url(p.github))}" target="_blank" rel="noopener">${ICONS.github}<span>${esc(extractUser(p.github))}</span></a>`);
- if(p.linkedin) ct.push(`<a class="ct-item" href="${esc(url(p.linkedin))}" target="_blank" rel="noopener">${ICONS.linkedin}<span>${esc(extractUser(p.linkedin))}</span></a>`);
-
- const headline=tVal(c.headline,l)||tVal(p.headline,l);
- let h=`<div class="top"><div><h1>${esc(p.name)}</h1><div class="hl">${esc(headline)}</div><div class="ct">${ct.join('<span class="ct-sep">|</span>')}</div></div>${c.photo&&p.photo?`<img src="${p.photo}" alt="">`:''}</div>`;
-
- let any=false;
- TYPES.forEach(([t,typeLabel])=>{
-  const a=c.ids.map(id=>S.items.find(i=>i.id===id)).filter(i=>i&&i.type===t);
-  if(!a.length)return;
-  any=true;
-     let secTitle=typeLabel;
-   if(t==='education')secTitle=l==='fr'?'Formation':'Education';
-   else if(t==='technologies')secTitle=l==='fr'?'Compétences Techniques':'Technical Skills';
-   else if(t==='experience')secTitle=l==='fr'?'Expériences Professionnelles':'Professional Experience';
-   else if(t==='project_fs')secTitle=l==='fr'?'Projets Professionnels (Full-Stack)':'Professional Projects (Full-Stack)';
-   else if(t==='project_ai')secTitle=l==='fr'?'Projets Intelligence Artificielle & Data':'AI & Data Science Projects';
-   else if(t==='project')secTitle=l==='fr'?'Projets Professionnels':'Professional Projects';
-   else if(t==='other')secTitle=l==='fr'?'Autres':'Other';
-
-   h+=(t==='project'||t==='project_fs'||t==='project_ai')
-    ?`<h3><a class="project-count-link" href="${p.github ? esc(url(p.github)) : 'https://github.com/sabri-rihab'}" target="_blank" rel="noopener noreferrer" title="Explore my GitHub repositories">${esc(secTitle)} <span class="project-count">20+</span></a></h3>`
-    :`<h3>${esc(secTitle)}</h3>`;
-  if(t==='technologies'){
-   h+=`<div class="tech-cols">`+a.map(i=>`<div class="tech-item it"><div class="ctl"><button data-a="up" data-id="${i.id}">↑</button><button data-a="down" data-id="${i.id}">↓</button><button data-a="rm" data-id="${i.id}">✕</button></div><b>${esc(tVal(i.title,l).replace(/\s*:?\s*$/,''))} :</b> ${esc(tVal(i.text,l))}</div>`).join('')+`</div>`;
-  }else{
-   h+=a.map(i=>{
-    const itemTitle=tVal(i.title,l);
-    const itemSub=tVal(i.sub,l);
-    const itemText=tVal(i.text,l);
-    return `<div class="it"><div class="ctl"><button data-a="up" data-id="${i.id}">↑</button><button data-a="down" data-id="${i.id}">↓</button><button data-a="rm" data-id="${i.id}">✕</button></div><div class="it-head"><span class="t">${i.link?`<a href="${esc(url(i.link))}" target="_blank">${esc(itemTitle)}</a>`:esc(itemTitle)}</span>${i.date?`<span class="d">${esc(i.date)}</span>`:''}</div>${itemSub?`<div class="s">${esc(itemSub)}</div>`:''}${fmt(itemText)}</div>`;
-   }).join('');
+ }
+ h+=`</div>`;
+ $('#view').innerHTML=h;
+ const v=$('#edit');
+ v.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.dataset.prof){const [a,b]=el.dataset.prof.split('.');if(b)S.profile[a][b]=el.value;else S.profile[a]=el.value;save();return}
+  if(el.dataset.l==null)return;
+  const x=S[el.dataset.l][+el.dataset.i],f=el.dataset.f;
+  if(el.type==='checkbox')x[f]=el.checked;
+  else if(el.dataset.root)x[el.dataset.lg]=el.value;
+  else if(el.dataset.lg)x[f][el.dataset.lg]=el.value;
+  else if(f==='items'){
+   // keep CV selections when a skill is renamed in place (same line position)
+   const oldKeys=x.items.map(it=>skKey(x,it));
+   x.items=el.value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const [en,fr]=s.split('|').map(z=>z.trim());return fr?{en,fr}:{en}});
+   const newKeys=x.items.map(it=>skKey(x,it));
+   S.cvs.forEach(c=>{c.skills=c.skills.map(k=>{const j=oldKeys.indexOf(k);return j>=0&&newKeys[j]?newKeys[j]:k})});
   }
+  else x[f]=el.value;
+  save();
  });
-
- const langsStr=tVal(p.langs,l);
- if(langsStr&&langsStr.trim()){
-  const langSecTitle=l==='fr'?'Langues':'Languages';
-  h+=`<h3>${langSecTitle}</h3><p>${langsStr.split('\n').filter(x=>x.trim()).map(esc).join(' &nbsp;•&nbsp; ')}</p>`;
- }
- if(!any) h+='<div class="empty">Click “+ Add” on the left to put items on this page</div>';
- pg.innerHTML=h;
- fit();
+ v.addEventListener('change',e=>{if(e.target.dataset.f==='type'||e.target.type==='checkbox')viewEdit()});
+ v.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='photoBtn2'){$('#filePhoto').click();return}
+  if(b.id==='photoDel'){S.profile.photo='';save();viewEdit();return}
+  if(b.dataset.add){S[b.dataset.add].push(SCHEMA[b.dataset.add].add());save();viewEdit();
+   const cards=$$(`[data-elist="${b.dataset.add}"] .ed-item`);cards[cards.length-1]?.scrollIntoView({block:'center'});return}
+  if(b.dataset.edel){const list=b.dataset.edel,i=+b.dataset.i,x=S[list][i];
+   if(!confirm(`Delete "${SCHEMA[list].name(x)||'this item'}"? It is also removed from every CV.`))return;
+   S[list].splice(i,1);
+   if(list==='skillCats')S.cvs.forEach(c=>c.skills=c.skills.filter(k=>!k.startsWith(x.id+'::')));
+   else S.cvs.forEach(c=>{if(Array.isArray(c[list]))c[list]=c[list].filter(id=>id!==x.id)});
+   save();viewEdit();return}
+  if(b.dataset.emove){const a=S[b.dataset.l],i=+b.dataset.i,j=i+ +b.dataset.emove;[a[i],a[j]]=[a[j],a[i]];save();viewEdit()}
+ });
 }
 
-function fit(){const b=$('#pagebox'),pg=$('#page');if(!b)return;const av=($('#right').clientWidth||800)-24,k=Math.min(1,av/794);b.style.transform=`scale(${k})`;b.style.height=(pg.offsetHeight*k)+'px';b.style.width='794px';b.style.marginBottom='0'}
-
-// A4 is 210 x 297 mm. Keep the original design untouched on screen.
-// An offscreen copy at the *print* width gives the real wrapped content height.
-// CSS zoom (unlike transform) shrinks printed pagination as well as the visuals.
-function fitPrintToA4(){
- const page=document.querySelector('#page');
- if(!page)return;
- const sample=page.cloneNode(true);
- sample.removeAttribute('id');
- sample.style.cssText='position:absolute!important;left:-20000px!important;top:0!important;transform:none!important;zoom:1!important;box-shadow:none!important;width:210mm!important;min-height:0!important;height:auto!important;padding:12mm 14mm!important;overflow:visible!important;visibility:hidden!important;';
- // Since we removed its ID, preserve the page's scoped styling for measurement.
- sample.id='page';
- sample.setAttribute('aria-hidden','true');
- sample.style.setProperty('--cv-print-scale','1');
- document.body.appendChild(sample);
- const height=sample.getBoundingClientRect().height;
- sample.remove();
- const mmInPx=96/25.4;
- const maxHeight=294*mmInPx; // reserve a 3 mm safety margin for PDF printers
- const scale=height>0?Math.min(1,maxHeight/height):1;
- page.style.setProperty('--cv-print-scale',String(Math.max(.1,scale*0.996)));
-}
-addEventListener('beforeprint',fitPrintToA4);
-addEventListener('resize',fit);
-
-/* ---------- shell ---------- */
-function tab(t){S.tab=t;save();$('#tInfo').classList.toggle('on',t==='info');$('#tCV').classList.toggle('on',t==='cv');t==='info'?viewInfo():viewCV()}
-$('#tInfo').onclick=()=>tab('info');$('#tCV').onclick=()=>tab('cv');
-$('#resetBtn').onclick=()=>{if(confirm('Reset all data to default profile and projects?')){S=seed();save();tab(S.tab||'info');}};
-$('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='cv-backup.json';a.click()};
-// Built-in translations for the 12 original portfolio projects.
-// When importing a legacy English-only file, translations are filled without
-// overwriting any existing manually written French values.
-const PROJECT_TRANSLATIONS={"proj-allomaalem":{"title":"Allo Maalem","sub":"Laravel 12, PHP 8.2, MySQL 8.0, Tailwind CSS, API Stripe, Docker","text":"- Développement de portails par rôle pour les clients et les artisans avec middleware personnalisé et gestion des quotas mensuels.\n- Mise en place d'un processus d'attribution des propositions sécurisé contre les accès concurrents grâce aux transactions en base de données.\n- Intégration de l'API Stripe pour les abonnements à plusieurs niveaux et la facturation automatique des artisans."},"proj-brainscan":{"title":"BrainScan AI","sub":"Python 3.11, TensorFlow 2.17, Streamlit, Docker, OpenCV, Scikit-learn","text":"- Développement d'un CNN personnalisé à trois blocs pour classer quatre catégories d'IRM cérébrales, avec une précision de 96,51 % sur un jeu de test de 7 023 images.\n- Mise en place d'un mécanisme de triage utilisant un seuil de confiance de 70 % pour signaler les cas ambigus nécessitant une vérification.\n- Conteneurisation de l'interface Streamlit et du laboratoire Jupyter avec une architecture Docker Compose multi-services."},"proj-deliveryeta":{"title":"DeliveryETA","sub":"Python 3.12, Scikit-learn, Streamlit, Pandas, NumPy, Docker","text":"- Création de variables géospatiales à partir de la formule de Haversine et calcul du temps de préparation avec gestion du passage à minuit.\n- Entraînement et optimisation d'un modèle Random Forest atteignant un R² de 0,764 et une erreur absolue moyenne de 3,53 minutes, avec validation croisée à cinq plis.\n- Déploiement d'une application Streamlit utilisant un ColumnTransformer commun pour éviter les fuites de données."},"proj-diabetes-mlops":{"title":"Diabetes Risk MLOps","sub":"Python, Scikit-learn, FastAPI, Streamlit, MLflow, Apache Airflow, Docker","text":"- Construction d'un pipeline de machine learning combinant imputation KNN, clustering K-Means et régression logistique.\n- Orchestration du réentraînement automatique avec Apache Airflow et suivi des expériences via le registre de modèles MLflow.\n- Conteneurisation d'un microservice d'inférence FastAPI avec validation Pydantic et interface interactive Streamlit."},"proj-easycoloc":{"title":"EasyColoc","sub":"Laravel 12, PHP 8.2, Blade, Tailwind CSS, MariaDB, Docker","text":"- Automatisation du partage équitable des dépenses et du suivi des dettes bilatérales en temps réel, avec règlement en un clic.\n- Création d'un score de réputation entre colocataires et réattribution transactionnelle des dettes lors du départ d'un membre.\n- Mise en place d'un contrôle d'accès par rôles (administrateur, propriétaire, membre) et d'invitations par e-mail sécurisées par jeton."},"proj-neuroscan":{"title":"NeuroScan-AI","sub":"Python, TensorFlow, InceptionV3, YOLOv8s, FastAPI, Streamlit, MLflow, Airflow, Docker","text":"- Ajustement d'InceptionV3 pour la classification d'IRM cérébrales avec 96,3 % de précision sur le jeu de test et entraînement de YOLOv8s pour la localisation des tumeurs.\n- Automatisation de la préparation des données, de l'entraînement et de l'évaluation avec un DAG Apache Airflow de huit tâches.\n- Exposition de deux API REST via FastAPI, suivi des modèles dans MLflow et déploiement d'une interface Streamlit."},"proj-meteorisk":{"title":"s-MeteoRisk","sub":"Python 3.11, Apache Airflow, PostgreSQL 16, SQLAlchemy, Streamlit, Docker","text":"- Extraction de prévisions via l'API REST Open-Meteo et structuration des données PostgreSQL en couches Bronze, Silver et Gold.\n- Conception d'un indice de risque combinant les seuils de rafales de vent, les probabilités de pluie et les températures extrêmes.\n- Orchestration de pipelines ETL quotidiens avec Apache Airflow et visualisation des risques pour 120 villes marocaines dans Streamlit."},"proj-satas-bus":{"title":"SATAS Bus","sub":"Laravel 12, PHP 8.2, MariaDB, Tailwind CSS, Alpine.js, Dompdf, Docker","text":"- Développement d'une recherche de trajets avec correspondances entre 20 villes marocaines et calcul dynamique des tarifs par segment.\n- Application d'une limite de 50 passagers et sécurisation de l'attribution des sièges contre les réservations concurrentes.\n- Génération automatisée de billets électroniques PDF côté serveur et gestion des annulations en libre-service."},"proj-virtualworkspace":{"title":"Workspace Manager","sub":"JavaScript natif, HTML5, CSS3, LocalStorage","text":"- Développement côté client de la gestion CRUD des employés, avec validation des saisies en temps réel et persistance LocalStorage.\n- Mise en place de contraintes de capacité des salles et de filtres d'accès par rôle pour optimiser l'affectation des employés.\n- Conception d'un plan interactif affichant l'occupation et les places disponibles en temps réel."},"proj-wavepms":{"title":"WavePMS","sub":"Laravel 12, PostgreSQL, stancl/tenancy, Filament 5, Livewire 3, Tailwind CSS, Docker","text":"- Conception d'une architecture SaaS multi-tenant avec isolation des schémas PostgreSQL via stancl/tenancy.\n- Développement de huit tableaux de bord par rôle avec Filament et Livewire pour l'accueil, les moniteurs et la cuisine.\n- Intégration d'un portail client par lien magique, de la signature de décharges numériques et du suivi des retards de vol via API externes."},"proj-quranplatform":{"title":"QuranPlatform","sub":"Laravel 12, React 19, Vite 8, Tailwind CSS v4, SQLite/MySQL, Sanctum, Docker","text":"- Développement d'une API REST Laravel 12 découplée avec authentification Sanctum et d'une SPA React 19 stylisée avec Tailwind CSS v4.\n- Création d'un suivi interactif de mémorisation du Coran avec mandala de progression sur 240 Thumon et calendriers de régularité.\n- Intégration d'une bibliothèque vidéo de tafsir via YouTube oEmbed et d'une interface d'administration pour la modération."},"proj-youcode":{"title":"YouCode","sub":"Laravel 12, React 19, Vite 8, Tailwind CSS v4, Dompdf, Docker","text":"- Développement d'un pipeline de recrutement ATS de type Kanban par glisser-déposer, avec étapes personnalisables et suivi des échéances.\n- Création d'un fil interactif de quiz et de sondages avec animations de vote en temps réel et explications immédiates.\n- Mise en place d'un espace de ressources professionnelles et d'un portfolio public pour les recruteurs, avec génération de CV PDF côté serveur via Dompdf."}};
-function isFullBackup(data){
- return !!data && !Array.isArray(data) && typeof data.profile==='object' &&
-  Array.isArray(data.items) && Array.isArray(data.cvs);
-}
-function projectRows(data){
- if(Array.isArray(data))return data;
- if(data && Array.isArray(data.items))return data.items;
- throw Error('Expected a JSON array of projects or an object containing "items".');
-}
-function mergeItems(payload){
- const incoming=projectRows(payload);
- const valid=incoming.filter(i=>i && ['project','technologies'].includes(i.type) && typeof i.id==='string' && i.id.trim());
- if(!valid.length)throw Error('No project or technology entries in this file.');
- const unique=new Map(valid.map(i=>[i.id,i]));
- let added=0,updated=0,projects=0,technologies=0;
- for(const [id,item] of unique){
-  const previous=S.items.find(i=>i.id===id);
-  const known=item.type==='project'?(PROJECT_TRANSLATIONS[id]||{}):{};
-  const field=(key)=>{
-   const incoming=normBi(item[key]), old=normBi(previous&&previous[key]);
-   const explicitFrench=item[key] && typeof item[key]==='object' && typeof item[key].fr==='string' && item[key].fr.trim();
-   return {en:incoming.en||old.en,fr:explicitFrench?incoming.fr:(old.fr||known[key]||incoming.fr||'')};
-  };
-  const entry={id,type:item.type,date:String(item.date||previous?.date||''),
-   link:String(item.link||previous?.link||''),title:field('title'),sub:field('sub'),text:field('text')};
-  if(previous){Object.assign(previous,entry);updated++}else{S.items.push(entry);added++}
-  if(item.type==='project')projects++;else technologies++;
- }
- // Map five original starter skills and the starter project to canonical IDs.
- const legacyIds={a1:'proj-allomaalem',t1:'tech-front-end',t2:'tech-back-end',t3:'tech-databases',t4:'tech-machine-learning',t5:'tech-mlops-deployment'};
- const legacyTitles={a1:/Allo Maalem/i,t1:/Front.End/i,t2:/Back.End/i,t3:/Databases|Bases de donn/i,t4:/Machine Learning/i,t5:/MLOps/i};
- for(const [oldId,newId] of Object.entries(legacyIds)){
-  if(!unique.has(newId))continue;
-  const old=S.items.find(i=>i.id===oldId);
-  if(!old || !legacyTitles[oldId].test(tVal(old.title,'en')))continue;
-  S.items=S.items.filter(i=>i!==old);
-  S.cvs.forEach(c=>{c.ids=c.ids.map(id=>id===oldId?newId:id).filter((id,pos,a)=>a.indexOf(id)===pos)});
- }
- save();
- if(S.tab==='info')list();else viewCV();
- return {added,updated,projects,technologies};
-}
-function importJSON(data,onlyProjects){
- if(!onlyProjects && isFullBackup(data)){
-  if(!confirm('Restore this full backup? This replaces your currently saved CVs and profile. Export a backup first if you want to keep them.'))return 'Import cancelled.';
-  S=data;normalizeState();save();tab(S.tab||'info');
-  return 'Full CV backup restored successfully.';
- }
- const {added,updated,projects,technologies}=mergeItems(data);
- return added+' items added and '+updated+' updated ('+projects+' projects, '+technologies+' technology categories). Existing CVs and profile preserved.';
-}
-function attachImport(buttonId,fileId,onlyProjects){
- $(buttonId).onclick=()=>$(fileId).click();
- $(fileId).onchange=e=>{
-  const file=e.target.files?.[0];if(!file)return;
-  const reader=new FileReader();
-  reader.onload=()=>{
-   try{alert(importJSON(JSON.parse(reader.result),onlyProjects))}
-   catch(err){alert('Import failed: '+(err?.message||'Invalid JSON file'))}
-   e.target.value='';
-  };
-  reader.onerror=()=>{alert('Could not read selected file.');e.target.value=''};
-  reader.readAsText(file);
- };
-}
-attachImport('#impProjects','#projectFile',true);
-attachImport('#imp','#impf',false);
-load();tab(S.tab||'info');
+/* ---------------- shell ---------------- */
+function tab(t){S.tab=t;save();$('#tabCv').classList.toggle('on',t==='cv');$('#tabEdit').classList.toggle('on',t==='edit');
+ if(t==='cv')viewCV();else viewEdit();window.scrollTo(0,0)}
+$('#tabCv').onclick=()=>tab('cv');
+$('#tabEdit').onclick=()=>tab('edit');
+$('#btnExport').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='cv-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('#btnImport').onclick=()=>$('#fileImport').click();
+$('#fileImport').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const d=JSON.parse(r.result);if(d.version!==2||!Array.isArray(d.cvs))throw Error('This file was not exported from this version of the CV builder.');
+  if(!confirm('Replace all current content and CVs with this backup?'))return;S=d;save();tab(S.tab||'cv')}catch(err){alert('Import failed: '+err.message)}e.target.value=''};
+ r.readAsText(f)};
+$('#btnReset').onclick=()=>{if(confirm('Restore the default content? Your edits and custom CVs will be lost (export a backup first if needed).')){S=seed();save();tab('cv')}};
+$('#filePhoto').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{const im=new Image();im.onload=()=>{const m=Math.min(im.width,im.height),cv2=document.createElement('canvas');cv2.width=cv2.height=420;
+  // square crop, biased toward the top (faces sit in the upper part of portraits)
+  cv2.getContext('2d').drawImage(im,(im.width-m)/2,Math.max(0,(im.height-m)*0.2),m,m,0,0,420,420);
+  S.profile.photo=cv2.toDataURL('image/jpeg',.9);save();S.tab==='cv'?renderPage():viewEdit()};im.src=r.result};
+ r.readAsDataURL(f);e.target.value=''};
+addEventListener('resize',scalePreview);
+load();
+tab(S.tab||'cv');
+// re-fit once web fonts have loaded (font metrics change the height)
+if(document.fonts){document.fonts.ready.then(()=>{if(S.tab==='cv')renderPage()});document.fonts.addEventListener?.('loadingdone',()=>{if(S.tab==='cv')renderPage()})}
 </script>
 </body>
 </html>
