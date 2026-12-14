@@ -52,6 +52,9 @@ details.grp>summary .cnt{margin-left:auto;font-weight:400;color:var(--mut);font-
 .opt .ot b{font-weight:600}
 .opt .ot small{display:block;color:var(--mut);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .opt .mv{display:flex;gap:2px}
+.pdate{display:flex;gap:4px;margin-top:3px}
+.pdate select,.pdate input{width:auto;padding:1px 4px;font-size:11.5px;border-radius:4px}
+.pdate input{width:56px}
 .cat{margin:8px 0 2px}
 .cat-h{display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:4px}
 .cat-h b{flex:1}
@@ -106,6 +109,7 @@ details.grp>summary .cnt{margin-left:auto;font-weight:400;color:var(--mut);font-
 .cv-ct span,.cv-ct a{display:inline-flex;align-items:center;gap:.45em;white-space:nowrap;text-decoration:none}
 .cv-ct a.u{text-decoration:underline}
 .cv-ct svg{width:1.45em;height:1.45em;flex-shrink:0}
+.cv-ct.wrap{flex-wrap:wrap;justify-content:center;column-gap:1.6em;row-gap:.3em}
 /* sections */
 .cv-sec{border-bottom:1px solid #000;padding:.35em 0 .55em}
 .cv-sec:last-child{border-bottom:0}
@@ -176,6 +180,7 @@ details.grp>summary .cnt{margin-left:auto;font-weight:400;color:var(--mut);font-
 <script>
 /* ---------------- helpers ---------------- */
 const KEY='cvbuilder.v2';
+const PORTFOLIO_URL='https://sabri-rihab.github.io/Portfolio/';
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -186,6 +191,13 @@ const href=u=>!u?'':/^(https?:|mailto:|tel:)/i.test(u)?u:'https://'+u;
 const prettyUrl=u=>String(u||'').replace(/^https?:\/\//i,'').replace(/^www\./i,'').replace(/\/+$/,'');
 const lastSeg=u=>{const p=prettyUrl(u).split(/[?#]/)[0].split('/').filter(Boolean);return p.length>1?p[p.length-1]:p[0]||''};
 const skKey=(cat,it)=>cat.id+'::'+it.en;
+// order of the sections on the CV page
+const SECTION_ORDER=['exp','proj','edu','skills','soft','langs'];
+const MONTHS={en:['January','February','March','April','May','June','July','August','September','October','November','December'],
+ fr:['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre']};
+// "May 2026" / "Mai 2026"; month is optional; old free-text dates still work as a fallback
+const projDate=(x,l)=>(x.month||x.year)?[x.month?MONTHS[l][+x.month-1]:'',x.year||''].filter(Boolean).join(' '):T(x.date,l);
+const monthOpts=m=>`<option value="">No month</option>`+MONTHS.en.map((n,i)=>`<option value="${i+1}" ${+m===i+1?'selected':''}>${n}</option>`).join('');
 
 const L={
  en:{edu:'Education',skills:'Technical Skills',exp:'Professional Experience',proj:'Professional Projects',soft:'Soft Skills',langs:'Languages',fs:'Full-Stack Web Development',ai:'Artificial Intelligence & Data',tech:'Technologies'},
@@ -205,16 +217,16 @@ const ICON={
 function seed(){
  const exampleSkills=['fe::JavaScript','fe::jQuery','fe::HTML5','fe::CSS','fw::React.js','fw::Tailwind CSS','fw::Bootstrap','be::C','be::Python','be::PHP','be::Laravel','be::Node.js','be::Express.js','be::FastAPI','be::REST API','data::Streamlit','data::Docker','data::Apache Airflow','data::Scikit-learn','an::Merise','an::MCD','an::UML','an::ERD','db::MySQL','db::PostgreSQL','tools::Git','tools::GitHub','pm::Jira','pm::Trello','pm::GitHub Projects','meth::Agile (Scrum, Kanban)','design::Figma','learn::Deep Learning','learn::NLP','learn::Machine Learning'];
  const base={lang:'en',photo:true,photoRadius:50,accent:'#123b73',
-  contact:{phone:true,email:true,city:false,linkedin:true,github:true,portfolio:false},
+  contact:{phone:true,email:true,city:false,linkedin:true,github:true,portfolio:true},
   linkStyle:'short',edu:['edu-youcode','edu-ista','edu-bac'],exp:['exp-valableu','exp-antic'],expTech:true,
   soft:['soft-patience','soft-pressure','soft-adapt','soft-curious'],langs:['lang-ar','lang-en','lang-fr'],langLevels:false,
   projGroups:true,fit:'auto',maxFs:12.5};
  return {
-  version:2,
+  version:2,portfolioAdded:true,
   profile:{
    name:'Rihab Sabri',phone:'+212 767 85 03 10',email:'rihabsabri21@gmail.com',
    city:{en:'Agadir, Morocco',fr:'Agadir, Maroc'},
-   linkedin:'https://www.linkedin.com/in/sabri-rihab/',github:'https://github.com/sabri-rihab',portfolio:'',
+   linkedin:'https://www.linkedin.com/in/sabri-rihab/',github:'https://github.com/sabri-rihab',portfolio:PORTFOLIO_URL,
    projectCount:'20',photo:'photo.jpg'
   },
   edu:[
@@ -236,56 +248,56 @@ function seed(){
   ],
   proj:[
    /* ---- Full-Stack ---- */
-   {id:'p-chatla',type:'fs',name:{en:'Chatla',fr:'Chatla'},date:{en:'May 2026',fr:'Mai 2026'},link:'https://github.com/sabri-rihab/Chatla',
+   {id:'p-chatla',type:'fs',name:{en:'Chatla',fr:'Chatla'},month:'5',year:'2026',link:'https://github.com/sabri-rihab/Chatla',
     desc:{en:'Platform connecting plant nurseries with customers, simplifying catalog management and the search for available plants.',
           fr:'Plateforme reliant les pépinières aux clients, simplifiant la gestion du catalogue et la recherche de plantes disponibles.'},
     tech:'Laravel, PHP, JavaScript, CSS, Token Authentication, REST API'},
-   {id:'p-gourmet',type:'fs',name:{en:'GourmetLibrary',fr:'GourmetLibrary'},date:{en:'April 2026',fr:'Avril 2026'},link:'https://github.com/sabri-rihab/GourmetLibrary',
+   {id:'p-gourmet',type:'fs',name:{en:'GourmetLibrary',fr:'GourmetLibrary'},month:'4',year:'2026',link:'https://github.com/sabri-rihab/GourmetLibrary',
     desc:{en:'Platform for managing a collection of books and cooking recipes, featuring search, availability tracking and book condition management.',
           fr:'Plateforme de gestion d\'une collection de livres et de recettes culinaires, avec recherche, suivi de disponibilité et gestion de l\'état des livres.'},
     tech:'Laravel, PHP, Vue.js, WebSocket, Token Authentication, REST API'},
-   {id:'p-easycoloc',type:'fs',name:{en:'EasyColoc',fr:'EasyColoc'},date:{en:'March 2026',fr:'Mars 2026'},link:'https://github.com/sabri-rihab/EasyColoc',
+   {id:'p-easycoloc',type:'fs',name:{en:'EasyColoc',fr:'EasyColoc'},month:'3',year:'2026',link:'https://github.com/sabri-rihab/EasyColoc',
     desc:{en:'Flat-sharing app that tracks shared expenses and settles “who owes whom” automatically with a debt-simplification algorithm.',
           fr:'Application de colocation qui suit les dépenses communes et calcule automatiquement « qui doit quoi à qui » grâce à un algorithme de simplification des dettes.'},
     tech:'Laravel, Blade, Tailwind CSS, MySQL, JavaScript, UML'},
-   {id:'p-ggmanager',type:'fs',name:{en:'GGManager',fr:'GGManager'},date:{en:'March 2026',fr:'Mars 2026'},link:'https://github.com/sabri-rihab/GGManager-',
+   {id:'p-ggmanager',type:'fs',name:{en:'GGManager',fr:'GGManager'},month:'3',year:'2026',link:'https://github.com/sabri-rihab/GGManager-',
     desc:{en:'E-sport tournament platform with role-based access (organizers, players, spectators), bracket generation and live score updates.',
           fr:'Plateforme de tournois e-sport avec accès par rôle (organisateurs, joueurs, spectateurs), génération des arbres de tournoi et scores en direct.'},
     tech:'PHP 8, Laravel, Laravel Sanctum, MySQL, REST API'},
-   {id:'p-worksphere',type:'fs',name:{en:'WorkSphere',fr:'WorkSphere'},date:{en:'February 2026',fr:'Février 2026'},link:'https://github.com/sabri-rihab/Workspher',
+   {id:'p-worksphere',type:'fs',name:{en:'WorkSphere',fr:'WorkSphere'},month:'2',year:'2026',link:'https://github.com/sabri-rihab/Workspher',
     desc:{en:'Interactive office floor plan for assigning employees to rooms by drag-and-drop, enforcing room capacity and role-based access rules.',
           fr:'Plan d\'étage interactif pour affecter les employés aux salles par glisser-déposer, avec contrôle de la capacité et des accès par rôle.'},
     tech:'JavaScript, HTML5, CSS3, DOM, LocalStorage'},
-   {id:'p-bookbus',type:'fs',name:{en:'BookBus',fr:'BookBus'},date:{en:'January 2026',fr:'Janvier 2026'},link:'https://github.com/sabri-rihab/bookbus-laravel',
+   {id:'p-bookbus',type:'fs',name:{en:'BookBus',fr:'BookBus'},month:'1',year:'2026',link:'https://github.com/sabri-rihab/bookbus-laravel',
     desc:{en:'Intercity coach booking platform with trip search, interactive seat selection and protection against double bookings.',
           fr:'Plateforme de réservation de voyages en autocar avec recherche de trajets, choix interactif des sièges et protection contre les doubles réservations.'},
     tech:'PHP, Laravel, Blade, MySQL, Tailwind CSS, MVC'},
-   {id:'p-loyalty',type:'fs',name:{en:'LoyaltyPoints',fr:'LoyaltyPoints'},date:{en:'January 2026',fr:'Janvier 2026'},link:'https://github.com/sabri-rihab/loyaltyPoints',
+   {id:'p-loyalty',type:'fs',name:{en:'LoyaltyPoints',fr:'LoyaltyPoints'},month:'1',year:'2026',link:'https://github.com/sabri-rihab/loyaltyPoints',
     desc:{en:'Customer loyalty system that awards points on every purchase and converts them into rewards and checkout discounts.',
           fr:'Système de fidélité qui attribue des points à chaque achat et les convertit en récompenses et en réductions.'},
     tech:'PHP, OOP, MVC, MySQL, JavaScript'},
    /* ---- AI & Data ---- */
-   {id:'p-multimodal',type:'ai',name:{en:'Multimodal Brain Tumor Diagnosis',fr:'Diagnostic Multimodal des Tumeurs Cérébrales'},date:{en:'2026',fr:'2026'},link:'https://github.com/sabri-rihab/Diagnostic_multimodal',
+   {id:'p-multimodal',type:'ai',name:{en:'Multimodal Brain Tumor Diagnosis',fr:'Diagnostic Multimodal des Tumeurs Cérébrales'},month:'',year:'2026',link:'https://github.com/sabri-rihab/Diagnostic_multimodal',
     desc:{en:'Two-stage deep learning system that classifies brain MRI scans (InceptionV3) and localizes tumors (YOLOv8), served through a REST API.',
           fr:'Système de deep learning en deux étapes qui classe les IRM cérébrales (InceptionV3) et localise les tumeurs (YOLOv8), exposé via une API REST.'},
     tech:'Python, TensorFlow, InceptionV3, YOLOv8, FastAPI, Apache Airflow, MLflow, Streamlit, Docker'},
-   {id:'p-mental',type:'ai',name:{en:'Student Mental Health Predictor',fr:'Prédiction de la Santé Mentale des Étudiants'},date:{en:'2026',fr:'2026'},link:'https://github.com/sabri-rihab/MentalHealth_SC_1',
+   {id:'p-mental',type:'ai',name:{en:'Student Mental Health Predictor',fr:'Prédiction de la Santé Mentale des Étudiants'},month:'',year:'2026',link:'https://github.com/sabri-rihab/MentalHealth_SC_1',
     desc:{en:'End-to-end MLOps pipeline predicting student mental-health risk, with automated retraining and an interactive dashboard.',
           fr:'Pipeline MLOps de bout en bout prédisant le risque de santé mentale des étudiants, avec réentraînement automatisé et tableau de bord interactif.'},
     tech:'Python, Scikit-learn, Apache Airflow, Streamlit, Docker'},
-   {id:'p-meteorisk',type:'ai',name:{en:'Météorisk',fr:'Météorisk'},date:{en:'2026',fr:'2026'},link:'https://github.com/sabri-rihab/M-t-orisk',
+   {id:'p-meteorisk',type:'ai',name:{en:'Météorisk',fr:'Météorisk'},month:'',year:'2026',link:'https://github.com/sabri-rihab/M-t-orisk',
     desc:{en:'Weather-risk ETL pipeline (Bronze / Silver / Gold layers) computing a risk score for Moroccan cities to support delivery planning.',
           fr:'Pipeline ETL (couches Bronze / Silver / Gold) calculant un score de risque météo pour les villes marocaines afin d\'aider à planifier les livraisons.'},
     tech:'Python, Apache Airflow, PostgreSQL, Open-Meteo API, Pandas, Streamlit, Docker'},
-   {id:'p-brainscan',type:'ai',name:{en:'BrainScan',fr:'BrainScan'},date:{en:'2026',fr:'2026'},link:'https://github.com/sabri-rihab/BrainScan',
+   {id:'p-brainscan',type:'ai',name:{en:'BrainScan',fr:'BrainScan'},month:'',year:'2026',link:'https://github.com/sabri-rihab/BrainScan',
     desc:{en:'Convolutional neural network (CNN) classifying brain MRI scans into tumor types, with image preprocessing and data augmentation.',
           fr:'Réseau de neurones convolutif (CNN) classant les IRM cérébrales par type de tumeur, avec prétraitement d\'images et augmentation de données.'},
     tech:'Python, TensorFlow/Keras, OpenCV, CNN, NumPy'},
-   {id:'p-delivery',type:'ai',name:{en:'DeliveryETA',fr:'DeliveryETA'},date:{en:'2026',fr:'2026'},link:'https://github.com/sabri-rihab/DeliveryETA',
+   {id:'p-delivery',type:'ai',name:{en:'DeliveryETA',fr:'DeliveryETA'},month:'',year:'2026',link:'https://github.com/sabri-rihab/DeliveryETA',
     desc:{en:'Regression model predicting food delivery times from distance, traffic, weather and preparation-time features.',
           fr:'Modèle de régression prédisant le temps de livraison à partir de la distance, du trafic, de la météo et du temps de préparation.'},
     tech:'Python, Scikit-learn, Random Forest, Pandas, GridSearchCV'},
-   {id:'p-diabete',type:'ai',name:{en:'DiabèteRisque',fr:'DiabèteRisque'},date:{en:'2026',fr:'2026'},link:'https://github.com/sabri-rihab/Diab-teRisque',
+   {id:'p-diabete',type:'ai',name:{en:'DiabèteRisque',fr:'DiabèteRisque'},month:'',year:'2026',link:'https://github.com/sabri-rihab/Diab-teRisque',
     desc:{en:'Diabetes risk prediction from clinical indicators, with experiment tracking and a REST API serving real-time predictions.',
           fr:'Prédiction du risque de diabète à partir d\'indicateurs cliniques, avec suivi des expériences et API REST de prédiction en temps réel.'},
     tech:'Python, Scikit-learn, FastAPI, MLflow, Streamlit, Docker'}
@@ -335,6 +347,21 @@ let S;
 function load(){
  try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
  if(!S||S.version!==2||!Array.isArray(S.cvs)||!S.cvs.length)S=seed();
+ migrateProjDates();
+ if(!S.portfolioAdded){ // one-time: add the portfolio link to older saves and show it on every CV
+  if(!S.profile.portfolio)S.profile.portfolio=PORTFOLIO_URL;
+  S.cvs.forEach(c=>c.contact.portfolio=true);S.portfolioAdded=true;save();
+ }
+}
+// older saves stored free text such as "May 2026": convert it to month 5 / year 2026
+function migrateProjDates(){
+ S.proj.forEach(x=>{
+  if(x.month!=null||x.year!=null||!x.date)return;
+  const txt=(T(x.date,'en')+' '+T(x.date,'fr')).toLowerCase(), y=txt.match(/\b(19|20)\d{2}\b/);
+  if(!y)return; // unrecognised custom text: keep it as is
+  const m=[...MONTHS.en,...MONTHS.fr].findIndex(n=>txt.includes(n.toLowerCase().slice(0,3)));
+  x.year=y[0];x.month=m<0?'':String(m%12+1);delete x.date;
+ });
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('Could not save in this browser (storage full or blocked). Use "Export backup" to keep your work.')}}
 const cv=()=>S.cvs.find(c=>c.id===S.cur)||S.cvs[0];
@@ -352,7 +379,7 @@ function cvHTML(c){
  if(c.contact.city&&T(p.city,l))ct.push(`<span>${ICON.city}${esc(T(p.city,l))}</span>`);
  if(c.contact.linkedin&&p.linkedin)ct.push(`<a class="u" href="${esc(href(p.linkedin))}">${ICON.linkedin}${esc(lnk(p.linkedin))}</a>`);
  if(c.contact.github&&p.github)ct.push(`<a class="u" href="${esc(href(p.github))}">${ICON.github}${esc(lnk(p.github))}</a>`);
- if(c.contact.portfolio&&p.portfolio)ct.push(`<a class="u" href="${esc(href(p.portfolio))}">${ICON.portfolio}${esc(prettyUrl(p.portfolio))}</a>`);
+ if(c.contact.portfolio&&p.portfolio)ct.push(`<a class="u" href="${esc(href(p.portfolio))}">${ICON.portfolio}Portfolio</a>`);
 
  let h=`<header class="cv-top">${c.photo&&p.photo?`<img class="cv-photo" src="${esc(p.photo)}" alt="${esc(p.name)}" style="border-radius:${c.photoRadius??50}%">`:''}
   <div class="cv-id"><h1 class="cv-name${c.nameWide?' wide':''}">${esc(p.name)}</h1><p class="cv-head">${esc(head)}</p></div></header>
@@ -361,17 +388,18 @@ function cvHTML(c){
  const sec=(title,body,cls='')=>`<section class="cv-sec ${cls}"><h2>${title}</h2>${body}</section>`;
  const pick=(list,ids)=>S[list].filter(x=>ids.includes(x.id));
 
+ const P={}; // sections are built here, then joined in SECTION_ORDER
  const edu=pick('edu',c.edu);
- if(edu.length)h+=sec(esc(t.edu),edu.map(e=>`<div class="edu"><div><div class="b">${esc(T(e.title,l))}</div><div>${esc(T(e.school,l))}</div></div><div class="date">${esc(T(e.date,l))}</div></div>`).join(''));
+ if(edu.length)P.edu=sec(esc(t.edu),edu.map(e=>`<div class="edu"><div><div class="b">${esc(T(e.title,l))}</div><div>${esc(T(e.school,l))}</div></div><div class="date">${esc(T(e.date,l))}</div></div>`).join(''));
 
  const skLines=S.skillCats.map(cat=>{
   const its=cat.items.filter(it=>c.skills.includes(skKey(cat,it))).map(it=>T(it,l));
   return its.length?`<p class="sk${cat.bullet?' bul':''}"><b>${esc(T(cat.label,l))} :</b> ${esc(its.join(', '))}</p>`:'';
  }).join('');
- if(skLines)h+=sec(esc(t.skills),skLines);
+ if(skLines)P.skills=sec(esc(t.skills),skLines);
 
  const exp=pick('exp',c.exp);
- if(exp.length)h+=sec(esc(t.exp),exp.map(e=>{
+ if(exp.length)P.exp=sec(esc(t.exp),exp.map(e=>{
   const bl=T(e.bullets,l).split('\n').map(s=>s.replace(/^\s*[-•]\s*/,'').trim()).filter(Boolean);
   const where=[e.company?`<i>${esc(e.company)}</i>`:'',esc(e.place||'')].filter(Boolean).join(' – ');
   return `<div class="exp"><div><div class="b">${esc(T(e.title,l))}</div>${bl.length?`<ul>${bl.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:''}</div>
@@ -381,23 +409,23 @@ function cvHTML(c){
 
  const pj=S.proj.filter(x=>c.proj.includes(x.id));
  if(pj.length){
-  const one=x=>`<div class="pj"><div class="pj-h">${x.link?`<a class="pj-n" href="${esc(href(x.link))}">${esc(T(x.name,l))}</a>`:`<span class="pj-n">${esc(T(x.name,l))}</span>`}<span class="date">${esc(T(x.date,l))}</span></div>
+  const one=x=>`<div class="pj"><div class="pj-h">${x.link?`<a class="pj-n" href="${esc(href(x.link))}">${esc(T(x.name,l))}</a>`:`<span class="pj-n">${esc(T(x.name,l))}</span>`}<span class="date">${esc(projDate(x,l))}</span></div>
     ${T(x.desc,l)?`<p class="pj-d">${esc(T(x.desc,l))}</p>`:''}${x.tech?`<p class="pj-t"><b>${t.tech} :</b> ${esc(x.tech)}</p>`:''}</div>`;
   const fs=pj.filter(x=>x.type!=='ai'), ai=pj.filter(x=>x.type==='ai');
   const both=c.projGroups&&fs.length&&ai.length;
   const body=both?`<p class="pj-g">${t.fs}</p>${fs.map(one).join('')}<p class="pj-g">${t.ai}</p>${ai.map(one).join('')}`:fs.concat(ai).map(one).join('');
   const cnt=String(p.projectCount||'').trim();
   const title=`${esc(t.proj)}${cnt?` <span class="n">(${esc(cnt)})</span>`:''}`;
-  h+=sec(p.github?`<a href="${esc(href(p.github))}">${title}</a>`:title,body);
+  P.proj=sec(p.github?`<a href="${esc(href(p.github))}">${title}</a>`:title,body);
  }
 
  const soft=pick('soft',c.soft);
- if(soft.length)h+=sec(esc(t.soft),`<ul class="c2">${soft.map(s=>`<li>${esc(T(s,l))}</li>`).join('')}</ul>`,'cv-row');
+ if(soft.length)P.soft=sec(esc(t.soft),`<ul class="c2">${soft.map(s=>`<li>${esc(T(s,l))}</li>`).join('')}</ul>`,'cv-row');
 
  const langs=pick('langs',c.langs);
- if(langs.length)h+=sec(esc(t.langs),`<ul class="c3">${langs.map(x=>{const lv=T(x.level,l);return `<li>${esc(T(x.name,l))}${c.langLevels&&lv?` (${esc(lv)})`:''}</li>`}).join('')}</ul>`,'cv-row');
+ if(langs.length)P.langs=sec(esc(t.langs),`<ul class="c3">${langs.map(x=>{const lv=T(x.level,l);return `<li>${esc(T(x.name,l))}${c.langLevels&&lv?` (${esc(lv)})`:''}</li>`}).join('')}</ul>`,'cv-row');
 
- return h;
+ return h+SECTION_ORDER.map(k=>P[k]||'').join('');
 }
 
 const MIN_FS=6.5;
@@ -410,7 +438,11 @@ function renderPage(){
  // auto-fit: find the largest font size that keeps everything on one A4 page
  const cs=getComputedStyle(pg);
  const avail=pg.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
- const fits=fs=>{pg.style.fontSize=fs+'px';return inner.offsetHeight<=avail};
+ // long contact rows (e.g. 5 full URLs) shrink a little, and only wrap as a last resort
+ const fitContact=()=>{const ct=$('.cv-ct',inner);if(!ct)return;ct.style.fontSize='';ct.classList.remove('wrap');
+  let f=.95;while(ct.scrollWidth>ct.clientWidth&&f>.74){f-=.03;ct.style.fontSize=f+'em'}
+  if(ct.scrollWidth>ct.clientWidth){ct.style.fontSize='';ct.classList.add('wrap')}};
+ const fits=fs=>{pg.style.fontSize=fs+'px';fitContact();return inner.offsetHeight<=avail};
  let fs,ok;
  if(c.fit==='auto'){
   const hi=+c.maxFs||12.5;
@@ -500,7 +532,8 @@ function leftPanel(){
 
  // projects
  const projList=type=>{const a=S.proj.filter(x=>(x.type==='ai')===(type==='ai'));return a.map((x,i)=>chk(`data-list="proj" data-id="${x.id}"`,c.proj.includes(x.id),
-   `<b>${esc(T(x.name,l))}</b> <span class="muted">${esc(T(x.date,l))}</span><small>${esc(T(x.desc,l))}</small>`,
+   `<b>${esc(T(x.name,l))}</b><small>${esc(T(x.desc,l))}</small>
+    <span class="pdate"><select data-pmonth="${x.id}" title="Month">${monthOpts(x.month)}</select><input data-pyear="${x.id}" value="${esc(x.year||'')}" placeholder="Year" inputmode="numeric" maxlength="4" title="Year"></span>`,
    `<span class="mv"><button class="xs" data-pmove="-1" data-id="${x.id}" title="Move up" ${i?'':'disabled'}>↑</button><button class="xs" data-pmove="1" data-id="${x.id}" title="Move down" ${i<a.length-1?'':'disabled'}>↓</button></span>`)).join('')||'<p class="muted">No projects yet.</p>'};
  const nP=t=>S.proj.filter(x=>(x.type==='ai')===(t==='ai')&&c.proj.includes(x.id)).length;
  h+=grp('projfs',l==='fr'?'Projets Full-Stack':'Full-Stack projects',nP('fs')+'/'+S.proj.filter(x=>x.type!=='ai').length,projList('fs'));
@@ -538,6 +571,8 @@ function bindLeft(){
   if(el.id==='cvSel'){S.cur=el.value;save();viewCV();return}
   if(el.dataset.list){const a=c[el.dataset.list],id=el.dataset.id;c[el.dataset.list]=el.checked?[...a.filter(x=>x!==id),id]:a.filter(x=>x!==id);save();renderPage();refreshCounts();return}
   if(el.dataset.skill){const k=el.dataset.skill;c.skills=el.checked?[...c.skills.filter(x=>x!==k),k]:c.skills.filter(x=>x!==k);save();renderPage();refreshCounts();return}
+  if(el.dataset.pmonth){const x=byId('proj',el.dataset.pmonth);x.month=el.value;delete x.date;save();renderPage();return}
+  if(el.dataset.pyear)return; // handled on input
   if(el.dataset.ct){c.contact[el.dataset.ct]=el.checked;save();renderPage();return}
   if(el.dataset.cvb){c[el.dataset.cvb]=el.checked;save();renderPage();return}
   if(el.name==='ls'){c.linkStyle=el.value;save();renderPage();return}
@@ -546,6 +581,7 @@ function bindLeft(){
  left.addEventListener('input',e=>{
   const el=e.target, c=cv();
   if(el.dataset.cvf){const [a,b]=el.dataset.cvf.split('.');if(b)c[a][b]=el.value;else c[a]=el.value;save();renderPage();return}
+  if(el.dataset.pyear){const x=byId('proj',el.dataset.pyear);x.year=el.value.trim();delete x.date;save();renderPage();return}
   if(el.dataset.pf){S.profile[el.dataset.pf]=el.value;save();renderPage();return}
   if(el.dataset.cvn){c[el.dataset.cvn]=+el.value;if(el.dataset.cvn==='photoRadius')$('#radVal').textContent=el.value+'%';save();renderPage();return}
   if(el.id==='fsRange'){const v=+el.value;if(c.fit==='auto')c.maxFs=v;else{c.fit=v;$('#fsVal').textContent=v.toFixed(1)+' px'}save();renderPage();return}
@@ -595,8 +631,8 @@ const SCHEMA={
   name:x=>T(x.title,'en'),fields:[['title','bi','Degree / programme'],['school','bi','School, city'],['date','bi','Dates']]},
  exp:{title:'Professional experience',add:()=>({id:uid('exp'),title:{en:'',fr:''},company:'',place:'',date:{en:'',fr:''},bullets:{en:'',fr:''},tech:''}),
   name:x=>T(x.title,'en')+' – '+x.company,fields:[['title','bi','Job title'],['company','txt','Company'],['place','txt','Location'],['date','bi','Dates'],['bullets','biarea','Tasks (one per line = one bullet)'],['tech','txt','Technologies (comma separated)']]},
- proj:{title:'Projects',add:()=>({id:uid('p'),type:'fs',name:{en:'',fr:''},date:{en:'',fr:''},link:'',desc:{en:'',fr:''},tech:''}),
-  name:x=>T(x.name,'en')+(x.type==='ai'?'  · AI & Data':'  · Full-Stack'),fields:[['name','bi','Project name'],['type','type','Category'],['date','bi','Date'],['link','txt','Link (GitHub…)'],['desc','biarea','Short description (1–2 lines)'],['tech','txt','Technologies (comma separated)']]},
+ proj:{title:'Projects',add:()=>({id:uid('p'),type:'fs',name:{en:'',fr:''},month:'',year:String(new Date().getFullYear()),link:'',desc:{en:'',fr:''},tech:''}),
+  name:x=>T(x.name,'en')+(x.type==='ai'?'  · AI & Data':'  · Full-Stack'),fields:[['name','bi','Project name'],['type','type','Category'],['month','month','Month (optional)'],['year','txt','Year'],['link','txt','Link (GitHub…)'],['desc','biarea','Short description (1–2 lines)'],['tech','txt','Technologies (comma separated)']]},
  skillCats:{title:'Technical skill categories',add:()=>({id:uid('cat'),label:{en:'',fr:''},items:[]}),
   name:x=>T(x.label,'en'),fields:[['label','bi','Category name'],['items','skills','Skills – one per line. Add a French version after “|” if it differs, e.g. REST API | API REST'],['bullet','bool','Show as a bullet line (like “Currently Learning”)']]},
  soft:{title:'Soft skills',add:()=>({id:uid('soft'),en:'',fr:''}),name:x=>x.en,fields:[['','biroot','Soft skill']]},
@@ -624,6 +660,7 @@ function viewEdit(){
     else if(kind==='biroot')h+=`<div class="g2"><div><label class="f">${lab} (EN)</label><input ${at} data-lg="en" data-root="1" value="${esc(x.en)}"></div><div><label class="f">${lab} (FR)</label><input ${at} data-lg="fr" data-root="1" value="${esc(x.fr)}"></div></div>`;
     else if(kind==='biarea')h+=`<div class="g2"><div><label class="f">${lab} (EN)</label><textarea ${at} data-lg="en">${esc(x[f].en)}</textarea></div><div><label class="f">${lab} (FR)</label><textarea ${at} data-lg="fr">${esc(x[f].fr)}</textarea></div></div>`;
     else if(kind==='txt')h+=`<label class="f">${lab}</label><input ${at} value="${esc(x[f])}">`;
+    else if(kind==='month')h+=`<div class="g2"><div><label class="f">${lab}</label><select ${at}>${monthOpts(x.month)}</select></div></div>`;
     else if(kind==='type')h+=`<label class="f">${lab}</label><select ${at}><option value="fs" ${x.type!=='ai'?'selected':''}>Full-Stack</option><option value="ai" ${x.type==='ai'?'selected':''}>AI & Data</option></select>`;
     else if(kind==='skills')h+=`<label class="f">${lab}</label><textarea ${at} style="min-height:80px">${esc(x.items.map(it=>it.fr&&it.fr!==it.en?it.en+' | '+it.fr:it.en).join('\n'))}</textarea>`;
     else if(kind==='bool')h+=`<label class="row" style="margin-top:6px;cursor:pointer"><input type="checkbox" ${at} ${x[f]?'checked':''}> ${lab}</label>`;
