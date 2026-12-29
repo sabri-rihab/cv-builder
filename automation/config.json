@@ -1,0 +1,15 @@
+{
+  "github_user": "sabri-rihab",
+  "_comment": "Repos already in the CV builder (by GitHub repo name). The sync never re-adds them.",
+  "known_repos": [
+    "Chatla", "GourmetLibrary", "EasyColoc", "GGManager-", "Workspher", "bookbus-laravel", "loyaltyPoints",
+    "Diagnostic_multimodal", "MentalHealth_SC_1", "M-t-orisk", "BrainScan", "DeliveryETA", "Diab-teRisque"
+  ],
+  "_comment_ignore": "Repos that are never treated as CV projects (exercises, this repo, your portfolio...). Add names here to hide them.",
+  "ignore_repos": ["cv", "cv-builder", "Portfolio", "sabri-rihab", "Frontend_GGManager"],
+  "_comment_patterns": "Repo names matching one of these regular expressions (case-insensitive) are treated as exercises, not projects.",
+  "ignore_patterns": ["live[-_]?coding", "brief[-_ ]?\\d", "workshop", "warm[-_]?up", "^prep", "base[-_]html", "chal+[ae]nge", "first[-_]?repo", "^documentation$", "^sql$", "jour\\d", "presentation"],
+  "include_forks": false,
+  "min_size_kb": 50,
+  "model": "claude-opus-5-5"
+}

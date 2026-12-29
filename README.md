@@ -29,3 +29,27 @@ The default photo is `photo.jpg`; uploading a new one stores it in the browser o
 - For the best results, select **Full address** under *Contact & links → Link text*.
 
 `cv-backup.json` and `cv-import/` belong to the previous version (v1) of the builder and cannot be imported into this one.
+
+## Automatic GitHub sync (every 2 weeks)
+
+`automation/cv_sync.py` checks [github.com/sabri-rihab](https://github.com/sabri-rihab) and:
+
+1. finds **new portfolio projects** (forks, exercises like `live-coding-*` / `Brief_*`, and repos in `ignore_repos` are skipped),
+   writes a one-sentence **EN/FR description**, and adds them to `data/github-sync.json`;
+2. finds **new skills** from each repo's languages and dependency files (composer.json, package.json, requirements.txt…);
+3. rewrites **`reports/projects-report.md`**: projects ranked by value for a job search (score /100), what to fix in each one,
+   which ones to deploy and where, and what to learn next.
+
+The CV builder reads `data/github-sync.json` when it opens (on GitHub Pages or any web server) and adds the new projects and
+skills with a **NEW** badge. Nothing is ticked automatically, and an item you delete is never re-added.
+
+**Where it runs:** `.github/workflows/cv-sync.yml` runs it on GitHub's servers on the 1st and 15th of each month (free, your computer
+can be off) and commits the changes. You can also start it from *Actions → CV sync → Run workflow*.
+`automation/dags/cv_github_sync_dag.py` is the same job as an Apache Airflow DAG, if you run Airflow yourself.
+
+**Claude:** add a repository secret `ANTHROPIC_API_KEY` (*Settings → Secrets and variables → Actions*) to get Claude-written descriptions
+and recruiter-style advice (model `claude-opus-5-5`, about 2 requests per run). Without it the sync still works, using the GitHub
+description and rule-based checks.
+
+**By hand:** `pip install -r automation/requirements.txt`, then `python -m automation.run_sync` (add `--no-claude` to skip Claude).
+Set `GITHUB_TOKEN` locally, otherwise GitHub allows only 60 requests per hour. Settings (ignored repos, model…) are in `automation/config.json`.

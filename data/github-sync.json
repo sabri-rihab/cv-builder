@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "id": "gh-youlogix",
+      "repo": "YouLogiX-",
+      "type": "fs",
+      "name": {
+        "en": "YouLogiX",
+        "fr": "YouLogiX"
+      },
+      "month": "12",
+      "year": "2026",
+      "link": "https://github.com/sabri-rihab/YouLogiX-",
+      "desc": {
+        "en": "API REST de gestion des livraisons de colis pour YouExpress : clients, destinataires, livreurs, zones, colis, historique des statuts et chatbot de support.",
+        "fr": "API REST de gestion des livraisons de colis pour YouExpress : clients, destinataires, livreurs, zones, colis, historique des statuts et chatbot de support."
+      },
+      "tech": "Python, FastAPI, SQLAlchemy, Pydantic, PostgreSQL, Pytest, Docker",
+      "added": "2026-12-29",
+      "source": "github"
+    },
+    {
+      "id": "gh-e-commerce-support-ai",
+      "repo": "E-Commerce-Support-AI",
+      "type": "ai",
+      "name": {
+        "en": "E-Commerce-Support-AI",
+        "fr": "E-Commerce-Support-AI"
+      },
+      "month": "12",
+      "year": "2026",
+      "link": "https://github.com/sabri-rihab/E-Commerce-Support-AI",
+      "desc": {
+        "en": "Customer-support chatbot built by fine-tuning Qwen2.5-1.5B-Instruct on the Bitext Customer Support dataset with LoRA and QLoRA, then serving it with vLLM.",
+        "fr": "Customer-support chatbot built by fine-tuning Qwen2.5-1.5B-Instruct on the Bitext Customer Support dataset with LoRA and QLoRA, then serving it with vLLM."
+      },
+      "tech": "Python, Scikit-learn, Pandas, NumPy, Hugging Face Transformers, Matplotlib, Pytest, Jupyter",
+      "added": "2026-12-29",
+      "source": "github"
+    },
+    {
+      "id": "gh-newsclassifier",
+      "repo": "NewsClassifier",
+      "type": "ai",
+      "name": {
+        "en": "NewsClassifier",
+        "fr": "NewsClassifier"
+      },
+      "month": "11",
+      "year": "2026",
+      "link": "https://github.com/sabri-rihab/NewsClassifier",
+      "desc": {
+        "en": "Classify English news articles into 4 categories: World, Sports, Business and Sci/Tech.",
+        "fr": "Classify English news articles into 4 categories: World, Sports, Business and Sci/Tech."
+      },
+      "tech": "Streamlit, Scikit-learn, TensorFlow / Keras, Pandas, NumPy, Matplotlib, Seaborn, Jupyter",
+      "added": "2026-12-29",
+      "source": "github"
+    },
+    {
+      "id": "gh-blogcms-console-edition",
+      "repo": "BlogCMS---Console-Edition",
+      "type": "fs",
+      "name": {
+        "en": "BlogCMS---Console-Edition",
+        "fr": "BlogCMS---Console-Edition"
+      },
+      "month": "12",
+      "year": "2025",
+      "link": "https://github.com/sabri-rihab/BlogCMS---Console-Edition",
+      "desc": {
+        "en": "BlogCMS Console Edition est un système de gestion de contenu (CMS) pour blog, entièrement utilisable en ligne de commande.",
+        "fr": "BlogCMS Console Edition est un système de gestion de contenu (CMS) pour blog, entièrement utilisable en ligne de commande."
+      },
+      "tech": "PHP",
+      "added": "2026-12-29",
+      "source": "github"
+    }
+  ],
+  "skills": [
+    {
+      "cat": "be",
+      "en": "SQLAlchemy",
+      "from": "YouLogiX-",
+      "added": "2026-12-29"
+    },
+    {
+      "cat": "be",
+      "en": "Pydantic",
+      "from": "YouLogiX-",
+      "added": "2026-12-29"
+    },
+    {
+      "cat": "tools",
+      "en": "Pytest",
+      "from": "YouLogiX-",
+      "added": "2026-12-29"
+    },
+    {
+      "cat": "data",
+      "en": "Jupyter",
+      "from": "E-Commerce-Support-AI",
+      "added": "2026-12-29"
+    },
+    {
+      "cat": "data",
+      "en": "NumPy",
+      "from": "E-Commerce-Support-AI",
+      "added": "2026-12-29"
+    },
+    {
+      "cat": "data",
+      "en": "Hugging Face Transformers",
+      "from": "E-Commerce-Support-AI",
+      "added": "2026-12-29"
+    },
+    {
+      "cat": "data",
+      "en": "Matplotlib",
+      "from": "E-Commerce-Support-AI",
+      "added": "2026-12-29"
+    },
+    {
+      "cat": "data",
+      "en": "Seaborn",
+      "from": "NewsClassifier",
+      "added": "2026-12-29"
+    },
+    {
+      "cat": "fw",
+      "en": "Blade",
+      "from": "Chatla",
+      "added": "2026-12-29"
+    },
+    {
+      "cat": "tools",
+      "en": "Vite",
+      "from": "Chatla",
+      "added": "2026-12-29"
+    },
+    {
+      "cat": "tools",
+      "en": "PHPUnit / Pest",
+      "from": "Chatla",
+      "added": "2026-12-29"
+    },
+    {
+      "cat": "data",
+      "en": "XGBoost",
+      "from": "MentalHealth_SC_1",
+      "added": "2026-12-29"
+    },
+    {
+      "cat": "data",
+      "en": "Plotly",
+      "from": "M-t-orisk",
+      "added": "2026-12-29"
+    },
+    {
+      "cat": "be",
+      "en": "Laravel Sanctum",
+      "from": "GGManager-",
+      "added": "2026-12-29"
+    },
+    {
+      "cat": "tools",
+      "en": "GitHub Actions",
+      "from": "bookbus-laravel",
+      "added": "2026-12-29"
+    }
+  ],
+  "rejected": [],
+  "log": [
+    {
+      "date": "2026-12-29",
+      "projects": [
+        "YouLogiX-",
+        "E-Commerce-Support-AI",
+        "NewsClassifier",
+        "BlogCMS---Console-Edition"
+      ],
+      "skills": [
+        "SQLAlchemy",
+        "Pydantic",
+        "Pytest",
+        "Jupyter",
+        "NumPy",
+        "Hugging Face Transformers",
+        "Matplotlib",
+        "Seaborn",
+        "Blade",
+        "Vite",
+        "PHPUnit / Pest",
+        "XGBoost",
+        "Plotly",
+        "Laravel Sanctum",
+        "GitHub Actions"
+      ]
+    }
+  ],
+  "updated_at": "2026-12-29T11:56:30+00:00"
+}

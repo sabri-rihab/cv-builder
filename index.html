@@ -60,6 +60,7 @@ details.grp>summary .cnt{margin-left:auto;font-weight:400;color:var(--mut);font-
 .cat-h b{flex:1}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
 .chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--bd);border-radius:999px;padding:3px 9px 3px 7px;cursor:pointer;font-size:12px;background:var(--soft);user-select:none}
+.new{display:inline-block;background:#fff1c2;color:#7a5300;border-radius:3px;font-size:9.5px;font-weight:700;padding:0 4px;margin-left:4px;vertical-align:1px}
 .chip:has(input:checked){border-color:var(--ac);background:#e8eef8;color:var(--ac);font-weight:600}
 .subh{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:10px 0 2px}
 .seg{display:inline-flex;border:1px solid var(--bd);border-radius:7px;overflow:hidden}
@@ -192,7 +193,7 @@ const prettyUrl=u=>String(u||'').replace(/^https?:\/\//i,'').replace(/^www\./i,'
 const lastSeg=u=>{const p=prettyUrl(u).split(/[?#]/)[0].split('/').filter(Boolean);return p.length>1?p[p.length-1]:p[0]||''};
 const skKey=(cat,it)=>cat.id+'::'+it.en;
 // order of the sections on the CV page
-const SECTION_ORDER=['exp','proj','edu','skills','soft','langs'];
+const SECTION_ORDER=['exp','proj','skills','edu','soft','langs'];
 const MONTHS={en:['January','February','March','April','May','June','July','August','September','October','November','December'],
  fr:['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre']};
 // "May 2026" / "Mai 2026"; month is optional; old free-text dates still work as a fallback
@@ -522,7 +523,7 @@ function leftPanel(){
  const nSk=S.skillCats.reduce((n,cat)=>n+cat.items.filter(it=>c.skills.includes(skKey(cat,it))).length,0);
  h+=grp('skills',L[l].skills,nSk+' selected',
   S.skillCats.map(cat=>`<div class="cat"><div class="cat-h"><b>${esc(T(cat.label,l))}</b><button class="xs" data-cat-all="${cat.id}">All</button><button class="xs" data-cat-none="${cat.id}">None</button></div>
-   <div class="chips">${cat.items.map(it=>`<label class="chip"><input type="checkbox" data-skill="${esc(skKey(cat,it))}" ${c.skills.includes(skKey(cat,it))?'checked':''}>${esc(T(it,l))}</label>`).join('')}</div></div>`).join('')+
+   <div class="chips">${cat.items.map(it=>`<label class="chip"><input type="checkbox" data-skill="${esc(skKey(cat,it))}" ${c.skills.includes(skKey(cat,it))?'checked':''}>${esc(T(it,l))}${it.isNew?'<span class="new">NEW</span>':''}</label>`).join('')}</div></div>`).join('')+
   `<div class="subh">Add a skill</div><div class="row" style="flex-wrap:nowrap"><select id="newSkCat" style="width:44%">${S.skillCats.map(cat=>`<option value="${cat.id}">${esc(T(cat.label,l))}</option>`).join('')}</select><input id="newSk" placeholder="e.g. Redis"><button id="newSkAdd">Add</button></div>`);
 
  // experience
@@ -532,7 +533,7 @@ function leftPanel(){
 
  // projects
  const projList=type=>{const a=S.proj.filter(x=>(x.type==='ai')===(type==='ai'));return a.map((x,i)=>chk(`data-list="proj" data-id="${x.id}"`,c.proj.includes(x.id),
-   `<b>${esc(T(x.name,l))}</b><small>${esc(T(x.desc,l))}</small>
+   `<b>${esc(T(x.name,l))}</b>${x.isNew?'<span class="new">NEW</span>':''}<small>${esc(T(x.desc,l))}</small>
     <span class="pdate"><select data-pmonth="${x.id}" title="Month">${monthOpts(x.month)}</select><input data-pyear="${x.id}" value="${esc(x.year||'')}" placeholder="Year" inputmode="numeric" maxlength="4" title="Year"></span>`,
    `<span class="mv"><button class="xs" data-pmove="-1" data-id="${x.id}" title="Move up" ${i?'':'disabled'}>↑</button><button class="xs" data-pmove="1" data-id="${x.id}" title="Move down" ${i<a.length-1?'':'disabled'}>↓</button></span>`)).join('')||'<p class="muted">No projects yet.</p>'};
  const nP=t=>S.proj.filter(x=>(x.type==='ai')===(t==='ai')&&c.proj.includes(x.id)).length;
@@ -569,7 +570,9 @@ function bindLeft(){
  left.addEventListener('change',e=>{
   const el=e.target, c=cv();
   if(el.id==='cvSel'){S.cur=el.value;save();viewCV();return}
+  if(el.dataset.list==='proj'&&el.checked){const x=byId('proj',el.dataset.id);if(x)delete x.isNew}
   if(el.dataset.list){const a=c[el.dataset.list],id=el.dataset.id;c[el.dataset.list]=el.checked?[...a.filter(x=>x!==id),id]:a.filter(x=>x!==id);save();renderPage();refreshCounts();return}
+  if(el.dataset.skill&&el.checked){S.skillCats.forEach(cat=>cat.items.forEach(it=>{if(skKey(cat,it)===el.dataset.skill)delete it.isNew}))}
   if(el.dataset.skill){const k=el.dataset.skill;c.skills=el.checked?[...c.skills.filter(x=>x!==k),k]:c.skills.filter(x=>x!==k);save();renderPage();refreshCounts();return}
   if(el.dataset.pmonth){const x=byId('proj',el.dataset.pmonth);x.month=el.value;delete x.date;save();renderPage();return}
   if(el.dataset.pyear)return; // handled on input
@@ -728,6 +731,26 @@ $('#filePhoto').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new 
 addEventListener('resize',scalePreview);
 load();
 tab(S.tab||'cv');
+// Bring in projects and skills found by the bi-weekly GitHub sync (data/github-sync.json, written by
+// automation/cv_sync.py). Each item is added once: if you delete it, it does not come back.
+// Works on GitHub Pages or any web server; opening the file directly (file://) skips it.
+fetch('data/github-sync.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(sync=>{
+ if(!sync)return;
+ S.syncSeen=S.syncSeen||[];let added=0;
+ (sync.projects||[]).forEach(p=>{
+  if(S.syncSeen.includes('p:'+p.id))return;S.syncSeen.push('p:'+p.id);
+  if(S.proj.some(x=>x.id===p.id||x.link===p.link))return;
+  S.proj.push({id:p.id,type:p.type==='ai'?'ai':'fs',name:p.name,month:p.month||'',year:p.year||'',link:p.link||'',desc:p.desc,tech:p.tech||'',isNew:true});added++;
+ });
+ (sync.skills||[]).forEach(k=>{
+  if(S.syncSeen.includes('s:'+k.en))return;S.syncSeen.push('s:'+k.en);
+  const all=S.skillCats.flatMap(c=>c.items.map(i=>i.en.toLowerCase()));if(all.includes(k.en.toLowerCase()))return;
+  const cat=S.skillCats.find(c=>c.id===k.cat)||S.skillCats.find(c=>c.id==='tools')||S.skillCats[0];
+  cat.items.push(k.fr?{en:k.en,fr:k.fr,isNew:true}:{en:k.en,isNew:true});added++;
+ });
+ save();
+ if(added){S.tab==='cv'?viewCV():viewEdit()}
+}).catch(()=>{});
 // re-fit once web fonts have loaded (font metrics change the height)
 if(document.fonts){document.fonts.ready.then(()=>{if(S.tab==='cv')renderPage()});document.fonts.addEventListener?.('loadingdone',()=>{if(S.tab==='cv')renderPage()})}
 </script>
