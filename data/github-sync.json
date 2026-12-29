@@ -13,69 +13,69 @@
       "year": "2026",
       "link": "https://github.com/sabri-rihab/YouLogiX-",
       "desc": {
-        "en": "API REST de gestion des livraisons de colis pour YouExpress : clients, destinataires, livreurs, zones, colis, historique des statuts et chatbot de support.",
-        "fr": "API REST de gestion des livraisons de colis pour YouExpress : clients, destinataires, livreurs, zones, colis, historique des statuts et chatbot de support."
+        "en": "REST API for a parcel delivery company, managing clients, couriers, zones and parcel status history, with a built-in support chatbot.",
+        "fr": "API REST de gestion des livraisons de colis : clients, livreurs, zones et historique des statuts, avec un chatbot de support intégré."
       },
-      "tech": "Python, FastAPI, SQLAlchemy, Pydantic, PostgreSQL, Pytest, Docker",
+      "tech": "Python, FastAPI, Pydantic, SQLAlchemy, PostgreSQL, Alembic, Pytest, Docker",
       "added": "2026-12-29",
-      "source": "github"
+      "source": "manual"
     },
     {
       "id": "gh-e-commerce-support-ai",
       "repo": "E-Commerce-Support-AI",
       "type": "ai",
       "name": {
-        "en": "E-Commerce-Support-AI",
-        "fr": "E-Commerce-Support-AI"
+        "en": "E-Commerce Support AI",
+        "fr": "E-Commerce Support AI"
       },
       "month": "12",
       "year": "2026",
       "link": "https://github.com/sabri-rihab/E-Commerce-Support-AI",
       "desc": {
-        "en": "Customer-support chatbot built by fine-tuning Qwen2.5-1.5B-Instruct on the Bitext Customer Support dataset with LoRA and QLoRA, then serving it with vLLM.",
-        "fr": "Customer-support chatbot built by fine-tuning Qwen2.5-1.5B-Instruct on the Bitext Customer Support dataset with LoRA and QLoRA, then serving it with vLLM."
+        "en": "Customer-support chatbot built by fine-tuning Qwen2.5-1.5B with LoRA and QLoRA (BLEU 30.9 vs 6.7 for the base model), served with vLLM.",
+        "fr": "Chatbot de support client obtenu par fine-tuning de Qwen2.5-1.5B avec LoRA et QLoRA (BLEU 30,9 contre 6,7 au départ), servi avec vLLM."
       },
-      "tech": "Python, Scikit-learn, Pandas, NumPy, Hugging Face Transformers, Matplotlib, Pytest, Jupyter",
+      "tech": "Python, Hugging Face Transformers, Qwen2.5, LoRA / QLoRA, vLLM, BERTScore, Jupyter",
       "added": "2026-12-29",
-      "source": "github"
+      "source": "manual"
     },
     {
       "id": "gh-newsclassifier",
       "repo": "NewsClassifier",
       "type": "ai",
       "name": {
-        "en": "NewsClassifier",
-        "fr": "NewsClassifier"
+        "en": "News Classifier",
+        "fr": "News Classifier"
       },
       "month": "11",
       "year": "2026",
       "link": "https://github.com/sabri-rihab/NewsClassifier",
       "desc": {
-        "en": "Classify English news articles into 4 categories: World, Sports, Business and Sci/Tech.",
-        "fr": "Classify English news articles into 4 categories: World, Sports, Business and Sci/Tech."
+        "en": "Classifies news articles into 4 categories with LSTM models on Word2Vec embeddings (92.4% test accuracy), deployed in a Streamlit app.",
+        "fr": "Classification d'articles de presse en 4 catégories par des LSTM sur embeddings Word2Vec (92,4 % de bonnes prédictions), dans une app Streamlit."
       },
-      "tech": "Streamlit, Scikit-learn, TensorFlow / Keras, Pandas, NumPy, Matplotlib, Seaborn, Jupyter",
+      "tech": "Python, TensorFlow / Keras, LSTM, Word2Vec, Pandas, Streamlit",
       "added": "2026-12-29",
-      "source": "github"
+      "source": "manual"
     },
     {
       "id": "gh-blogcms-console-edition",
       "repo": "BlogCMS---Console-Edition",
       "type": "fs",
       "name": {
-        "en": "BlogCMS---Console-Edition",
-        "fr": "BlogCMS---Console-Edition"
+        "en": "BlogCMS Console Edition",
+        "fr": "BlogCMS Console Edition"
       },
       "month": "12",
       "year": "2025",
       "link": "https://github.com/sabri-rihab/BlogCMS---Console-Edition",
       "desc": {
-        "en": "BlogCMS Console Edition est un système de gestion de contenu (CMS) pour blog, entièrement utilisable en ligne de commande.",
-        "fr": "BlogCMS Console Edition est un système de gestion de contenu (CMS) pour blog, entièrement utilisable en ligne de commande."
+        "en": "Command-line blog CMS in object-oriented PHP 8, with role-based permissions (admin, editor, author) for articles and categories.",
+        "fr": "CMS de blog en ligne de commande, en PHP 8 orienté objet, avec gestion des rôles (admin, éditeur, auteur), des articles et des catégories."
       },
-      "tech": "PHP",
+      "tech": "PHP 8, OOP",
       "added": "2026-12-29",
-      "source": "github"
+      "source": "manual"
     }
   ],
   "skills": [
@@ -167,6 +167,30 @@
       "cat": "tools",
       "en": "GitHub Actions",
       "from": "bookbus-laravel",
+      "added": "2026-12-29"
+    },
+    {
+      "cat": "data",
+      "en": "LoRA / QLoRA fine-tuning",
+      "from": "E-Commerce-Support-AI",
+      "added": "2026-12-29"
+    },
+    {
+      "cat": "data",
+      "en": "vLLM",
+      "from": "E-Commerce-Support-AI",
+      "added": "2026-12-29"
+    },
+    {
+      "cat": "data",
+      "en": "Word2Vec",
+      "from": "NewsClassifier",
+      "added": "2026-12-29"
+    },
+    {
+      "cat": "be",
+      "en": "Alembic",
+      "from": "YouLogiX-",
       "added": "2026-12-29"
     }
   ],
