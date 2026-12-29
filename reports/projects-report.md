@@ -5,25 +5,8 @@ _Advice: rule-based checks only (no Claude credentials)._
 
 ## What changed since the last run
 
-- **New project:** [YouLogiX](https://github.com/sabri-rihab/YouLogiX-) - API REST de gestion des livraisons de colis pour YouExpress : clients, destinataires, livreurs, zones, colis, historique des statuts et chatbot de support.
-- **New project:** [E-Commerce-Support-AI](https://github.com/sabri-rihab/E-Commerce-Support-AI) - Customer-support chatbot built by fine-tuning Qwen2.5-1.5B-Instruct on the Bitext Customer Support dataset with LoRA and QLoRA, then serving it with vLLM.
-- **New project:** [NewsClassifier](https://github.com/sabri-rihab/NewsClassifier) - Classify English news articles into 4 categories: World, Sports, Business and Sci/Tech.
-- **New project:** [BlogCMS---Console-Edition](https://github.com/sabri-rihab/BlogCMS---Console-Edition) - BlogCMS Console Edition est un système de gestion de contenu (CMS) pour blog, entièrement utilisable en ligne de commande.
-- **New skill:** SQLAlchemy (Backend Development, seen in YouLogiX-)
-- **New skill:** Pydantic (Backend Development, seen in YouLogiX-)
-- **New skill:** Pytest (Tools, seen in YouLogiX-)
-- **New skill:** Jupyter (Data & ML Tools, seen in E-Commerce-Support-AI)
-- **New skill:** NumPy (Data & ML Tools, seen in E-Commerce-Support-AI)
-- **New skill:** Hugging Face Transformers (Data & ML Tools, seen in E-Commerce-Support-AI)
-- **New skill:** Matplotlib (Data & ML Tools, seen in E-Commerce-Support-AI)
-- **New skill:** Seaborn (Data & ML Tools, seen in NewsClassifier)
-- **New skill:** Blade (Frameworks & Libraries, seen in Chatla)
-- **New skill:** Vite (Tools, seen in Chatla)
-- **New skill:** PHPUnit / Pest (Tools, seen in Chatla)
-- **New skill:** XGBoost (Data & ML Tools, seen in MentalHealth_SC_1)
-- **New skill:** Plotly (Data & ML Tools, seen in M-t-orisk)
-- **New skill:** Laravel Sanctum (Backend Development, seen in GGManager-)
-- **New skill:** GitHub Actions (Tools, seen in bookbus-laravel)
+- No new project.
+- No new skill.
 
 New items appear in the CV builder automatically (marked NEW); tick them to put them on a CV.
 
@@ -355,3 +338,4 @@ To force one in, remove it from `ignore_repos` / `ignore_patterns` in `automatio
 ## Run history
 
 - 2026-12-29: 4 project(s), 15 skill(s) added
+- 2026-12-29: 0 project(s), 0 skill(s) added
