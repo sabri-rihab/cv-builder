@@ -57,7 +57,9 @@ details.grp>summary .cnt{margin-left:auto;font-weight:400;color:var(--mut);font-
 .pdate input{width:56px}
 .cat{margin:8px 0 2px}
 .cat-h{display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:4px}
-.cat-h b{flex:1}
+.cat-h input.cat-name{flex:1;min-width:0;font-weight:700;font-size:12px;background:transparent;border:1px solid transparent;border-radius:4px;padding:2px 4px;margin-left:-4px;color:inherit}
+.cat-h input.cat-name:hover{border-color:var(--bd);background:var(--soft)}
+.cat-h input.cat-name:focus{outline:none;border-color:var(--ac);background:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
 .chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--bd);border-radius:999px;padding:3px 9px 3px 7px;cursor:pointer;font-size:12px;background:var(--soft);user-select:none}
 .new{display:inline-block;background:#fff1c2;color:#7a5300;border-radius:3px;font-size:9.5px;font-weight:700;padding:0 4px;margin-left:4px;vertical-align:1px}
@@ -522,7 +524,8 @@ function leftPanel(){
  // skills
  const nSk=S.skillCats.reduce((n,cat)=>n+cat.items.filter(it=>c.skills.includes(skKey(cat,it))).length,0);
  h+=grp('skills',L[l].skills,nSk+' selected',
-  S.skillCats.map(cat=>`<div class="cat"><div class="cat-h"><b>${esc(T(cat.label,l))}</b><button class="xs" data-cat-all="${cat.id}">All</button><button class="xs" data-cat-none="${cat.id}">None</button></div>
+  `<p class="muted" style="margin:2px 0 6px">Click any category name (or ✎) to rename it for the ${l==='fr'?'French':'English'} CV.</p>`+
+  S.skillCats.map(cat=>`<div class="cat"><div class="cat-h"><input type="text" class="cat-name" data-cat-label="${cat.id}" value="${esc(T(cat.label,l))}" title="Rename category (${l.toUpperCase()})" aria-label="Category name (${l.toUpperCase()})"><button class="xs" data-cat-ren="${cat.id}" title="Rename category (${l.toUpperCase()})">✎</button><button class="xs" data-cat-all="${cat.id}">All</button><button class="xs" data-cat-none="${cat.id}">None</button></div>
    <div class="chips">${cat.items.map(it=>`<label class="chip"><input type="checkbox" data-skill="${esc(skKey(cat,it))}" ${c.skills.includes(skKey(cat,it))?'checked':''}>${esc(T(it,l))}${it.isNew?'<span class="new">NEW</span>':''}</label>`).join('')}</div></div>`).join('')+
   `<div class="subh">Add a skill</div><div class="row" style="flex-wrap:nowrap"><select id="newSkCat" style="width:44%">${S.skillCats.map(cat=>`<option value="${cat.id}">${esc(T(cat.label,l))}</option>`).join('')}</select><input id="newSk" placeholder="e.g. Redis"><button id="newSkAdd">Add</button></div>`);
 
@@ -583,15 +586,20 @@ function bindLeft(){
  });
  left.addEventListener('input',e=>{
   const el=e.target, c=cv();
+  if(el.dataset.catLabel){const cat=S.skillCats.find(x=>x.id===el.dataset.catLabel);if(cat){if(typeof cat.label!=='object'||!cat.label)cat.label={en:String(cat.label||''),fr:String(cat.label||'')};cat.label[c.lang]=el.value;const opt=$$('#newSkCat option',left).find(o=>o.value===cat.id);if(opt)opt.textContent=T(cat.label,c.lang);save();renderPage()}return}
   if(el.dataset.cvf){const [a,b]=el.dataset.cvf.split('.');if(b)c[a][b]=el.value;else c[a]=el.value;save();renderPage();return}
   if(el.dataset.pyear){const x=byId('proj',el.dataset.pyear);x.year=el.value.trim();delete x.date;save();renderPage();return}
   if(el.dataset.pf){S.profile[el.dataset.pf]=el.value;save();renderPage();return}
   if(el.dataset.cvn){c[el.dataset.cvn]=+el.value;if(el.dataset.cvn==='photoRadius')$('#radVal').textContent=el.value+'%';save();renderPage();return}
   if(el.id==='fsRange'){const v=+el.value;if(c.fit==='auto')c.maxFs=v;else{c.fit=v;$('#fsVal').textContent=v.toFixed(1)+' px'}save();renderPage();return}
  });
+ left.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.dataset.catLabel){e.preventDefault();e.target.blur()}
+ });
  left.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const c=cv();
+  if(b.dataset.catRen){const inp=$$('input[data-cat-label]',left).find(x=>x.dataset.catLabel===b.dataset.catRen);if(inp){inp.focus();inp.select()}return}
   if(b.dataset.catAll||b.dataset.catNone){
    const cat=S.skillCats.find(x=>x.id===(b.dataset.catAll||b.dataset.catNone));const keys=cat.items.map(it=>skKey(cat,it));
    c.skills=c.skills.filter(k=>!keys.includes(k));if(b.dataset.catAll)c.skills.push(...keys);save();leftPanel();renderPage();return}
@@ -682,7 +690,7 @@ function viewEdit(){
   const x=S[el.dataset.l][+el.dataset.i],f=el.dataset.f;
   if(el.type==='checkbox')x[f]=el.checked;
   else if(el.dataset.root)x[el.dataset.lg]=el.value;
-  else if(el.dataset.lg)x[f][el.dataset.lg]=el.value;
+  else if(el.dataset.lg){x[f][el.dataset.lg]=el.value;if(el.dataset.l==='skillCats'&&f==='label'){const b=el.closest('.ed-item')?.querySelector('.ed-top b');if(b)b.textContent=SCHEMA.skillCats.name(x)||'(new)'}}
   else if(f==='items'){
    // keep CV selections when a skill is renamed in place (same line position)
    const oldKeys=x.items.map(it=>skKey(x,it));
