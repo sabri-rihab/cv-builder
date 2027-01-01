@@ -1,6 +1,6 @@
 # Portfolio report - sabri-rihab
 
-_Updated automatically on 2026-12-29. Next run in about two weeks._  
+_Updated automatically on 2027-01-01. Next run in about two weeks._  
 _Advice: rule-based checks only (no Claude credentials)._
 
 ## What changed since the last run
@@ -299,6 +299,7 @@ The score (out of 100) rewards what recruiters check first: README 20, live demo
 <details><summary>Show</summary>
 
 - -first-repo-at-youcod: exercise name (first[-_]?repo)
+- AIDA: too small (0 KB)
 - Brief-2: exercise name (brief[-_ ]?\d)
 - Brief_4: exercise name (brief[-_ ]?\d)
 - Brief_7-Blog---php-: exercise name (brief[-_ ]?\d)
@@ -312,12 +313,14 @@ The score (out of 100) rewards what recruiters check first: README 20, live demo
 - SQl: exercise name (^sql$)
 - Space-Odyssey_-Brief-5: exercise name (brief[-_ ]?\d)
 - TaxiYa---Plateforme-de-Reservation-de-Grands-Taxis: fork
+- TechAssistRAG: too small (0 KB)
 - ai-Jour1: exercise name (jour\d)
 - base-html-css: exercise name (base[-_]html)
 - cv-builder: in ignore_repos
 - documentation: exercise name (^documentation$)
 - js_chanlenges: too small (3 KB)
 - js_presentation: exercise name (presentation)
+- letter: no README or description yet (it will be added once it has one)
 - liberary_management: no README or description yet (it will be added once it has one)
 - live-coding-2: exercise name (live[-_]?coding)
 - live-coding-3: exercise name (live[-_]?coding)
@@ -326,6 +329,7 @@ The score (out of 100) rewards what recruiters check first: README 20, live demo
 - machine-learning-book: fork
 - photoSphere: no README or description yet (it will be added once it has one)
 - prep_SC_1: exercise name (^prep)
+- sabri-rihab: in ignore_repos
 - warm-up-python: exercise name (warm[-_]?up)
 - workshop-documentation-sql-: exercise name (workshop)
 - workshop_poo: exercise name (workshop)
@@ -339,3 +343,4 @@ To force one in, remove it from `ignore_repos` / `ignore_patterns` in `automatio
 
 - 2026-12-29: 4 project(s), 15 skill(s) added
 - 2026-12-29: 0 project(s), 0 skill(s) added
+- 2027-01-01: 0 project(s), 0 skill(s) added
